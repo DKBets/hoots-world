@@ -380,7 +380,7 @@ window.__HOOT_SELF_COACH__=true;
     if(key===lastVoiceKey && Date.now()-lastVoiceAt<900) return;
     lastVoiceKey=key; lastVoiceAt=Date.now();
     var i=0;
-    function step(){ if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); duckBed(false); return;} var id=clips[i++]; if(!id){step();return;} voiceA.src="assets/voice/"+id+".mp3"; voiceA.onended=step; voiceA.onerror=step; document.getElementById("hootBtn").classList.add("talking"); duckBed(true); var p=voiceA.play(); if(p&&p.catch) p.catch(function(){step();}); }
+    function step(){ if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); duckBed(false); return;} var id=clips[i++]; if(!id){step();return;} voiceA.muted=false; voiceA.src="assets/voice/"+id+".mp3"; voiceA.onended=step; voiceA.onerror=step; document.getElementById("hootBtn").classList.add("talking"); duckBed(true); var p=voiceA.play(); if(p&&p.catch) p.catch(function(){step();}); }
     try{voiceA.pause();}catch(e){}
     step();
   }

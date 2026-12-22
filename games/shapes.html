@@ -169,8 +169,15 @@
     #hootBtn,#homeHud,.mode-btn{min-height:64px;height:64px;min-width:64px}
     .hole,.piece,.choice{width:108px;height:108px;min-width:108px;min-height:108px}
     body.stage-1 .hole,body.stage-1 .piece,body.stage-1 .choice{width:108px;height:108px}
-    #playArea{gap:4px}
-    #boardCard{padding:8px 8px 10px;gap:8px;border-radius:22px}
+    #hud{padding-top:4px;padding-bottom:0}
+    #promptCard{min-height:64px;padding:2px 8px}
+    #promptShape{width:52px;height:52px}
+    #hootBtn{width:64px;height:64px}
+    #modeRow{padding-bottom:0}
+    #promptHand{display:none}
+    #playArea{gap:2px;padding:2px 8px 4px}
+    #boardCard{padding:6px 8px 6px;gap:4px;border-radius:22px;max-height:100%}
+    #holesRow,#piecesRow,#choiceRow{gap:8px}
   }
   @media (max-width:420px){
     #promptText{font-size:.92rem}
@@ -408,6 +415,7 @@
     function step(){
       if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); duckBed(false); return; }
       var id=clips[i++]; if(!id){ step(); return; }
+      voiceA.muted=false;
       voiceA.src="assets/voice/"+id+".mp3";
       voiceA.onended=step; voiceA.onerror=step;
       document.getElementById("hootBtn").classList.add("talking");
@@ -568,7 +576,7 @@
       playVoice([SHAPES[id].call, "hoot-great-job"]);
       selected=null;
       award();
-      if(!won){
+      if(stars < GOAL){
         var remain=roundShapes.filter(function(s){ return !placed[s]; });
         if(!remain.length) startSortBoard();
         else renderSort();
