@@ -911,7 +911,7 @@
 
   function syncRocketPhasePose(){
     if(phase === "build" || phase === "collect" || phase === "ready"){
-      rocket.x = 0.5; rocket.y = isPortrait() ? 0.47 : 0.50;
+      rocket.x = 0.5; rocket.y = isPortrait() ? (W <= 500 ? 0.62 : 0.47) : 0.50;
     } else if(phase === "match"){
       rocket.x = 0.5; rocket.y = isPortrait() ? 0.39 : 0.44;
     } else if(phase === "flight"){
@@ -967,7 +967,7 @@
   }
   function getRocketMetrics(){
     var mult = phase === "mission" ? 0.66 : (phase === "match" && isPortrait() ? 0.86 : 1.0);
-    var rh = (isPortrait() ? Math.min(H * 0.29, W * 0.48, 220) : Math.min(H * 0.38, W * 0.35, 302)) * mult;
+    var rh = (isPortrait() ? Math.min(H * (W <= 500 ? 0.34 : 0.29), W * 0.56, W <= 500 ? 250 : 220) : Math.min(H * 0.38, W * 0.35, 302)) * mult;
     var rw = rh * (363 / 560);
     return { x: rocket.x * W, y: rocket.y * H, w: rw, h: rh };
   }
@@ -1049,10 +1049,10 @@
     [0.42, 0.58], [0.66, 0.58]
   ];
   var STAR_POS_PORTRAIT = [
-    [0.17, 0.31], [0.83, 0.26],
-    [0.17, 0.50], [0.17, 0.68],
-    [0.39, 0.25], [0.61, 0.25],
-    [0.42, 0.68], [0.68, 0.68]
+    [0.16, 0.24], [0.84, 0.24],
+    [0.14, 0.40], [0.86, 0.40],
+    [0.16, 0.56], [0.84, 0.56],
+    [0.28, 0.22], [0.72, 0.22]
   ];
   function getStarLayout(){ return isPortrait() ? STAR_POS_PORTRAIT : STAR_POS_LANDSCAPE; }
 
@@ -1075,9 +1075,9 @@
     rocket.tilt = 0; rocket.flame = 0; rocket.rumble = 0; rocket.bounce = 0;
 
     buildParts = [
-      { id: "fins",  label: "Booster Fins", sy: 0.60, sh: 0.40, lx: 0.34, ly: 0.62, px: 0.28, py: 0.62, snapped: false, flyT: 0 },
-      { id: "cabin", label: "Hoot Cabin",   sy: 0.26, sh: 0.38, lx: 0.66, ly: 0.54, px: 0.72, py: 0.58, snapped: false, flyT: 0 },
-      { id: "nose",  label: "Nose Cone",    sy: 0.00, sh: 0.32, lx: 0.50, ly: (H < 500 ? 0.46 : 0.28), px: 0.50, py: 0.30, snapped: false, flyT: 0 }
+      { id: "fins",  label: "Booster Fins", sy: 0.60, sh: 0.40, lx: 0.34, ly: 0.62, px: 0.26, py: (W <= 500 ? 0.76 : 0.62), snapped: false, flyT: 0 },
+      { id: "cabin", label: "Hoot Cabin",   sy: 0.26, sh: 0.38, lx: 0.66, ly: 0.54, px: 0.74, py: (W <= 500 ? 0.74 : 0.58), snapped: false, flyT: 0 },
+      { id: "nose",  label: "Nose Cone",    sy: 0.00, sh: 0.32, lx: 0.50, ly: (H < 500 ? 0.46 : 0.28), px: 0.50, py: (W <= 500 ? 0.36 : 0.30), snapped: false, flyT: 0 }
     ];
     bubble.innerHTML = nextBuildPrompt();
     setStepVoice("hoot-r3d-build-rocket", ["hoot-ready-go", "hoot-tap-big-btn"], speakNow !== false && gameStarted);
@@ -2868,6 +2868,18 @@
       var breathe = 1.015 + Math.sin(tAcc * 0.45) * 0.012;
       if(sceneFade.t < 1 && ART[sceneFade.from]) drawCover(ART[sceneFade.from], 1, 0, breathe);
       drawCover(ART[sceneFade.to], sceneFade.t, 0, breathe);
+      if(isPortrait() && W <= 500 && sceneFade.to === "launchpad"){
+        ctx.save();
+        ctx.font = "42px sans-serif";
+        ctx.textAlign = "center";
+        ctx.font = "54px sans-serif";
+        ctx.fillText("🌼", W * 0.14, H * 0.86);
+        ctx.fillText("🌷", W * 0.32, H * 0.90);
+        ctx.fillText("🌸", W * 0.68, H * 0.90);
+        ctx.fillText("🌻", W * 0.86, H * 0.86);
+        ctx.fillText("🦋", W * 0.50, H * 0.88);
+        ctx.restore();
+      }
     }
 
     /* Twinkling Stardust & Shooting Stars */

@@ -311,6 +311,8 @@ window.__HOOT_SELF_COACH__=true;
     height:clamp(196px, 38vh, 300px);
     align-items:end;
   }
+  #keysRow[data-keys="4"]{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  #keysRow[data-keys="6"]{ grid-template-columns:repeat(6, minmax(0, 1fr)); }
   .pkey{
     position:relative;
     min-width:64px;
@@ -528,6 +530,8 @@ window.__HOOT_SELF_COACH__=true;
     .pkey::before{ width:10px; height:10px; margin-top:7px; }
     .pkey .k-note{ font-size:24px; }
     .pkey .k-emo{ font-size:22px; }
+    #keysRow[data-keys="4"]{ grid-template-columns:repeat(4, minmax(0, 1fr)); grid-template-rows:1fr; height:clamp(148px, 24vh, 190px); }
+    #keysRow[data-keys="6"]{ grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:repeat(2, 1fr); }
     .key-hand{
       top:4px;
       left:auto;
@@ -688,10 +692,10 @@ window.__HOOT_SELF_COACH__=true;
 
   function songsForStage(){
     if(stage <= 1) return [
-      {id:"twinkle", emo:"⭐", notes:[0,0,4]},
+      {id:"twinkle", emo:"⭐", notes:[0,0,2]},
       {id:"mary",    emo:"🐑", notes:[2,1,0]},
       {id:"scale",   emo:"🌈", notes:[0,1,2]},
-      {id:"jingle",  emo:"🔔", notes:[2,2,4]}
+      {id:"jingle",  emo:"🔔", notes:[2,2,3]}
     ];
     if(stage === 2) return [
       {id:"twinkle", emo:"⭐", notes:[0,0,4,4,5]},
@@ -972,20 +976,32 @@ window.__HOOT_SELF_COACH__=true;
   }
 
   /* ================= BUILD PIANO KEYS (MULTI-TAP + GLISSANDO) ================= */
-  KEYS.forEach(function(k, i){
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="pkey";
-    b.dataset.idx=i;
-    b.style.height=k.h;
-    b.style.setProperty("--kcol", k.col);
-    b.style.setProperty("--khi", k.hi);
-    b.style.setProperty("--kdeep", k.deep);
-    b.setAttribute("aria-label","Piano key "+k.n);
-    b.innerHTML='<span class="k-emo" aria-hidden="true">'+k.emo+'</span>';
-    keysRow.appendChild(b);
-    keyEls.push(b);
-  });
+  function keysForStage(){
+    if(stage <= 1) return 4;
+    if(stage === 2) return 6;
+    return 8;
+  }
+  function buildKeys(){
+    keysRow.innerHTML = "";
+    keyEls = [];
+    var count = keysForStage();
+    keysRow.dataset.keys = String(count);
+    KEYS.slice(0, count).forEach(function(k, i){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="pkey";
+      b.dataset.idx=i;
+      b.style.height=k.h;
+      b.style.setProperty("--kcol", k.col);
+      b.style.setProperty("--khi", k.hi);
+      b.style.setProperty("--kdeep", k.deep);
+      b.setAttribute("aria-label", k.emo + " piano key");
+      b.innerHTML='<span class="k-emo" aria-hidden="true">'+k.emo+'</span>';
+      keysRow.appendChild(b);
+      keyEls.push(b);
+    });
+  }
+  buildKeys();
 
   function lightKey(idx){
     var el=keyEls[idx];
@@ -1253,7 +1269,7 @@ window.__HOOT_SELF_COACH__=true;
   document.addEventListener("visibilitychange", function(){ if(document.hidden) clearVoice(false); });
 
   /* ================= BOOT ================= */
-  var bootMode = stage >= 2 && /(^|[?&])kid=kida(&|$)/.test(location.search) ? "song" : "free";
+  var bootMode = stage >= 3 ? "song" : "free";
   setMode(bootMode, false);
   document.querySelectorAll("#stagePick button").forEach(function(b){
     b.classList.toggle("on", Number(b.getAttribute("data-stage")) === stage);
@@ -1263,10 +1279,11 @@ window.__HOOT_SELF_COACH__=true;
       recitalGoal = stage === 1 ? 2 : (stage === 2 ? 3 : 4);
       songsFinished = 0; songIdx = 0; noteIdx = 0; stars = 0; freeNotes = 0;
       starCount.textContent = "0";
+      buildKeys();
       document.querySelectorAll("#stagePick button").forEach(function(x){
         x.classList.toggle("on", Number(x.getAttribute("data-stage")) === stage);
       });
-      setMode(stage === 1 ? "free" : mode, false);
+      setMode(stage >= 3 ? "song" : "free", false);
     });
   });
   $("challengeBtn").addEventListener("click", function(){
