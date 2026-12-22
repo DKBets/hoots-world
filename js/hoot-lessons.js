@@ -19,6 +19,16 @@
 
   /* ---------- item vocab (what each picture is + the clip that names it) ---------- */
   var LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+  var LETTER_PIC = { a: ["🍎", "apple"], b: ["🎈", "balloon"], c: ["🐱", "cat"], d: ["🐶", "dog"], e: ["🥚", "egg"], f: ["🐟", "fish"], g: ["🐐", "goat"], h: ["🎩", "hat"], i: ["🧊", "igloo"], j: ["🧃", "juice"], k: ["🪁", "kite"], l: ["🦁", "lion"], m: ["🐵", "monkey"], n: ["🪺", "nest"], o: ["🐙", "octopus"], p: ["🐧", "penguin"], q: ["👑", "queen"], r: ["🌈", "rainbow"], s: ["☀️", "sun"], t: ["🐢", "turtle"], u: ["☂️", "umbrella"], v: ["🎻", "violin"], w: ["🐋", "whale"], x: ["🦊", "fox"], y: ["🪀", "yo-yo"], z: ["🦓", "zebra"] };
+  var LETTER_SOUND = { a: "ah", b: "buh", c: "kuh", d: "duh", e: "eh", f: "fff", g: "guh", h: "huh", i: "ih", j: "juh", k: "kuh", l: "lll", m: "mmm", n: "nnn", o: "ŏ", p: "puh", q: "kwuh", r: "rrr", s: "sss", t: "tuh", u: "uh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz" };
+  /* Clips whose current recording says the letter sound. Wrong or unrecorded sounds stay off. */
+  var SOUND_OK = { b: 1, c: 1, d: 1, f: 1, g: 1, h: 1, j: 1, k: 1, m: 1, n: 1, p: 1, r: 1, s: 1, t: 1, w: 1, y: 1 };
+  var SAFE_NAME = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: 1, q: 1, r: 1, s: 1, t: 1, u: 1, v: 1, w: 1, x: 1, y: 1, z: 1 };
+  function letterTeachText(key) {
+    var pic = LETTER_PIC[key] || ["", ""];
+    var sound = LETTER_SOUND[key] || "its sound";
+    return "This is " + key.toUpperCase() + ". " + key.toUpperCase() + " says " + sound + ", like " + pic[1] + " " + pic[0] + ".";
+  }
   var LETTER_COLORS = ["#C2410C", "#1D4ED8", "#1B7A34", "#6D28D9", "#B4231C", "#0E7490", "#BE185D"]; /* all >= 4.5:1 on white */
   var COLORS = {
     red: "#E03131", yellow: "#FFD43B", blue: "#1C7ED6", green: "#2F9E44", orange: "#FD7E14",
@@ -57,6 +67,11 @@
     police: { emo: "👮", name: "Police officer", clip: "call-police-officer", teach: "teach-police-officer", text: "A POLICE OFFICER helps keep us safe." },
     turns: { emo: "🔁", name: "Take turns", clip: "teach-take-turns", teach: "teach-take-turns", text: "We TAKE TURNS. That's a good rule!" },
     kind: { emo: "🤲", name: "Kind hands", clip: "teach-kind-hands", teach: "teach-kind-hands", text: "We use KIND HANDS. That's a good rule too!" },
+    cow: { emo: "🐮", name: "Cow", clip: "ask-who-says-moo", teach: "word-cow", sound: "sound-moo", text: "This is a COW. The cow says moo!" },
+    duck: { emo: "🦆", name: "Duck", clip: "ask-who-says-quack", teach: "word-duck", sound: "sound-quack", text: "This is a DUCK. The duck says quack!" },
+    dog: { emo: "🐶", name: "Dog", clip: "ask-who-says-woof", teach: "word-dog", sound: "sound-woof", text: "This is a DOG. The dog says woof!" },
+    big: { emo: "🐘", name: "Big", clip: "ask-which-big", teach: "teach-big", text: "This one is BIG — the elephant!" },
+    small: { emo: "🐭", name: "Small", clip: "ask-which-small", teach: "teach-small", text: "This one is SMALL — the mouse!" },
     in: { svg: "in", name: "In", clip: "call-in", text: "The ball is IN the box." },
     on: { svg: "on", name: "On", clip: "call-on", text: "The ball is ON the box." },
     under: { svg: "under", name: "Under", clip: "call-under", text: "The ball is UNDER the box." }
@@ -75,6 +90,7 @@
   ["ask-hear-with", "ask-how-many", "ask-how-many-altogether", "ask-how-many-animals", "ask-how-many-ducklings", "ask-how-many-stars", "ask-see-with", "ask-smell-with", "ask-stop-at-line", "ask-what-comes-after", "ask-what-shape-hiding", "ask-which-pile", "ask-who-lives-in", "ask-whos-in-hat", "band-watch-listen", "name-color-sky-blue", "say-your-turn", "word-and", "word-bells", "word-circles", "word-diamonds", "word-drum", "word-hearts", "word-make", "word-ovals", "word-plus", "word-rectangles", "word-shaker", "word-squares", "word-stars", "word-triangles", "word-xylophone"].forEach(function (k) { HOOT_HAVE[k] = 1; });
   /* wave-2 (Muse): auto-flow + name clips recorded 2026-11-21, files on main in 89f9611/ccb7746 */
   ["hoot-tap-big-btn", "hoot-next-one", "hoot-clean-page", "hoot-turn-page", "hoot-try-this-one", "name-different", "name-doctor", "name-firefighter", "name-flag", "name-home", "name-in", "name-less", "name-map", "name-more", "name-on", "name-police-officer", "name-same", "name-teacher", "name-town", "name-under"].forEach(function (k) { HOOT_HAVE[k] = 1; });
+  ["fish-teach-a", "fish-teach-b", "fish-teach-c", "fish-teach-d", "fish-teach-e", "ask-which-small", "ask-which-big", "teach-big", "teach-small"].forEach(function (k) { HOOT_HAVE[k] = 1; });
   /* wave-5c (Muse): praise/try-again/win/idle variants recorded + STT-gated 2026-11-21 for Gemini's rotation sets */
   ["hoot-yay-2", "hoot-nice-2", "hoot-got-it", "hoot-super", "hoot-almost", "hoot-close", "hoot-win-yay", "hoot-win-star", "hoot-idle-tap", "hoot-ready-go"].forEach(function (k) { HOOT_HAVE[k] = 1; });
   ["word-snowman", "word-thunder", "word-snow", "word-wind", "word-sunshine", "hoot-weather-intro", "hoot-weather-idle", "hoot-weather-praise", "hoot-weather-wrong", "hoot-fireworks-intro", "hoot-fireworks-idle", "hoot-fireworks-praise", "hoot-fireworks-wrong", "hoot-rescue-intro", "hoot-rescue-idle", "hoot-rescue-praise", "hoot-rescue-wrong"].forEach(function (k) { HOOT_HAVE[k] = 1; });
@@ -112,7 +128,7 @@
   function isAskClip(c) { return /^call-(letter|color|shape|number)-/.test(String(c || "")); }
   function sayName(it) { /* how Hoot NAMES an item; never a question clip */
     var n = nameClip(it); if (n) return [n];
-    if (it.kind === "letter") return [it.sound];
+    if (it.kind === "letter") return SAFE_NAME[it.key] ? ["name-letter-" + it.key] : [];
     return it.clip && !isAskClip(it.clip) ? [it.clip] : [];
   }
   function item(kind, key) {
@@ -132,7 +148,7 @@
   var lessons = [];
   var paths = {
     letters: { id: "letters", title: "Letters A–Z", emo: "🔤", lessons: [] },
-    basics: { id: "basics", title: "Colours, shapes & numbers", emo: "🎨", lessons: [] }
+    basics: { id: "basics", title: "Colors, shapes & numbers", emo: "🎨", lessons: [] }
   };
 
   /* Letter of the week: teach name + sound, then rounds by name and by sound.
@@ -152,6 +168,8 @@
       id: "letter-" + l, path: "letters", title: "Letter " + l.toUpperCase(), emo: l.toUpperCase(),
       kind: "letter", teach: [l], rounds: rounds, color: LETTER_COLORS[i % LETTER_COLORS.length],
       intro: "Hoo hoo! Today's letter is " + l.toUpperCase() + "! Watch and listen.",
+      introClips: ["owl-hello"],
+      teachClip: (l <= "e" ? "fish-teach-" + l : "fish-teach-" + l),
       recap: "You learned the letter " + l.toUpperCase() + " — its name AND its sound!"
     };
     lessons.push(lesson); paths.letters.lessons.push(lesson.id);
@@ -168,18 +186,18 @@
   /* 3e45: the first colour and shape lessons now teach like "My home, my town":
      one picture at a time, Hoot says its name, then ONE question per round.
      Same titles as the old Little Explorers cards, so those cards open these. */
-  addSet("colors-first", "Colour names", "🔴", "color", ["red", "yellow", "blue"], ["yellow", "blue", "red"], null,
-    "RED like a strawberry, YELLOW like the sun, BLUE like the sky — colours have names!", "#D9480F");
-  addSet("colors-more", "More colours: green, orange, purple", "🟢", "color", ["green", "orange", "purple"], ["orange", "purple", "green"], ["red", "yellow", "blue", "green", "orange", "purple"],
-    "GREEN, ORANGE and PURPLE — three more colour names!", "#2B8A3E");
+  addSet("colors-first", "Color names", "🔴", "color", ["red", "yellow", "blue"], ["yellow", "blue", "red"], null,
+    "RED like a strawberry, YELLOW like the sun, BLUE like the sky — colors have names!", "#D9480F");
+  addSet("colors-more", "More colors: green, orange, purple", "🟢", "color", ["green", "orange", "purple"], ["orange", "purple", "green"], ["red", "yellow", "blue", "green", "orange", "purple"],
+    "GREEN, ORANGE and PURPLE — three more color names!", "#2B8A3E");
   addSet("shapes-first", "Shape names", "🔺", "shape", ["circle", "square", "triangle"], ["square", "triangle", "circle"], null,
     "A CIRCLE is round, a SQUARE has four equal sides, a TRIANGLE has three!", "#1971C2");
   addSet("shapes-star-heart", "Star and heart shapes", "⭐", "shape", ["star", "heart"], ["heart", "star", "heart"], ["circle", "square", "triangle", "star", "heart"],
     "A STAR has five points and a HEART means love!", "#C2255C");
   addSet("colors-new", "Pink, brown, black & white", "🎨", "color", ["pink", "brown", "black", "white"], ["pink", "black", "brown", "white"], null,
-    "PINK, BROWN, BLACK and WHITE — four new colour names!", "#C2255C");
+    "PINK, BROWN, BLACK and WHITE — four new color names!", "#C2255C");
   addSet("colors-all", "Rainbow review", "🌈", "color", ["red", "orange", "yellow", "green", "blue", "purple"], ["green", "red", "purple", "yellow", "blue"],
-    ["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white"], "You know so many colour names!", "#7048E8");
+    ["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white"], "You know so many color names!", "#7048E8");
   addSet("shapes-new", "Rectangle, oval & diamond", "🔷", "shape", ["rectangle", "oval", "diamond"], ["oval", "diamond", "rectangle"], null,
     "A RECTANGLE is a long box, an OVAL is a stretched circle, and a DIAMOND is a tilted square!", "#0B7A8A");
   addSet("shapes-all", "Shape review", "⭐", "shape", ["circle", "square", "triangle", "star", "heart"], ["star", "circle", "heart", "triangle", "square"],
@@ -213,6 +231,37 @@
     rounds: [{ ask: "same" }, { ask: "different" }, { ask: "same" }, { ask: "different" }],
     intro: "Hoo hoo! Let's look closely — are they the same, or different?", recap: "SAME means they match. DIFFERENT means they don't!" };
   [cmpL, pairL].forEach(function (x) { lessons.push(x); paths.basics.lessons.push(x.id); });
+
+  /* Profile B, about 2½: pictures, sounds, and simple actions before letters. */
+  paths.toddler = { id: "toddler", title: "Look, listen, tap", emo: "👀", lessons: [] };
+  function addToddler(id, title, emo, kind, teach, rounds, recap, color, intro, introClip) {
+    var lesson = {
+      id: id, path: "toddler", title: title, emo: emo, kind: kind, teach: teach, color: color,
+      rounds: rounds, intro: intro, introClips: ["owl-hello"], recap: recap
+    };
+    lessons.push(lesson); paths.toddler.lessons.push(id);
+  }
+  addToddler("toddler-animals", "Listen to animals", "🐮", "pic", ["cow", "duck", "dog"],
+    [{ target: "cow", ask: "animal", pool: ["cow", "duck", "dog"] }, { target: "duck", ask: "animal", pool: ["cow", "duck", "dog"] }, { target: "dog", ask: "animal", pool: ["cow", "duck", "dog"] }],
+    "The cow says moo, the duck says quack, and the dog says woof!", "#0B8A5F",
+    "Animals make sounds. Listen, then tap the animal.", "toddler-animal-intro");
+  addToddler("toddler-colors", "Color pictures", "🎨", "color", ["red", "yellow", "blue"],
+    [{ target: "red", ask: "name", pool: ["red", "yellow", "blue"] }, { target: "yellow", ask: "name", pool: ["red", "yellow", "blue"] }, { target: "blue", ask: "name", pool: ["red", "yellow", "blue"] }],
+    "Red, yellow, and blue — you found the colors!", "#E0457B",
+    "Look at the colors. Tap the one Hoot names.", "toddler-color-intro");
+  addToddler("toddler-size", "Big and small pictures", "🐘", "pic", ["big", "small"],
+    [{ target: "big", ask: "size", pool: ["big", "small"] }, { target: "small", ask: "size", pool: ["big", "small"] }, { target: "big", ask: "size", pool: ["big", "small"] }],
+    "The elephant is big. The mouse is small.", "#3A56D4",
+    "Some things are big. Some things are small. Look with Hoot.", "toddler-size-intro");
+  var toddlerSame = {
+    id: "toddler-same", path: "toddler", title: "Same and different pictures", emo: "🔍", kind: "pair", color: "#BE185D",
+    teachItems: [{ kind: "pair", key: "circle|circle", say: ["call-same"], text: "Circle and circle — the SAME!" }, { kind: "pair", key: "circle|star", say: ["call-different"], text: "Circle and star — DIFFERENT!" }],
+    rounds: [{ ask: "same" }, { ask: "different" }, { ask: "same" }],
+    intro: "Some pictures are the same. Some are different. Look closely.",
+    introClips: ["owl-hello"],
+    recap: "Same means they match. Different means they do not."
+  };
+  lessons.push(toddlerSame); paths.toddler.lessons.push(toddlerSame.id);
 
   var byId = {}, byTitleMap = {};
   lessons.forEach(function (l) { byId[l.id] = l; byTitleMap[l.title] = l; });
@@ -282,10 +331,12 @@
       try { a.pause(); } catch (e) {}
       a.src = VOICE + k + ".mp3";
       cur = a;
-      var fin = function () { a.onended = a.onerror = null; if (my === gen) setTimeout(next, 180); };
+      var settled = false;
+      var fin = function () { if (settled) return; settled = true; a.onended = a.onerror = null; if (my === gen) setTimeout(next, 180); };
       a.onended = fin; a.onerror = fin;
       var p = a.play();
       if (p && p.catch) p.catch(function () { setTimeout(fin, 900); });
+      setTimeout(fin, 8000);
     })();
   }
   /* rotate praise/nudge so no line repeats within 15 s */
@@ -319,7 +370,10 @@
     return '<svg viewBox="0 0 100 100" aria-hidden="true">' + pos.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="#17263b"/>'; }).join("") + "</svg>";
   }
   function face(it, lesson) {
-    if (it.kind === "letter") return '<span class="hl-glyph" style="color:' + lesson.color + '">' + it.key.toUpperCase() + '<small>' + it.key + "</small></span>";
+    if (it.kind === "letter") {
+      var pic = LETTER_PIC[it.key] || ["", ""];
+      return '<span class="hl-glyph" style="color:' + lesson.color + '">' + it.key.toUpperCase() + '<small>' + it.key + '</small></span><span class="hl-letterpic" aria-hidden="true">' + pic[0] + '</span><b class="hl-lettername">' + pic[1] + "</b>";
+    }
     if (it.kind === "color") return '<span class="hl-swatch" style="background:' + COLORS[it.key] + '"></span>';
     if (it.kind === "shape") return shapeSvg(it.key, ["#E03131", "#1C7ED6", "#2F9E44", "#FD7E14", "#7048E8", "#F783AC", "#0B7A8A", "#FAB005"][SHAPES.indexOf(it.key) % 8]);
     if (it.kind === "number") return '<span class="hl-num">' + it.key + "</span>";
@@ -389,7 +443,8 @@
     p.lessons.forEach(function (id, idx) { if (firstTodo < 0 && !(res[id] && res[id].done)) firstTodo = idx; });
     body.innerHTML = '<div class="hl hl-pathview"><p class="hl-pathlead">' + (pathId === "letters"
       ? "One letter at a time — Hoot says its name and its sound, then you find it. Earlier letters keep coming back so they stick."
-      : "Colours, shapes and numbers — Hoot shows each one, then it's your turn.") + "</p>" +
+      : pathId === "toddler" ? "Look, listen, and tap. Hoot shows each picture first, then it's your turn."
+      : "Colors, shapes and numbers — Hoot shows each one, then it's your turn.") + "</p>" +
       '<div class="hl-tiles">' + p.lessons.map(function (id, idx) {
         var l = byId[id], done = res[id] && res[id].done, isNext = idx === firstTodo;
         return '<button type="button" class="hl-tile' + (done ? " done" : "") + (isNext ? " next" : "") + '" data-hl-open="' + id + '" style="--c:' + l.color + '">' +
@@ -477,7 +532,22 @@
     /* teaching NAMES each item ("blue"), never asks ("Find the color blue").
        If an item has no name recording, Hoot shows it silently rather than
        play a question clip. */
-    function teachClips(it) { if (it.say) return it.say; if (it.kind === "pic") return [it.teach]; return sayName(it); }
+    function teachClips(it) {
+      if (it.say) return it.say;
+      if (it.kind === "letter") {
+        if (it.key <= "e") return ["fish-teach-" + it.key];
+        /* F–Z teaching clips are requested from Muse. Until they arrive, say the letter name only when that clip is trustworthy, and do not play a wrong sound clip. */
+        var clips = [];
+        if (SAFE_NAME[it.key]) clips.push("name-letter-" + it.key);
+        return clips;
+      }
+      if (it.kind === "pic") {
+        var clips = [it.teach];
+        if (it.sound) clips.push(it.sound);
+        return clips;
+      }
+      return sayName(it);
+    }
     var set = songSet(lesson), g = HG(), sg = set && g && g.songs.filter(function (x) { return x.key === set.key; })[0];
     var songHtml = sg ? g.songBtn(sg, "hl-song") : "";
     body.innerHTML =
@@ -491,7 +561,7 @@
         '<button type="button" class="hl-replay" disabled>🔊 Hoot is teaching…</button>' +
         '<div class="hl-dots" aria-hidden="true"></div>' +
         '<div class="hl-choices"></div>' +
-        '<div class="hl-end" hidden><p class="hl-sticker" aria-hidden="true"></p><p class="hl-autonote" hidden></p>' +
+        '<div class="hl-end" hidden><p class="hl-endhero" aria-hidden="true"></p><p class="hl-sticker" aria-hidden="true"></p><p class="hl-endrecap"></p><p class="hl-autonote" hidden></p>' +
           '<div class="hl-endbtns"><button type="button" class="hl-next">Next lesson ▶</button><div class="hl-subbtns"><button type="button" class="hl-again">↻ Play again</button>' + songHtml + "</div></div></div>" +
       "</div>";
     var root = body.querySelector(".hl"), bubble = root.querySelector(".hl-bubble"), show = root.querySelector(".hl-show"),
@@ -509,19 +579,22 @@
     function teachAll() {
       R.teaching = true;
       replay.disabled = true; replay.textContent = "🔊 Hoot is teaching…";
-      choices.innerHTML = ""; dots.innerHTML = ""; end.hidden = true;
+      choices.innerHTML = ""; dots.innerHTML = ""; dots.hidden = true; end.hidden = true;
       show.hidden = false;
       setBubble(lesson.intro);
-      var i = 0, items = show.querySelectorAll(".hl-item");
-      (function step() {
-        if (!alive()) return;
-        items.forEach(function (x) { x.classList.remove("on"); });
-        if (i >= teach.length) { R.teaching = false; startRound(); return; }
-        var it = teach[i], el = items[i++];
-        el.classList.add("on");
-        setBubble(it.text || (it.kind === "letter" ? "This is " + it.name + ". " + it.name + " says its sound — listen!" : "This is " + it.name + "!"));
-        say(teachClips(it), function () { setTimeout(step, 180); });
-      })();
+      var startTeachItems = function () {
+        var i = 0, items = show.querySelectorAll(".hl-item");
+        (function step() {
+          if (!alive()) return;
+          items.forEach(function (x) { x.classList.remove("on"); });
+          if (i >= teach.length) { R.teaching = false; startRound(); return; }
+          var it = teach[i], el = items[i++];
+          el.classList.add("on");
+          setBubble(it.text || (it.kind === "letter" ? letterTeachText(it.key) : "This is " + it.name + "!"));
+          say(teachClips(it), function () { setTimeout(step, 180); });
+        })();
+      };
+      say(lesson.introClips && lesson.introClips.length ? lesson.introClips : ["owl-hello"], startTeachItems);
     }
     function paintDots() {
       var n = lesson.rounds.length, h = "";
@@ -531,6 +604,8 @@
     function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
     function askText(rd, it) {
       if (rd.ask === "sound") return "Which letter makes this sound? Listen…";
+      if (rd.ask === "animal") return "Who makes this sound? Listen…";
+      if (rd.ask === "size") return "Tap the " + it.name.toUpperCase() + " one!";
       if (rd.ask === "more") return "Which group has MORE dots?";
       if (rd.ask === "less") return "Which group has LESS — fewer dots?";
       if (rd.ask === "same") return "Find the pair that is the SAME!";
@@ -541,7 +616,16 @@
       if (it.kind === "body") return "Your turn! Find " + it.name.toUpperCase() + "!";
       return "Your turn! Tap " + it.name.toUpperCase() + "!";
     }
-    function askClips(rd, it) { return rd.ask === "sound" ? [it.sound] : rd.ask === "more" ? ["call-more"] : rd.ask === "less" ? ["call-less"] : rd.ask === "same" ? ["call-same"] : rd.ask === "different" ? ["call-different"] : [it.clip]; }
+    function askClips(rd, it) {
+      if (rd.ask === "sound") return SOUND_OK[it.key] ? [it.sound] : (SAFE_NAME[it.key] ? ["name-letter-" + it.key] : []);
+      if (rd.ask === "animal") return [it.sound || it.clip];
+      if (rd.ask === "size") return [it.clip];
+      if (rd.ask === "more") return ["call-more"];
+      if (rd.ask === "less") return ["call-less"];
+      if (rd.ask === "same") return ["call-same"];
+      if (rd.ask === "different") return ["call-different"];
+      return [it.clip];
+    }
     function genRound(rd) {
       if (rd.ask === "more" || rd.ask === "less") {
         var a = 1 + Math.floor(Math.random() * 6), b;
@@ -557,7 +641,8 @@
         return { tgt: tg, opts: shuffle([tg].concat(others)) };
       }
       var t = item(lesson.kind, rd.target);
-      var oth = shuffle(rd.pool.filter(function (k) { return k !== rd.target; })).slice(0, 2);
+      var pool = (rd.pool || []).filter(function (k) { return k !== rd.target; });
+      var oth = shuffle(pool.slice()).slice(0, Math.min(2, pool.length));
       return { tgt: t, opts: shuffle([rd.target].concat(oth)).map(function (k) { return item(lesson.kind, k); }) };
     }
     function startRound() {
@@ -567,6 +652,7 @@
       show.hidden = true;
       R.opts = opts;
       R.cur = { rd: rd, tgt: tgt, wrongHere: 0 };
+      dots.hidden = false;
       paintDots();
       replay.disabled = false; replay.textContent = "🔊 Hear it again";
       choices.innerHTML = opts.map(function (it) {
@@ -594,7 +680,7 @@
         try { if (window.__oopsAnswer) window.__oopsAnswer({ pid: kidId(), lessonId: lesson.id, title: lesson.title, item: "r" + R.round, right: true }); } catch (e) {} /* Wave E2: Oops Garden */
         choices.querySelectorAll(".hl-opt").forEach(function (o) { o.disabled = true; });
         var pr = pickFresh(liveDeck(PRAISE_BASE, PRAISE_EXTRA));
-        var yes = rd.ask === "sound" ? tgt.name + " makes that sound!" : rd.ask === "more" ? "That group has MORE!" : rd.ask === "less" ? "That group has LESS!" : rd.ask === "same" ? "Those two are the SAME!" : rd.ask === "different" ? "Those two are DIFFERENT!" : "That's " + tgt.name + "!";
+        var yes = rd.ask === "sound" ? tgt.name + " makes that sound!" : rd.ask === "animal" ? "That's the " + tgt.name + "!" : rd.ask === "size" ? "That's the " + tgt.name + " one!" : rd.ask === "more" ? "That group has MORE!" : rd.ask === "less" ? "That group has LESS!" : rd.ask === "same" ? "Those two are the SAME!" : rd.ask === "different" ? "Those two are DIFFERENT!" : "That's " + tgt.name + "!";
         setBubble("⭐ YES! " + yes);
         burst(b);
         R.cur = null;
@@ -647,8 +733,23 @@
       choices.innerHTML = "";
       replay.textContent = "↻ Watch Hoot teach again";
       replay.disabled = false;
-      var sticker = typeof window.__llStickerFor === "function" ? window.__llStickerFor(lesson.title) : "🌟";
-      end.querySelector(".hl-sticker").textContent = sticker;
+      var stickerEl = end.querySelector(".hl-sticker");
+      var hero = end.querySelector(".hl-endhero");
+      var letterKey = lesson.kind === "letter" && lesson.teach && lesson.teach[0];
+      var letterPic = letterKey && LETTER_PIC[letterKey];
+      if (letterPic) {
+        if (hero) {
+          hero.innerHTML = '<span class="hl-endletter">' + letterKey.toUpperCase() + '</span><span class="hl-endpic" aria-hidden="true">' + letterPic[0] + '</span><span class="hl-endword">' + letterPic[1] + "</span>";
+        }
+        if (stickerEl) { stickerEl.textContent = ""; stickerEl.hidden = true; }
+      } else {
+        var sticker = typeof window.__llStickerFor === "function" ? window.__llStickerFor(lesson.title) : "🌟";
+        if (stickerEl) { stickerEl.hidden = false; stickerEl.textContent = sticker; }
+        if (hero) hero.textContent = lesson.emo || sticker;
+      }
+      var recapEl = end.querySelector(".hl-endrecap");
+      if (recapEl) recapEl.textContent = lesson.recap || "You did it!";
+      show.hidden = false;
       end.hidden = false;
       var fromToday = !!window.__hwFromTodayPath && typeof window.__llAdvanceTodayPath === "function";
       var nxt = nextLesson(lesson);
@@ -685,13 +786,10 @@
           window.__llAdvanceTodayPath();
         }
       }
-      if (fromToday && !bigDay) {
-        /* Gentle 2.4s auto-advance ALONGSIDE the already-tappable Next up button */
-        R.autoT = setTimeout(doTodayAdvance, 2400);
-      }
-      /* Wave 5B+5C: ONE short Hoot cheer playing ALONGSIDE the ready buttons (using new 1s win variants behind HOOT_HAVE) */
+      /* Endings celebrate and wait. The child taps Next up. */
+      if (note && fromToday) { note.hidden = false; note.textContent = "Tap Next up when you are ready!"; }
       var winPool = liveDeck(PRAISE_BASE, WIN_EXTRA);
-      var cheerClip = nk && hasClip("great-job-" + nk) ? "great-job-" + nk : pickFresh(winPool);
+      var cheerClip = hasClip("celebrate-you-did-it") ? "celebrate-you-did-it" : (nk && hasClip("great-job-" + nk) ? "great-job-" + nk : pickFresh(winPool));
       say([cheerClip], function () {
         if (!alive()) return;
         var sb = end.querySelector(".hl-song");
@@ -704,7 +802,7 @@
     }
     var songB = end.querySelector(".hl-song");
     if (songB) songB.addEventListener("click", function () { if (!alive()) return; clearIdle(); stopAudio(); g.sing(set.key, songB); });
-    end.querySelector(".hl-again").addEventListener("click", function () { if (!alive()) return; clearIdle(); stopAudio(); if (songB && songB.classList.contains("pg-singing")) g.stopSing(); R.round = 0; R.wrong = 0; R.t0 = Date.now(); end.hidden = true; startRound(); });
+    end.querySelector(".hl-again").addEventListener("click", function () { if (!alive()) return; clearIdle(); stopAudio(); if (songB && songB.classList.contains("pg-singing")) g.stopSing(); R.round = 0; R.wrong = 0; R.t0 = Date.now(); end.hidden = true; teachAll(); });
     end.querySelector(".hl-next").addEventListener("click", function () {
       clearIdle();
       stopAudio();
@@ -717,9 +815,8 @@
       play(nxt.id, body);
       try { body.scrollTop = 0; } catch (e) {}
     });
-    /* Instant start: jump straight into Round 1 with Hoot asking immediately (zero preamble wait).
-       "Watch Hoot teach again" remains available on the end screen if desired. */
-    startRound();
+    /* Teach first: Hoot shows and says each picture, then Your turn. */
+    teachAll();
     return true;
   }
   function nextLesson(lesson) {
