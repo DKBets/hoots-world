@@ -1607,7 +1607,7 @@
       hydrantBtn.classList.add("needs-refill");
       if(!tankEmptySpoken){
         tankEmptySpoken = true;
-        bubble.innerHTML = "<span id=\"promptPic\" aria-hidden=\"true\">💧</span> Hold the hydrant!";
+        bubble.innerHTML = "<span id=\"promptPic\" aria-hidden=\"true\">💧</span> The water tank is empty. Hold the red fire hydrant to fill it up.";
         setStepVoice("hoot-fire-refill", ["hoot-tap-big-btn"], true);
       }
       return;
@@ -1622,8 +1622,10 @@
 
     if(z.hp <= 0){
       z.el.style.pointerEvents = "none";
-      z.badgeEl.textContent = "✨ Fire Out!";
-      z.badgeEl.style.background = "#4ade80";
+      if(z.badgeEl){
+        z.badgeEl.textContent = "✨ Fire Out!";
+        z.badgeEl.style.background = "#4ade80";
+      }
       if(z.id === "left") winLeft.setAttribute("fill", "#bae6fd");
       if(z.id === "right") winRight.setAttribute("fill", "#bae6fd");
       if(z.id === "top") winTop.setAttribute("fill", "#fde047");
