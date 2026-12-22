@@ -282,9 +282,10 @@
   /* Gentle toddler visual finger cue */
   .cue-finger{
     position:absolute;
-    right:-8px;
-    top:-22px;
-    font-size:32px;
+    right:8px;
+    bottom:-6px;
+    top:auto;
+    font-size:28px;
     line-height:1;
     pointer-events:none;
     filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));
@@ -722,6 +723,23 @@
     #btnDriveNow{ min-width:150px; padding:0 12px; font-size:16px; }
   }
 
+  /* iPad portrait and other mid widths: wrap the top bar so Drive Train and Done stay fully on screen */
+  @media (max-width:1180px){
+    #hud{
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:6px;
+      padding:max(6px,env(safe-area-inset-top)) 8px 4px 8px;
+    }
+    .hud-group{ gap:6px; flex-wrap:wrap; justify-content:center; }
+    #modeSwitch{ order:1; }
+    #hudRight{ order:2; }
+    #hudCenter{ order:3; width:100%; justify-content:center; }
+    .mode-btn{ padding:0 10px; font-size:16px; }
+    #doneBtn{ min-width:88px; }
+    #doneBtn .done-lbl{ display:inline; }
+  }
+
   /* Compact Phone Portrait (iPhone 390x844 etc.) — ZERO overflow, ALL buttons >=64px */
   @media (max-width:740px){
     #hud{
@@ -787,12 +805,13 @@
     }
     #starPill svg{ width:22px; height:22px; }
     #doneBtn{
-      width:64px;
-      padding:0;
+      min-width:88px;
+      width:auto;
+      padding:0 10px;
       border-radius:18px;
       border-width:3.5px;
     }
-    #doneBtn .done-lbl{ display:none; }
+    #doneBtn .done-lbl{ display:inline; font-size:16px; }
     .hud-icon-btn{
       border-radius:18px;
       border-width:3.5px;
@@ -875,11 +894,69 @@
       border-radius:16px;
     }
   }
+  #tapGate{
+    position:fixed; inset:0; z-index:80;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(44,29,17,.38); padding:18px;
+  }
+  #tapGate[hidden]{ display:none !important; }
+  #tapGateBtn{
+    min-width:min(86vw, 440px); min-height:128px;
+    border-radius:40px; border:6px solid #6b3e18;
+    background:linear-gradient(180deg,#ffe670,#f5ae1e);
+    box-shadow:0 10px 0 #6b3e18;
+    font-family:inherit; font-weight:700; font-size:clamp(32px,7vw,48px);
+    color:#2c1d11; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    cursor:pointer;
+  }
+  .ctrl-btn, #whistleBtn, .speed-btn{
+    flex-direction:column;
+    gap:1px;
+  }
+  .ctrl-lbl, .mode-txt, .done-lbl, .preset-pill span:not(.p-ico), .t-lbl, .cab-txt{
+    position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
+  }
+  .mode-ico{ font-size:32px; line-height:1; }
+  .ctrl-btn svg, .speed-btn svg, #whistleBtn svg{ width:40px; height:40px; }
+  body.stage-1 #btnModeBuild{ display:none; }
+  #whistleBtn .ctrl-lbl{ color:#4d2c03; }
+  #homeBtn{
+    min-width:170px; min-height:68px;
+    background:linear-gradient(180deg,#7dd3fc,#0284c7);
+    border-color:#0c4a6e; color:#fff;
+  }
+  #trainPrompt{
+    position:absolute; left:50%; top:118px; bottom:auto; transform:translateX(-50%);
+    z-index:12; pointer-events:none;
+    background:#fffaf0; border:4px solid #6b3e18; border-radius:22px;
+    padding:8px 16px; font-weight:700; font-size:18px; color:#2c1d11;
+    box-shadow:0 5px 0 #6b3e18; white-space:normal; max-width:min(86vw, 560px); text-align:center; line-height:1.2;
+  }
+  body.stage-1 #btnCabView{ display:none !important; }
+  @media (max-height:500px){
+    #hud{ flex-wrap:nowrap; padding:4px 8px; gap:6px; }
+    #hudCenter{ width:auto; order:0; }
+    #trainPrompt{
+      left:50%; right:auto; top:68px !important; bottom:auto;
+      transform:translateX(-50%); font-size:15px; padding:6px 10px;
+    }
+    .wood-console{ padding:6px 8px; gap:6px; }
+  }
+  body.stage-1 [data-tool="tunnel"],
+  body.stage-1 [data-tool="erase"],
+  body.stage-1 #presetBlank{ display:none; }
 </style>
 </head>
 <body>
+<div id="tapGate">
+  <button id="tapGateBtn" type="button" aria-label="Tap to Play">
+    <span aria-hidden="true">🦉</span>
+    <span>Tap to Play</span>
+  </button>
+</div>
 <div id="stage">
   <canvas id="worldCanvas" aria-label="Wooden Train Track Builder and Railway Meadow"></canvas>
+  <div id="trainPrompt" aria-live="polite"><span aria-hidden="true">🚂</span> All aboard. Blow the whistle, change speed, or tap cab view to ride inside.</div>
 
   <!-- Top Tactile Wooden HUD -->
   <div id="hud">
@@ -942,6 +1019,7 @@
           <path d="M24 13 L32 23 M32 13 L24 23" fill="none" stroke="#b3281e" stroke-width="3.2" stroke-linecap="round"/>
         </svg>
       </button>
+      <button id="homePlayBtn" type="button" aria-label="Home">🏠</button>
       <button id="doneBtn" type="button" aria-label="Finish and Celebrate">
         <span aria-hidden="true">🏆</span><span class="done-lbl"> Done</span>
       </button>
@@ -1000,6 +1078,7 @@
     <div id="console" class="wood-console hidden" role="toolbar" aria-label="Train Controls">
       <div class="console-row">
         <button class="ctrl-btn" id="goStopBtn" type="button" aria-label="Pause Train" aria-pressed="true">
+          <span class="ctrl-lbl" id="goStopLbl">Stop</span>
           <svg id="pauseSvg" viewBox="0 0 36 36" aria-hidden="true">
             <rect x="8" y="6" width="7.5" height="24" rx="3.5" fill="#fffdf8" stroke="#1c5e2a" stroke-width="2.4"/>
             <rect x="20.5" y="6" width="7.5" height="24" rx="3.5" fill="#fffdf8" stroke="#1c5e2a" stroke-width="2.4"/>
@@ -1010,6 +1089,7 @@
         </button>
 
         <button class="ctrl-btn" id="reverseBtn" type="button" aria-label="Reverse Direction" aria-pressed="false">
+          <span class="ctrl-lbl">Turn</span>
           <svg viewBox="0 0 36 36" aria-hidden="true">
             <path d="M11 13 H26 L21.5 8.5" fill="none" stroke="#fffdf8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M25 23 H10 L14.5 27.5" fill="none" stroke="#fffdf8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1017,6 +1097,7 @@
         </button>
 
         <button class="ctrl-btn" id="addCarBtn" type="button" aria-label="Add Train Car">
+          <span class="ctrl-lbl">Car</span>
           <span class="add-car-top" aria-hidden="true">
             <svg viewBox="0 0 42 30">
               <rect x="5" y="9" width="24" height="14" rx="4" fill="#36a6f0" stroke="#2c1d11" stroke-width="2.4"/>
@@ -1037,6 +1118,7 @@
         </button>
 
         <button id="whistleBtn" type="button" aria-label="Blow Train Whistle">
+          <span class="ctrl-lbl">Whistle</span>
           <span class="cue-finger" id="whistleCueFinger" aria-hidden="true">👆</span>
           <svg viewBox="0 0 54 42" aria-hidden="true">
             <circle cx="43" cy="9" r="4.5" fill="#fff" opacity=".95"/>
@@ -1054,6 +1136,7 @@
       <div class="console-row">
         <div id="speedGroup" role="group" aria-label="Train Speed">
           <button class="speed-btn" id="speedSlowBtn" type="button" data-speed="slow" aria-label="Slow Speed" aria-pressed="false">
+            <span class="ctrl-lbl">Slow</span>
             <svg viewBox="0 0 40 36" aria-hidden="true">
               <ellipse cx="20" cy="22" rx="12" ry="8.5" fill="#42b859" stroke="#2c1d11" stroke-width="2.4"/>
               <path d="M12 22 Q20 15 28 22" fill="none" stroke="#267336" stroke-width="2.2"/>
@@ -1064,6 +1147,7 @@
             </svg>
           </button>
           <button class="speed-btn active" id="speedCruiseBtn" type="button" data-speed="cruise" aria-label="Cruise Speed" aria-pressed="true">
+            <span class="ctrl-lbl">Go</span>
             <svg viewBox="0 0 40 36" aria-hidden="true">
               <rect x="7" y="13" width="13" height="14" rx="3" fill="#e8483c" stroke="#2c1d11" stroke-width="2.3"/>
               <rect x="18" y="16" width="14" height="11" rx="3" fill="#e8483c" stroke="#2c1d11" stroke-width="2.3"/>
@@ -1074,6 +1158,7 @@
             </svg>
           </button>
           <button class="speed-btn" id="speedTurboBtn" type="button" data-speed="turbo" aria-label="Turbo Speed" aria-pressed="false">
+            <span class="ctrl-lbl">Fast</span>
             <svg viewBox="0 0 40 36" aria-hidden="true">
               <path d="M23 4 L9 20 H19 L16 32 L31 15 H21 Z" fill="#ffd43b" stroke="#2c1d11" stroke-width="2.5" stroke-linejoin="round"/>
             </svg>
@@ -1086,11 +1171,13 @@
   <!-- Celebration Win Overlay -->
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="Super Train Engineer">
-      <div id="winStars" aria-hidden="true">★★★★★</div>
+      <div id="winStars" aria-hidden="true">☆☆☆☆☆</div>
+      <p id="winStarLine">0 stars</p>
       <div id="winTrophy" aria-hidden="true">🚂🌟</div>
       <h2>Super Train Engineer!</h2>
       <div class="win-btns">
-        <button id="againBtn" class="big-play" type="button">🚂 Play Again!</button>
+        <button id="againBtn" class="big-play" type="button">🔁 Play Again</button>
+        <button id="homeBtn" class="win-btn" type="button">🏠 Home</button>
       </div>
     </div>
   </div>
@@ -1100,7 +1187,7 @@
 (function(){
   "use strict";
 
-  /* ==================== KID PROFILE (RILEY AGE 2 vs ZANE AGE 3) ==================== */
+  /* ==================== KID PROFILE ==================== */
   var urlKid = "";
   try{ urlKid = String(new URLSearchParams(window.location.search).get("kid") || "").toLowerCase(); }catch(e){}
   function isKidB(){
@@ -1110,15 +1197,30 @@
       return !!(window.parent && window.parent.__llNameKey && window.parent.__llNameKey() === "kidb");
     }catch(e){ return urlKid === "kidb"; }
   }
-  var RILEY_MODE = isKidB();
-  var STAR_GOAL = RILEY_MODE ? 3 : 5;
+  var YOUNG_MODE = isKidB();
+  function readStage(){
+    var n = 0;
+    try{ n = parseInt(new URLSearchParams(window.location.search).get("stage") || "", 10); }catch(e){}
+    if(!(n >= 1 && n <= 4)){
+      try{ n = parseInt(localStorage.getItem("hootworld.gameStage.v1") || "", 10); }catch(e2){ n = 0; }
+    }
+    if(n >= 1 && n <= 4) return n;
+    if(urlKid === "kidb") return 1;
+    if(urlKid === "kida") return 2;
+    return YOUNG_MODE ? 1 : 2;
+  }
+  var STAGE = readStage();
+  YOUNG_MODE = STAGE <= 2;
+  document.body.classList.add("stage-" + STAGE);
+  var STAR_GOAL = STAGE <= 1 ? 1 : (STAGE === 2 ? 2 : (STAGE === 3 ? 3 : 4));
+  var gameStarted = false;
 
   /* ==================== STATE ==================== */
   var state = {
     appMode: "build",     // "build" | "drive"
     tool: "track",        // "track" | "bridge" | "tunnel" | "crossing" | "prop" | "erase"
     running: true,
-    speed: RILEY_MODE ? "slow" : "cruise",      // "slow" | "cruise" | "turbo"
+    speed: YOUNG_MODE ? "slow" : "cruise",      // "slow" | "cruise" | "turbo"
     dir: 1,               // 1 forward | -1 reverse
     carCount: 1,          // 0..4 attached wooden cars
     carTheme: 0,
@@ -1206,6 +1308,7 @@
   var woodClickStep = 0;
 
 
+  window.hasHootClip = function(id){ return !!id; };
   function resolveTrainClip(customId, fallbackId){
     var chosen = (customId && hasHootClip(customId)) ? customId : fallbackId;
     return chosen ? (chosen.indexOf(".mp3") >= 0 ? chosen : chosen + ".mp3") : null;
@@ -1220,6 +1323,17 @@
     }catch(e){}
   }
 
+  var trainBedOn = false;
+  function startTrainBed(){
+    if(trainBedOn || !actx || state.muted) return;
+    trainBedOn = true;
+    try{
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = 174;
+      g.gain.value = 0.05;
+      o.connect(g); g.connect(actx.destination); o.start();
+    }catch(e){}
+  }
   function ensureAudio(){
     if(state.muted) return null;
     if(!actx){
@@ -1230,6 +1344,7 @@
     if(actx.state === "suspended"){
       try{ actx.resume(); }catch(e){}
     }
+    startTrainBed();
     if(!noiseBuf && actx){
       var len = Math.floor(actx.sampleRate * 0.6);
       noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
@@ -1532,7 +1647,7 @@
 
   var grid = {
     cols: 7,
-    rows: 4,
+    rows: 3,
     cellSize: 120,
     x0: 0,
     y0: 0,
@@ -1552,7 +1667,8 @@
       gateAngle: 0,
       gateWasClosed: false,
       gateManual: 0,
-      cheer: 0
+      cheer: 0,
+      starred: false
     };
   }
 
@@ -1618,10 +1734,12 @@
     var hudRect = hudEl.getBoundingClientRect();
     var activeConsole = state.appMode === "build" ? buildConsoleEl : driveConsoleEl;
     var conRect = activeConsole.getBoundingClientRect();
-    var topSafe = Math.max(78, hudRect.bottom + 8);
-    var botSafe = Math.max(94, H - conRect.top + 8);
+    var promptEl = document.getElementById("trainPrompt");
+    var promptH = promptEl ? Math.max(36, promptEl.getBoundingClientRect().height) : 40;
+    var topSafe = Math.max(78, hudRect.bottom + promptH + 10);
+    var botSafe = Math.max(72, H - conRect.top + 8);
     var padX = Math.max(10, Math.min(26, W * 0.025));
-    var availH = Math.max(240, H - topSafe - botSafe);
+    var availH = Math.max(120, H - topSafe - botSafe);
     var availW = Math.max(260, W - padX * 2);
 
     play.x = padX;
@@ -1633,7 +1751,7 @@
     play.portrait = H > W * 1.06;
 
     var wantCols = play.portrait ? 4 : 7;
-    var wantRows = play.portrait ? 6 : 4;
+    var wantRows = play.portrait ? 6 : 3;
 
     if(grid.cells.length === 0){
       grid.cols = wantCols;
@@ -1666,12 +1784,17 @@
     }
 
     var cs = Math.floor(Math.min(availW / grid.cols, availH / grid.rows));
-    grid.cellSize = Math.max(76, cs);
+    grid.cellSize = Math.max(H < 520 ? 42 : 64, cs);
     var gw = grid.cellSize * grid.cols;
     var gh = grid.cellSize * grid.rows;
     grid.x0 = Math.round(play.x + (availW - gw) * 0.5);
     grid.y0 = Math.round(play.y + (availH - gh) * 0.5);
-    play.scale = Math.max(0.68, Math.min(1.18, grid.cellSize / 118));
+    play.scale = Math.max(H < 520 ? 1.45 : 1.2, Math.min(2.05, grid.cellSize / 62));
+    if(promptEl && H >= 520){
+      promptEl.style.top = Math.round(hudRect.bottom + 6) + "px";
+    } else if(promptEl){
+      promptEl.style.top = "";
+    }
   }
 
   /* ==================== AUTO-CONNECTING TRACK GRAPH ==================== */
@@ -1798,18 +1921,24 @@
   }
 
   function loadBootStarterTrack(){
-    if(RILEY_MODE){
-      // Riley (age 2): start with a ready-to-drive closed Oval loop so tapping DRIVE works seamlessly!
+    if(STAGE <= 1){
       loadPreset("oval");
       return;
     }
+    if(STAGE === 2){
+      loadPreset(Math.random() < 0.5 ? "oval" : "bigloop");
+      return;
+    }
+    if(STAGE >= 4){
+      loadPreset("bigloop");
+      return;
+    }
     if(!play.portrait){
-      // 7x4: Welcoming 8-tile wooden starter track with sparkling brook bridge + pulsing next-tile hint!
       layOrderedPath(
-        [[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[4,2],[3,2]],
+        [[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[4,1],[3,1]],
         false,
-        [[3,1,"bridge"]],
-        [[0,0,"pine"],[6,0,"pine"],[0,3,"cow"],[3,3,"station"],[6,3,"pond"]]
+        [[3,0,"bridge"]],
+        [[0,2,"pine"],[6,0,"pine"],[0,1,"cow"],[6,2,"station"],[6,1,"pond"]]
       );
     } else {
       // 4x6 portrait: Welcoming 8-tile wooden starter track with bridge + pulsing hint to close loop!
@@ -1829,26 +1958,26 @@
     } else if(presetKey === "oval"){
       if(!play.portrait){
         layOrderedPath(
-          [[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[4,2],[3,2],[2,2],[1,2]],
+          [[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[4,2],[3,2],[2,2],[1,2],[1,1]],
           true,
-          [[3,1,"bridge"],[4,2,"crossing"]],
-          [[0,0,"pine"],[6,0,"pine"],[0,3,"cow"],[3,3,"station"],[6,3,"pond"]]
+          [[3,0,"bridge"],[4,2,"crossing"]],
+          [[0,0,"pine"],[6,0,"pine"],[0,2,"cow"],[6,2,"station"],[3,1,"pond"]]
         );
       } else {
         layOrderedPath(
-          [[1,1],[2,1],[2,2],[2,3],[2,4],[1,4],[1,3],[1,2]],
+          [[0,1],[1,1],[2,1],[3,1],[3,2],[3,3],[3,4],[2,4],[1,4],[0,4],[0,3],[0,2]],
           true,
-          [[2,2,"bridge"],[1,3,"crossing"]],
-          [[0,0,"pine"],[3,0,"cow"],[0,3,"pond"],[3,4,"station"],[0,5,"pine"]]
+          [[2,1,"bridge"],[0,3,"crossing"]],
+          [[1,5,"cow"],[2,5,"pond"],[3,5,"station"],[0,5,"pine"]]
         );
       }
     } else if(presetKey === "bigloop"){
       if(!play.portrait){
         layOrderedPath(
-          [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[6,1],[6,2],[6,3],[5,3],[4,3],[4,2],[3,2],[2,2],[2,3],[1,3],[0,3],[0,2],[0,1]],
+          [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[6,1],[6,2],[5,2],[4,2],[3,2],[2,2],[1,2],[0,2],[0,1]],
           true,
           [[3,0,"tunnel"],[6,1,"crossing"],[3,2,"bridge"]],
-          [[2,1,"cow"],[4,1,"pond"],[3,3,"station"],[5,2,"pine"]]
+          [[2,1,"cow"],[4,1,"pond"],[3,1,"station"],[5,1,"pine"]]
         );
       } else {
         layOrderedPath(
@@ -2602,7 +2731,7 @@
         y: y + (Math.random() - 0.5) * (big ? 12 : 4),
         vx: (Math.random() - 0.5) * (big ? 44 : 18),
         vy: -(big ? 38 + Math.random() * 42 : 18 + Math.random() * 20),
-        r: (big ? 11 + Math.random() * 10 : 6 + Math.random() * 5) * play.scale,
+        r: (big ? 7 + Math.random() * 5 : 3.5 + Math.random() * 2.5) * play.scale,
         life: 0,
         maxLife: big ? 1.15 + Math.random() * 0.45 : 0.8 + Math.random() * 0.35
       });
@@ -3843,10 +3972,11 @@
   }
 
   function drawSteamAndParticles(){
+    steamPuffs.length = 0;
     steamPuffs.forEach(function(p){
       var f = p.life / p.maxLife;
-      var alpha = Math.max(0, (1 - f) * 0.92);
-      var rad = p.r * (0.75 + f * 1.15);
+      var alpha = Math.max(0, (1 - f) * 0.38);
+      var rad = p.r * (0.45 + f * 0.55);
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.fillStyle = "#ffffff";
@@ -5005,6 +5135,8 @@
     goStopBtn.classList.toggle("paused", !state.running);
     goStopBtn.setAttribute("aria-pressed", state.running ? "true" : "false");
     goStopBtn.setAttribute("aria-label", state.running ? "Pause Train" : "Go Train");
+    var goLbl = document.getElementById("goStopLbl");
+    if(goLbl) goLbl.textContent = state.running ? "Stop" : "Go";
     pauseSvg.style.display = state.running ? "block" : "none";
     goSvg.style.display = state.running ? "none" : "block";
 
@@ -5046,6 +5178,8 @@
     triggerWhistle(true);
     spawnSparkles(play.cx, play.cy, ["#ffd43b", "#69db7c", "#74c0fc", "#ffffff"], 18, "star");
     playTrainGuide("hoot-trn-drive", "hoot-yay-2", false);
+    var drivePrompt = document.getElementById("trainPrompt");
+    if(drivePrompt) drivePrompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> All aboard. Blow the whistle, change speed, or tap cab view to ride inside.";
     idleReminded = false;
     armIdle();
   }
@@ -5059,12 +5193,24 @@
     playMarimbaNote(587.33, 0, 0.12);
     playMarimbaNote(783.99, 0.06, 0.12);
     playTrainGuide("hoot-trn-build", "hoot-tap-big-btn", false);
+    var buildPrompt = document.getElementById("trainPrompt");
+    if(buildPrompt) buildPrompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Tap the glowing spots to snap wooden tracks together, then tap drive.";
     idleReminded = false;
     armIdle();
   }
 
   function showWinCelebration(){
     clearIdle();
+    var winStars = document.getElementById("winStars");
+    var winStarLine = document.getElementById("winStarLine");
+    var shown = Math.max(0, state.stars);
+    if(winStars){
+      var marks = "";
+      for(var wi = 0; wi < Math.max(5, shown); wi++) marks += wi < shown ? "★" : "☆";
+      winStars.textContent = marks;
+    }
+    if(winStarLine) winStarLine.textContent = shown + (shown === 1 ? " star" : " stars");
+    if(starCountEl) starCountEl.textContent = String(shown);
     winOverlay.hidden = false;
     playStationCheerSfx();
     spawnSparkles(W * 0.5, H * 0.35, ["#ffd43b", "#69db7c", "#74c0fc", "#ff6b6b", "#ffffff"], 26, "star");
@@ -5267,6 +5413,20 @@
     showWinCelebration();
   });
 
+  function goHome(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({ hootGameNav: "homeschooling-app-mockup" }, "*");
+        return;
+      }
+    }catch(e){}
+    window.location.href = "../index.html";
+  }
+  var homeBtn = document.getElementById("homeBtn");
+  if(homeBtn) homeBtn.addEventListener("click", goHome);
+  var homePlayBtn = document.getElementById("homePlayBtn");
+  if(homePlayBtn) homePlayBtn.addEventListener("click", goHome);
+
   againBtn.addEventListener("click", function(){
     ensureAudio();
     winOverlay.hidden = true;
@@ -5274,10 +5434,17 @@
     state.winShownOnce = false;
     state.cabView = false;
     state.appMode = "build";
+    state.carCount = 1;
+    state.carTheme = 0;
+    state.speed = STAGE <= 2 ? "slow" : "cruise";
+    state.dir = 1;
+    state.running = true;
+    state.whistles = 0;
     loadBootStarterTrack();
     syncHudUi();
     measurePlayfield();
     rebuildTrackSpline(false);
+    if(STAGE <= 1) enterDriveMode();
     if(driveCueFinger) driveCueFinger.style.display = "";
     if(whistleCueFinger) whistleCueFinger.style.display = "";
     playTrainGuide("hoot-trn-welcome", "hoot-welcome", false);
@@ -5333,7 +5500,7 @@
     }
 
     // DRIVE MODE — FIRST-PERSON CAB VIEW INTERACTIONS
-    var hitBoost = RILEY_MODE ? 1.35 : 1.0;
+    var hitBoost = YOUNG_MODE ? 1.35 : 1.0;
     if(state.cabView){
       var bell = cab.hitZones.bell;
       if(bell && Math.hypot(x - bell.x, y - bell.y) <= bell.r * hitBoost){
@@ -5538,7 +5705,7 @@
         steamAcc -= 1;
         spawnSteam(
           engineSample.x + Math.cos(engineSample.angle) * 17 * play.scale,
-          engineSample.y + Math.sin(engineSample.angle) * 17 * play.scale,
+          engineSample.y + Math.sin(engineSample.angle) * 17 * play.scale - 22 * play.scale,
           false
         );
       }
@@ -5589,8 +5756,19 @@
         if(cell.prop === "station"){
           var sCtr = cellCenter(c, r);
           var eng = units[0];
-          var close = state.appMode === "drive" && state.running && eng && Math.hypot(eng.x - sCtr.x, eng.y - sCtr.y) < grid.cellSize * 1.35;
+          var close = state.appMode === "drive" && state.running && eng && Math.hypot(eng.x - sCtr.x, eng.y - sCtr.y) < grid.cellSize * 2.8;
           cell.cheer = close ? Math.min(1, cell.cheer + dt * 4) : Math.max(0, cell.cheer - dt * 2.5);
+          if(close && !cell.starred){
+            cell.starred = true;
+            cell.starAway = 0;
+            earnStar(sCtr.x, sCtr.y - 20);
+            playStationCheerSfx();
+          }
+          if(cell.starred && !close){
+            cell.starAway = (cell.starAway || 0) + dt;
+            if(cell.starAway > 1.1 && state.stars < STAR_GOAL) cell.starred = false;
+          }
+          if(state.appMode !== "drive"){ cell.starred = false; cell.starAway = 0; }
         }
       }
     }
@@ -5710,8 +5888,27 @@
 
   syncHudUi();
   handleResize();
-  speakCurrentModeGuide(true);
-  armIdle();
+  function startTrainFromTap(){
+    if(gameStarted) return;
+    gameStarted = true;
+    var gate = document.getElementById("tapGate");
+    if(gate) gate.hidden = true;
+    unlockAudioOnce();
+    var prompt = document.getElementById("trainPrompt");
+    if(STAGE <= 1){
+      enterDriveMode();
+      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> All aboard. Blow the whistle, change speed, or tap cab view to ride inside.";
+    } else {
+      speakCurrentModeGuide(true);
+      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Tap the glowing spots to snap wooden tracks together, then tap drive.";
+    }
+    armIdle();
+  }
+  var tapGateBtn = document.getElementById("tapGateBtn");
+  if(tapGateBtn){
+    tapGateBtn.addEventListener("pointerdown", function(e){ e.preventDefault(); startTrainFromTap(); });
+    tapGateBtn.addEventListener("click", startTrainFromTap);
+  }
   requestAnimationFrame(function(){
     measurePlayfield();
     rebuildTrackSpline(false);

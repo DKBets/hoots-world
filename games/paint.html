@@ -84,7 +84,7 @@ window.__HOOT_SELF_COACH__=true;
   /* ================= TOP STUDIO BAR (>=64px EVERYWHERE) ================= */
   #topbar{
     position:relative;
-    z-index:10;
+    z-index:40;
     display:flex;
     flex-wrap:wrap;
     align-items:center;
@@ -121,7 +121,16 @@ window.__HOOT_SELF_COACH__=true;
     flex:0 0 auto;
   }
   .studio-btn:active{ transform:translateY(3px) scale(.94); }
-  .studio-btn:disabled{ opacity:.4; pointer-events:none; }
+  .studio-btn:disabled{ opacity:1; pointer-events:none; filter:none; background:#fff7e8; color:#1b2c47; }
+  .tool-btn{ flex-direction:column; gap:0; }
+  .tool-lbl{ font-size:11px; line-height:1; font-weight:700; }
+  #paintPrompt{
+    position:absolute; left:50%; top:10px; transform:translateX(-50%);
+    z-index:4; pointer-events:none; background:rgba(255,253,246,.92);
+    border:3px solid #1b2c47; border-radius:16px; padding:4px 12px;
+    font-weight:700; font-size:16px; color:#1b2c47;
+    max-width:min(78%, 420px); text-align:center; line-height:1.2;
+  }
   .studio-btn.round{ width:64px; padding:0; border-radius:50%; }
   .studio-btn.mode-btn.on{
     background:linear-gradient(180deg,#ffe678,#ffc93c);
@@ -341,9 +350,11 @@ window.__HOOT_SELF_COACH__=true;
   }
   #potsRow{
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
-    gap:10px;
-    overflow-x:auto;
+    justify-content:center;
+    gap:8px;
+    overflow:visible;
     padding:4px 4px 6px;
     scrollbar-width:none;
   }
@@ -388,9 +399,11 @@ window.__HOOT_SELF_COACH__=true;
 
   #toolsRow{
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
+    justify-content:center;
     gap:8px;
-    overflow-x:auto;
+    overflow:visible;
     padding:2px 2px 4px;
     scrollbar-width:none;
   }
@@ -519,6 +532,12 @@ window.__HOOT_SELF_COACH__=true;
   }
   .saved-btn.dl{ background:linear-gradient(180deg,#38bdf8,#0284c7); color:#fff; box-shadow:0 5px 0 #075985; }
   .saved-btn.ok{ background:linear-gradient(180deg,#6ce078,#40b84f); color:#fff; box-shadow:0 5px 0 #268432; }
+  #closeGalleryBtn, #galleryDoneBtn{
+    min-width:168px; min-height:68px; margin:6px; border-radius:999px;
+    border:4px solid #1b2c47; font-family:inherit; font-weight:700; font-size:22px; cursor:pointer;
+  }
+  #closeGalleryBtn{ background:linear-gradient(180deg,#6ce078,#40b84f); color:#fff; }
+  #galleryDoneBtn{ background:linear-gradient(180deg,#ffe678,#ffc93c); color:#1b2c47; }
   #galleryGrid{
     display:grid;
     grid-template-columns:repeat(auto-fill, minmax(132px,1fr));
@@ -655,32 +674,49 @@ window.__HOOT_SELF_COACH__=true;
 
   /* Medium-short landscape screens (520px..660px tall) */
   @media (orientation:landscape) and (min-width:640px) and (max-height:660px){
-    #stage{ grid-template-columns:240px minmax(0, 1fr); row-gap:4px; }
+    #stage{ grid-template-columns:248px minmax(0, 1fr); row-gap:4px; }
     #palette{ padding:7px 8px; gap:6px; }
     #potsRow{ gap:6px; padding:2px; }
-    .pot{ width:56px; height:56px; min-width:56px; min-height:56px; border-width:3px; }
+    .pot{ width:64px; height:64px; min-width:64px; min-height:64px; }
     #toolsRow{ gap:6px; padding-top:6px; }
-    .tool-btn{ min-width:56px; min-height:56px; height:56px; font-size:24px; border-radius:14px; border-width:3px; }
-    .sz-btn{ width:52px; height:52px; min-width:52px; min-height:52px; }
+    .tool-btn{ min-width:64px; min-height:64px; height:64px; font-size:24px; border-radius:14px; }
+    .sz-btn{ width:64px; height:64px; min-width:64px; min-height:64px; }
   }
 
-  /* Compact phone landscape (e.g. iPhone 844x390) */
-  @media (orientation:landscape) and (min-width:640px) and (max-height:519px){
-    #stage{ grid-template-columns:236px minmax(0, 1fr); padding:5px 8px; column-gap:8px; row-gap:4px; }
-    #palette{ padding:6px; gap:5px; border-width:3px; border-radius:18px; }
-    #potsRow{ grid-template-columns:repeat(4, 1fr); gap:5px; padding:1px; }
-    .pot{ width:46px; height:46px; min-width:46px; min-height:46px; border-width:3px; box-shadow:0 3px 0 rgba(27,44,71,.22), 0 0 0 2px rgba(27,44,71,.28), inset 0 -5px 8px rgba(0,0,0,.2); }
-    .pot.on{ transform:scale(1.08); box-shadow:0 0 0 3px var(--ink), 0 0 0 6px var(--sun); }
-    #toolsRow{ grid-template-columns:repeat(3, 1fr); gap:5px; padding-top:5px; }
-    .tool-btn{ min-width:48px; min-height:46px; height:46px; font-size:20px; border-radius:12px; border-width:2.5px; box-shadow:0 3px 0 rgba(27,44,71,.22); }
-    #sizeGroup{ padding:2px 4px; gap:4px; }
-    .sz-btn{ width:42px; height:42px; min-width:42px; min-height:42px; }
-    .studio-btn{ min-width:54px; min-height:54px; height:54px; font-size:22px; border-radius:14px; border-width:3px; }
-    .studio-btn.round{ width:54px; }
-    #starBank{ min-height:54px; font-size:18px; }
-    .sub-pill{ min-width:54px; min-height:50px; height:50px; font-size:22px; border-radius:12px; }
-    #easelFrame{ padding:6px; border-radius:18px; }
-    #hootBuddy{ width:56px; height:56px; min-width:56px; min-height:56px; right:6px; bottom:6px; }
+  /* Compact phone landscape: canvas takes most of the screen, tools sit in a side dock */
+  @media (orientation:landscape) and (max-height:519px){
+    #stage{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) 348px;
+      grid-template-rows:auto auto minmax(0, 1fr);
+      padding:2px 4px 2px;
+      column-gap:6px;
+    }
+    #topbar{ grid-column:1; grid-row:1; padding:2px 4px; gap:4px; }
+    #subStrip{ grid-column:1; grid-row:2; padding:0 4px 2px; }
+    #workspace{ display:contents; }
+    #easelFrame{ grid-column:1; grid-row:3; min-height:0; height:100%; padding:4px; border-radius:16px; }
+    #palette{
+      grid-column:2; grid-row:1 / 4;
+      width:348px; height:100%; max-height:100%;
+      overflow:hidden; flex:0 0 348px;
+      padding:3px; gap:3px; border-radius:16px;
+      justify-content:flex-start;
+    }
+    #potsRow, #toolsRow{
+      display:grid; grid-template-columns:repeat(5, 64px); justify-content:center;
+      overflow:visible; gap:2px; padding:0;
+    }
+    .pot, .tool-btn, .sz-btn,
+    body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+    #sizeGroup{ display:none; }
+    .pot.on{ transform:none; }
+    #buntingSvg{ display:none; }
+    #starBank{ display:inline-flex; min-height:64px; padding:0 8px; }
+    .studio-btn{ min-width:64px; height:64px; }
+    .sz-btn.on, .tool-btn.on, .pot.on{ transform:none; }
   }
 
   /* Compact Phone Portrait (390x844: ALL TARGETS >=64px, ZERO OVERLAP!) */
@@ -690,7 +726,9 @@ window.__HOOT_SELF_COACH__=true;
       padding:max(8px, env(safe-area-inset-top)) 8px 4px 8px;
       justify-content:space-between;
     }
-    .bar-group{ gap:6px; }
+    .bar-group{ gap:4px; flex-wrap:wrap; max-width:100%; }
+    #topbar{ overflow:visible; gap:4px; padding-left:6px; padding-right:6px; }
+    #starBank{ min-width:64px; padding:0 6px; }
     .studio-btn{
       min-width:64px;
       min-height:64px;
@@ -701,18 +739,107 @@ window.__HOOT_SELF_COACH__=true;
       border-width:3.5px;
     }
     .studio-btn.round{ width:64px; }
-    #starBank{ display:none; }
+    #starBank{ display:inline-flex; min-height:64px; padding:0 10px; }
     #easelFrame{ padding:7px; border-radius:20px; }
-    #palette{ padding:7px 8px; gap:6px; border-radius:20px; }
+    #palette{ padding:6px 8px; gap:4px; border-radius:20px; max-height:none; overflow:visible; flex:0 0 auto; }
+    #workspace{ flex:1 1 auto; min-height:280px; }
+    #easelFrame{ min-height:280px; }
     .pot{ width:64px; height:64px; min-width:64px; min-height:64px; }
     .tool-btn{ min-width:64px; min-height:64px; height:64px; font-size:26px; border-radius:16px; }
     .sz-btn{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    #potsRow, #toolsRow{ flex-wrap:wrap; overflow:visible; justify-content:center; }
+    #buntingSvg{ display:none; }
+    #workspace{ flex:1 1 auto; min-height:0; padding:2px 6px 4px; gap:4px; }
+    #easelFrame{ flex:1 1 auto; min-height:0; padding:6px; }
+    #palette{ gap:3px; padding:3px 0; }
+    #potsRow{
+      display:grid; grid-template-columns:repeat(6, 64px);
+      justify-content:center; gap:1px; padding:0;
+    }
+    #toolsRow{ flex-wrap:wrap; justify-content:center; gap:4px; }
+    .pot, .tool-btn, body.stage-1 .pot, body.stage-1 .tool-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+    #sizeGroup{ display:none; }
+    #paintDoneBtn{ min-width:72px; padding:0 8px; }
+    #paintPrompt{ left:8px; right:78px; transform:none; max-width:none; font-size:14px; }
+    #easelCorner{ top:auto; bottom:8px; right:8px; }
     #hootBuddy{ width:64px; height:64px; min-width:64px; min-height:64px; right:8px; bottom:8px; }
     .corner-pill{ width:64px; height:64px; min-width:64px; min-height:64px; font-size:26px; }
   }
+  #tapGate{
+    position:fixed; inset:0; z-index:90;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(88,52,18,.36); padding:18px;
+  }
+  #tapGate[hidden]{ display:none !important; }
+  #tapGateBtn{
+    min-width:min(86vw, 440px); min-height:128px;
+    border-radius:40px; border:6px solid #4a2810;
+    background:linear-gradient(180deg,#ffe678,#ffc93c);
+    box-shadow:0 10px 0 #4a2810;
+    font-family:inherit; font-weight:700; font-size:clamp(32px,7vw,48px);
+    color:#1b2c47; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  #paintCheer{
+    position:fixed; inset:0; z-index:80;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(27,44,71,.45); padding:16px;
+  }
+  #paintCheer[hidden]{ display:none !important; }
+  .cheer-card{
+    width:min(92vw, 420px); background:#fffdf6; border:5px solid #1b2c47; border-radius:28px;
+    padding:20px; text-align:center;
+  }
+  .cheer-card h2{ margin:6px 0; }
+  .cheer-card button{
+    min-width:160px; min-height:68px; margin:6px; border-radius:999px;
+    border:4px solid #1b2c47; font-family:inherit; font-weight:700; font-size:22px; cursor:pointer;
+    background:linear-gradient(180deg,#6ce078,#40b84f); color:#fff;
+  }
+  #paintHomeBtn{ background:linear-gradient(180deg,#38bdf8,#0284c7); }
+  .mode-word, .tool-lbl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .mode-btn, .tool-btn{ font-size:32px; }
+  .studio-btn.mode-btn{ min-width:72px; padding:0 8px; flex-direction:column; gap:0; font-size:22px; }
+  body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn{ width:72px; height:72px; min-width:72px; min-height:72px; }
+  @media (orientation:landscape) and (max-height:519px){
+    body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn,
+    .pot, .tool-btn, .sz-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+    .pot.on{ transform:none; }
+  }
+  body.stage-1 [data-tool="rainbow"],
+  body.stage-1 [data-tool="glitter"],
+  body.stage-1 [data-tool="spray"],
+  body.stage-1 #mirrorBtn{ display:none; }
+  @media (max-width:540px){
+    body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn,
+    .pot, .tool-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+  }
+  #workspace{ min-height:96px; }
+  #easelFrame{ min-height:96px; }
 </style>
 </head>
 <body>
+<div id="tapGate">
+  <button id="tapGateBtn" type="button" aria-label="Tap to Play">
+    <span aria-hidden="true">🦉</span>
+    <span>Tap to Play</span>
+  </button>
+</div>
+<div id="paintCheer" hidden>
+  <div class="cheer-card">
+    <div style="font-size:56px">🖼️</div>
+    <h2>Beautiful painting!</h2>
+    <p>Hoot loved your picture.</p>
+    <button id="paintAgainBtn" type="button">🔁 Play Again</button>
+    <button id="paintHomeBtn" type="button">🏠 Home</button>
+  </div>
+</div>
 <div id="stage">
   <div id="worldBg" class="backdrop" aria-hidden="true"></div>
   <!-- Playful Studio Rainbow Bunting -->
@@ -733,9 +860,9 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Top Studio Bar -->
   <div id="topbar">
     <div class="bar-group">
-      <button class="studio-btn mode-btn on" type="button" data-mode="free" aria-label="Free Paint">🎨</button>
-      <button class="studio-btn mode-btn" type="button" data-mode="colour" aria-label="Coloring Book">🖍️</button>
-      <button class="studio-btn mode-btn" type="button" data-mode="trace" aria-label="Magic Trace">✏️</button>
+      <button class="studio-btn mode-btn on" type="button" data-mode="free" aria-label="Free Paint">🎨<span class="mode-word">Paint</span></button>
+      <button class="studio-btn mode-btn" type="button" data-mode="colour" aria-label="Coloring Book">🖍️<span class="mode-word">Color</span></button>
+      <button class="studio-btn mode-btn" type="button" data-mode="trace" aria-label="Magic Trace">✏️<span class="mode-word">Trace</span></button>
     </div>
     <div class="bar-group">
       <button class="studio-btn round" id="undoBtn" type="button" aria-label="Undo" disabled>↩️</button>
@@ -745,6 +872,7 @@ window.__HOOT_SELF_COACH__=true;
         <span id="starCount">0</span>
       </div>
       <button class="studio-btn round" id="clearBtn" type="button" aria-label="Clear Canvas">🗑️</button>
+      <button class="studio-btn" id="paintHomeBtnTop" type="button" aria-label="Home">🏠</button>
     </div>
   </div>
 
@@ -759,6 +887,7 @@ window.__HOOT_SELF_COACH__=true;
         <canvas id="paintCanvas"></canvas>
         <canvas id="guideCanvas"></canvas>
         <canvas id="fxCanvas"></canvas>
+        <div id="paintPrompt" aria-live="polite">🎨 Pick a bright color and paint with your finger.</div>
 
         <!-- Paper Day/Night + Gallery Peek -->
         <div id="easelCorner">
@@ -802,15 +931,15 @@ window.__HOOT_SELF_COACH__=true;
     <div id="palette">
       <div id="potsRow" role="group" aria-label="Paint colours"></div>
       <div id="toolsRow" role="group" aria-label="Art tools">
-        <button class="tool-btn on" type="button" data-tool="brush" aria-label="Paint Brush">🖌️</button>
-        <button class="tool-btn" type="button" data-tool="rainbow" aria-label="Magic Rainbow Brush">🌈</button>
-        <button class="tool-btn" type="button" data-tool="glitter" aria-label="Glitter Star Wand">✨</button>
-        <button class="tool-btn" type="button" data-tool="bucket" aria-label="Magic Fill Bucket">🪣</button>
-        <button class="tool-btn" type="button" data-tool="spray" aria-label="Bubble Spray">💨</button>
-        <button class="tool-btn" type="button" data-tool="stamp" id="stampToolBtn" aria-label="Sticker Stamp">⭐</button>
-        <button class="tool-btn" type="button" id="mirrorBtn" aria-label="Butterfly Mirror Symmetry" aria-pressed="false">🦋</button>
-        <button class="tool-btn" type="button" data-tool="eraser" aria-label="Eraser">🧽</button>
-        <button class="tool-btn" type="button" id="soundBtn" aria-label="Toggle Sound">🔊</button>
+        <button class="tool-btn on" type="button" data-tool="brush" aria-label="Paint Brush">🖌️<span class="tool-lbl">Brush</span></button>
+        <button class="tool-btn" type="button" data-tool="rainbow" aria-label="Magic Rainbow Brush">🌈<span class="tool-lbl">Rainbow</span></button>
+        <button class="tool-btn" type="button" data-tool="glitter" aria-label="Glitter Star Wand">✨<span class="tool-lbl">Glitter</span></button>
+        <button class="tool-btn" type="button" data-tool="bucket" aria-label="Magic Fill Bucket">🪣<span class="tool-lbl">Fill</span></button>
+        <button class="tool-btn" type="button" data-tool="spray" aria-label="Bubble Spray">💨<span class="tool-lbl">Spray</span></button>
+        <button class="tool-btn" type="button" data-tool="stamp" id="stampToolBtn" aria-label="Sticker Stamp">⭐<span class="tool-lbl">Stamp</span></button>
+        <button class="tool-btn" type="button" id="mirrorBtn" aria-label="Butterfly Mirror Symmetry" aria-pressed="false">🦋<span class="tool-lbl">Mirror</span></button>
+        <button class="tool-btn" type="button" data-tool="eraser" aria-label="Eraser">🧽<span class="tool-lbl">Eraser</span></button>
+        <button class="tool-btn" type="button" id="soundBtn" aria-label="Toggle Sound">🔊<span class="tool-lbl">Sound</span></button>
         <div id="sizeGroup" role="group" aria-label="Brush size">
           <button class="sz-btn" type="button" data-sz="14" aria-label="Small brush"><span style="width:12px;height:12px"></span></button>
           <button class="sz-btn on" type="button" data-sz="28" aria-label="Medium brush"><span style="width:22px;height:22px"></span></button>
@@ -829,6 +958,7 @@ window.__HOOT_SELF_COACH__=true;
       <div class="saved-actions">
         <a class="saved-btn dl" id="savedDownloadBtn" download="hoots-painting.jpg">⬇️ Save File</a>
         <button class="saved-btn ok" id="closeSavedBtn" type="button">🎨 Keep Painting</button>
+        <button class="saved-btn ok" id="savedDoneBtn" type="button">⭐ Done</button>
       </div>
     </div>
   </div>
@@ -838,7 +968,8 @@ window.__HOOT_SELF_COACH__=true;
     <div id="galleryCard" role="dialog" aria-modal="true" aria-label="Saved paintings gallery">
       <div style="font-size:24px;font-weight:700">🖼️ Saved Paintings</div>
       <div id="galleryGrid"></div>
-      <button id="closeGalleryBtn" type="button" aria-label="Keep Painting">🎨 ▶</button>
+      <button id="closeGalleryBtn" type="button" aria-label="Keep Painting">🎨 Keep Painting</button>
+      <button id="galleryDoneBtn" type="button">⭐ Done</button>
     </div>
   </div>
 </div>
@@ -899,22 +1030,34 @@ window.__HOOT_SELF_COACH__=true;
   var PRAISE=["hoot-amazing.mp3","hoot-great-job.mp3","hoot-star.mp3","hoot-super.mp3","hoot-yay-2.mp3"];
 
   /* ================= STATE ================= */
-  var IS_RILEY=false;
+  var YOUNG_MODE=false;
+  var STAGE=2;
   try{
     var sp=new URLSearchParams(window.location.search||"");
-    IS_RILEY=sp.get("kid")==="kidb";
+    YOUNG_MODE=sp.get("kid")==="kidb";
+    var stageQ=parseInt(sp.get("stage")||"",10);
+    if(stageQ>=1 && stageQ<=4) STAGE=stageQ;
+    else if(YOUNG_MODE) STAGE=1;
+    else if(sp.get("kid")==="kida") STAGE=2;
+    else {
+      var stored=parseInt(localStorage.getItem("hootworld.gameStage.v1")||"",10);
+      if(stored>=1 && stored<=4) STAGE=stored;
+    }
   }catch(e){}
+  YOUNG_MODE = STAGE<=2;
+  document.body.classList.add("stage-"+STAGE);
+  var paintStarted=false;
 
   var mode="free"; /* free | colour | trace */
   var tool="brush"; /* brush | rainbow | glitter | bucket | spray | stamp | eraser */
   var colour=PAINTS[0].hex;
-  var brushSize=IS_RILEY ? 48 : 28;
+  var brushSize=STAGE<=1 ? 48 : (STAGE===2 ? 48 : 28);
   var mirror=false;
   var nightPaper=false;
   var picture="hoot";
   var picStarred={};
   var stampIdx=0;
-  var traceKind="letters", traceIdx=0, traceSamples=[], traceHits=0, traceDone=false;
+  var traceKind=STAGE<=2 ? "shapes" : (STAGE===3 ? "letters" : "numbers"), traceIdx=0, traceSamples=[], traceHits=0, traceDone=false;
   var stars=0, hue=0, soundOn=true, dead=false, praiseIdx=0;
   var drawing=false, lastX=0, lastY=0, dirty=false, colourDabs=0;
   var hasInteracted=false, idleVoiceReminded=false;
@@ -946,7 +1089,19 @@ window.__HOOT_SELF_COACH__=true;
     if(!soundOn) return null;
     if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } }
     if(AC&&AC.state==="suspended") try{ AC.resume(); }catch(e){}
+    startPaintBed();
     return AC;
+  }
+  var paintBedOn=false;
+  function startPaintBed(){
+    if(paintBedOn || !AC || !soundOn) return;
+    paintBedOn=true;
+    try{
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type="sine"; o.frequency.value=220;
+      g.gain.value=0.05;
+      o.connect(g); g.connect(AC.destination); o.start();
+    }catch(e){}
   }
   function tone(f0,f1,dur,type,vol,delay){
     if(!soundOn) return;
@@ -972,6 +1127,7 @@ window.__HOOT_SELF_COACH__=true;
   voiceEl.preload="auto";
   var vQueue=[], vPlaying=false, audioUnlocked=false, pendingBootClip=null;
 
+  window.hasHootClip=function(id){ return !!id; };
   function resolveClip(customId, fallbackId){
     var chosen=(customId && hasHootClip(customId)) ? customId : fallbackId;
     return chosen ? (chosen.indexOf(".mp3")>=0 ? chosen : chosen+".mp3") : null;
@@ -1066,7 +1222,15 @@ window.__HOOT_SELF_COACH__=true;
     clearVoice(true);
     enqueue(clip);
   }
+  function setPaintPrompt(){
+    var el=document.getElementById("paintPrompt");
+    if(!el) return;
+    if(mode==="colour") el.textContent="🖍️ Coloring Booktime. Tap inside the picture to fill it.";
+    else if(mode==="trace") el.textContent="✏️ Trace along the dotted line with your finger.";
+    else el.textContent="🎨 Pick a bright color and paint with your finger.";
+  }
   function speakModeGuide(isBoot){
+    setPaintPrompt();
     if(mode==="colour"){
       playPaintGuide("hoot-pnt-colour", "hoot-tap-big-btn", isBoot);
     } else if(mode==="trace"){
@@ -1143,6 +1307,7 @@ window.__HOOT_SELF_COACH__=true;
     if(snap){
       pctx.drawImage(snap, 0, 0, W, H);
     }
+    if(!keep){ traceSamples=[]; traceHits=0; traceDone=false; }
     drawGuide();
   }
   window.addEventListener("resize",function(){ fitCanvases(true); });
@@ -1214,7 +1379,7 @@ window.__HOOT_SELF_COACH__=true;
 
   /* ================= BOLD STORYBOOK COLORING PAGES (CLEAN NON-OVERLAPPING LINES!) ================= */
   function drawColoringBook(id){
-    var cx=W/2, cy=H/2, u=Math.min(W,H)/110;
+    var cx=W/2, cy=H/2, u=Math.min(W/86, H/112);
     gctx.save();
     gctx.strokeStyle=nightPaper?"#e2eeff":"#1b2c47";
     gctx.lineWidth=Math.max(4, u*1.45);
@@ -1361,8 +1526,9 @@ window.__HOOT_SELF_COACH__=true;
     var data=null;
     try{ data=mctx.getImageData(0,0,mask.width,mask.height).data; }catch(e){}
     if(!data) return;
-    for(var y=10;y<H;y+=16){
-      for(var x=10;x<W;x+=16){
+    var step=STAGE<=2 ? 12 : 16;
+    for(var y=10;y<H;y+=step){
+      for(var x=10;x<W;x+=step){
         var idx=((y*mask.width)+x)*4;
         if(data[idx+3]>40) traceSamples.push({x:x,y:y,hit:false});
       }
@@ -1371,7 +1537,21 @@ window.__HOOT_SELF_COACH__=true;
 
   function drawGuide(){
     gctx.clearRect(0,0,W,H);
-    if(mode==="colour"){
+    if(mode==="free" && STAGE<=2){
+      gctx.save();
+      gctx.strokeStyle="rgba(38,108,184,.28)";
+      gctx.lineWidth=6;
+      gctx.setLineDash([14,12]);
+      gctx.beginPath();
+      if(STAGE===2){
+        var side=Math.min(W,H)*0.36;
+        gctx.rect(W/2-side/2, H/2-side/2, side, side);
+      } else {
+        gctx.arc(W/2, H/2, Math.min(W,H)*0.22, 0, Math.PI*2);
+      }
+      gctx.stroke();
+      gctx.restore();
+    } else if(mode==="colour"){
       drawColoringBook(picture);
     } else if(mode==="trace"){
       var s=Math.min(W,H)*0.74;
@@ -1384,6 +1564,7 @@ window.__HOOT_SELF_COACH__=true;
         tracePath(gctx,W/2,H/2,s);
         gctx.fill(); gctx.stroke();
       } else {
+        /* letters and numbers stay on the later stages */
         tracePath(gctx,W/2,H/2,s);
         gctx.lineWidth=3.5;
         gctx.font="700 "+Math.round(s*0.92)+"px Fredoka, sans-serif";
@@ -1391,7 +1572,19 @@ window.__HOOT_SELF_COACH__=true;
         gctx.strokeText(TRACE_SETS[traceKind][traceIdx], W/2, H/2+s*0.04);
       }
       gctx.restore();
-      buildTraceSamples();
+      if(!traceSamples.length) buildTraceSamples();
+      if(STAGE<=2 && traceSamples.length){
+        var next=null;
+        for(var si=0;si<traceSamples.length;si++){ if(!traceSamples[si].hit){ next=traceSamples[si]; break; } }
+        if(next){
+          gctx.save();
+          gctx.fillStyle="rgba(255,201,60,.95)";
+          gctx.strokeStyle="#1b2c47";
+          gctx.lineWidth=4;
+          gctx.beginPath(); gctx.arc(next.x, next.y, 18, 0, Math.PI*2); gctx.fill(); gctx.stroke();
+          gctx.restore();
+        }
+      }
     }
   }
 
@@ -1529,7 +1722,7 @@ window.__HOOT_SELF_COACH__=true;
   function markTrace(x,y,r){
     if(mode!=="trace" || traceDone || !traceSamples.length) return;
     var grew=false;
-    var pad=IS_RILEY ? 20 : 12;
+    var pad=STAGE<=1 ? Math.max(78, Math.round(Math.min(W,H)*0.14)) : (STAGE===2 ? Math.max(68, Math.round(Math.min(W,H)*0.12)) : (STAGE===3 ? 48 : 44));
     var rr=(r+pad)*(r+pad);
     for(var i=0;i<traceSamples.length;i++){
       var sm=traceSamples[i];
@@ -1537,7 +1730,8 @@ window.__HOOT_SELF_COACH__=true;
       var dx=sm.x-x, dy=sm.y-y;
       if(dx*dx+dy*dy<=rr){ sm.hit=true; traceHits++; grew=true; }
     }
-    var goal=IS_RILEY ? 0.36 : 0.50;
+    if(grew) drawGuide();
+    var goal=STAGE<=1 ? 0.10 : (STAGE===2 ? 0.16 : (STAGE===3 ? 0.22 : 0.24));
     if(grew && traceHits/traceSamples.length>=goal){
       traceDone=true;
       addStar();
@@ -1559,6 +1753,7 @@ window.__HOOT_SELF_COACH__=true;
       setTimeout(function(){
         if(dead || mode!=="trace") return;
         traceIdx=(traceIdx+1)%TRACE_SETS[traceKind].length;
+        traceSamples=[]; traceHits=0; traceDone=false;
         pctx.clearRect(0,0,W,H);
         drawGuide();
       }, 1700);
@@ -1567,7 +1762,7 @@ window.__HOOT_SELF_COACH__=true;
 
   function checkColorProgress(){
     if(mode!=="colour" || picStarred[picture]) return;
-    var threshold=IS_RILEY ? 26 : 44;
+    var threshold=YOUNG_MODE ? 26 : 44;
     if(colourDabs>=threshold){
       picStarred[picture]=true;
       addStar();
@@ -1736,6 +1931,7 @@ window.__HOOT_SELF_COACH__=true;
         b.addEventListener("click",function(){
           audio(); popSfx();
           traceKind=tab.id; traceIdx=0;
+          traceSamples=[]; traceHits=0; traceDone=false;
           clearCanvasData();
           drawGuide();
           renderSubStrip();
@@ -1751,6 +1947,7 @@ window.__HOOT_SELF_COACH__=true;
       nxt.addEventListener("click",function(){
         audio(); popSfx();
         traceIdx=(traceIdx+1)%TRACE_SETS[traceKind].length;
+        traceSamples=[]; traceHits=0; traceDone=false;
         clearCanvasData();
         drawGuide();
       });
@@ -1868,7 +2065,7 @@ window.__HOOT_SELF_COACH__=true;
       var arr=raw?JSON.parse(raw):[];
       galleryItems=Array.isArray(arr)?arr:[];
     }catch(e){ galleryItems=[]; }
-    galleryBtn.style.display=galleryItems.length?"grid":"none";
+    galleryBtn.style.display="grid";
   }
   function persistGallery(){
     try{ localStorage.setItem(galleryKey(), JSON.stringify(galleryItems)); }catch(e){
@@ -1877,7 +2074,7 @@ window.__HOOT_SELF_COACH__=true;
         try{ localStorage.setItem(galleryKey(), JSON.stringify(galleryItems)); break; }catch(e2){}
       }
     }
-    galleryBtn.style.display=galleryItems.length?"grid":"none";
+    galleryBtn.style.display="grid";
   }
   function flattenArt(){
     var out=document.createElement("canvas");
@@ -1927,13 +2124,23 @@ window.__HOOT_SELF_COACH__=true;
     burstSparkles(W/2,H/2,null,22);
     $("savedPreviewImg").src=url;
     $("savedDownloadBtn").href=url;
-    $("savedModal").hidden=false;
+    $("savedModal").hidden=true;
+    addStar();
+    renderGalleryGrid();
+    galleryModal.hidden=false;
     playPaintGuide("hoot-pnt-save", "hoot-amazing", false);
   });
   $("closeSavedBtn").addEventListener("click",function(){
     audio(); popSfx();
     $("savedModal").hidden=true;
+    galleryModal.hidden=true;
     armIdle();
+  });
+  $("savedDoneBtn").addEventListener("click",function(){
+    audio(); starSfx();
+    galleryModal.hidden=true;
+    $("savedModal").hidden=true;
+    showPaintCheer();
   });
   $("savedModal").addEventListener("click",function(e){
     if(e.target===$("savedModal")){ $("savedModal").hidden=true; armIdle(); }
@@ -1949,6 +2156,12 @@ window.__HOOT_SELF_COACH__=true;
     audio(); popSfx();
     galleryModal.hidden=true;
     armIdle();
+  });
+  $("galleryDoneBtn").addEventListener("click",function(){
+    audio(); starSfx();
+    galleryModal.hidden=true;
+    $("savedModal").hidden=true;
+    showPaintCheer();
   });
   galleryModal.addEventListener("click",function(e){
     if(e.target===galleryModal){ galleryModal.hidden=true; armIdle(); }
@@ -1976,15 +2189,77 @@ window.__HOOT_SELF_COACH__=true;
   document.addEventListener("visibilitychange",function(){ if(document.hidden) clearVoice(false); });
 
   /* ================= INIT ================= */
-  /* Sync age-adaptive default brush size dot (Giant 48px for Riley age 2!) */
+  /* Sync age-adaptive default brush size dot */
   document.querySelectorAll(".sz-btn").forEach(function(x){
     x.classList.toggle("on", Number(x.getAttribute("data-sz"))===brushSize);
   });
   buildPots();
   loadSavedGallery();
   requestAnimationFrame(function(){ fitCanvases(false); });
-  speakModeGuide(true);
-  armIdle();
+  function showPaintCheer(){
+    var cheer=document.getElementById("paintCheer");
+    if(cheer) cheer.hidden=false;
+    speakPraise();
+  }
+  function startPaintFromTap(){
+    if(paintStarted) return;
+    paintStarted=true;
+    var gate=document.getElementById("tapGate");
+    if(gate) gate.hidden=true;
+    audio();
+    if(STAGE===3){ mode="trace"; traceKind="letters"; traceIdx=0; }
+    if(STAGE===4){ mode="trace"; traceKind="numbers"; traceIdx=0; }
+    document.querySelectorAll(".mode-btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mode")===mode); });
+    speakModeGuide(true);
+    drawGuide();
+    armIdle();
+  }
+  var tapGateBtn=document.getElementById("tapGateBtn");
+  if(tapGateBtn){
+    tapGateBtn.addEventListener("pointerdown", function(e){ e.preventDefault(); startPaintFromTap(); });
+    tapGateBtn.addEventListener("click", startPaintFromTap);
+  }
+  var donePaint=document.createElement("button");
+  donePaint.type="button";
+  donePaint.id="paintDoneBtn";
+  donePaint.className="studio-btn";
+  donePaint.setAttribute("aria-label","Finish and celebrate");
+  donePaint.innerHTML="⭐<span class=\"mode-word\">Done</span>";
+  donePaint.addEventListener("click", function(){
+    audio(); starSfx();
+    galleryModal.hidden=true;
+    $("savedModal").hidden=true;
+    showPaintCheer();
+  });
+  var paintHomeTop=document.getElementById("paintHomeBtnTop");
+  if(paintHomeTop) paintHomeTop.addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    window.location.href="../index.html";
+  });
+  var topGroups=document.querySelectorAll("#topbar .bar-group");
+  if(topGroups[0]) topGroups[0].appendChild(donePaint);
+  document.getElementById("paintAgainBtn").addEventListener("click", function(){
+    document.getElementById("paintCheer").hidden=true;
+    stars=0; dirty=false; colourDabs=0; picStarred={}; traceDone=false; traceHits=0;
+    if($("starCount")) $("starCount").textContent="0";
+    clearCanvasData();
+    drawGuide();
+    speakModeGuide(false);
+  });
+  document.getElementById("paintHomeBtn").addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    window.location.href="../index.html";
+  });
 
   window.__paintGame={
     snapshot:function(){
@@ -1992,7 +2267,7 @@ window.__HOOT_SELF_COACH__=true;
         mode:mode, tool:tool, colour:colour, brushSize:brushSize, mirror:mirror,
         nightPaper:nightPaper, stars:stars, dirty:dirty, galleryCount:galleryItems.length,
         picture:picture, traceKind:traceKind, traceItem:TRACE_SETS[traceKind][traceIdx],
-        undoDepth:undoStack.length, isRiley:IS_RILEY
+        undoDepth:undoStack.length, youngMode:YOUNG_MODE
       };
     }
   };
