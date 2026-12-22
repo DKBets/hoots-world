@@ -715,6 +715,7 @@
   body.stage-1 .doc-tool-btn, body.stage-1 .bay-btn{ min-height:76px; }
   @media (max-height: 500px){
     #hud{ padding-top:4px; }
+    #bubble{ max-width:34vw; font-size:13px; padding:6px 8px; }
     #badgeRibbon, .deck-header{ display:none; }
     #starBar{ display:flex; padding:4px 8px; min-width:148px; }
     .wstar{ font-size:22px; filter:none; opacity:.72; }
@@ -2118,7 +2119,10 @@
       var p = fireScreen(sx, sy, z.el.getAttribute("data-mark"));
       var halfW = (z.el.offsetWidth || 120) / 2;
       var halfH = (z.el.offsetHeight || 120) / 2;
+      var hud = document.getElementById("hud");
+      var hudBox = hud ? hud.getBoundingClientRect() : null;
       var topSafe = halfH + 4;
+      if(hudBox && hudBox.bottom > 20) topSafe = Math.max(topSafe, hudBox.bottom + halfH + 2);
       var botSafe = H - halfH - 4;
       if(deckBox && deckBox.top > 40) botSafe = Math.min(botSafe, deckBox.top - 4 - halfH);
       if(signBox && signBox.width > 8){
@@ -2131,7 +2135,7 @@
       p.x = Math.max(halfW + 4, Math.min(W - halfW - 4, p.x));
       p.y = Math.max(topSafe, Math.min(botSafe, p.y));
       if(signBox && z.id === "top" && p.y + halfH > signBox.top - 2){
-        p.y = Math.max(halfH + 2, signBox.top - halfH - 4);
+        p.y = Math.max(topSafe, signBox.top - halfH - 4);
       }
       z.el.style.left = p.x + "px";
       z.el.style.top = p.y + "px";
