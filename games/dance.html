@@ -82,7 +82,8 @@
   #tileGrid.few{ grid-template-columns:repeat(3, minmax(0,1fr)); }
   .dance-tile{ min-height:108px; border:4px solid #fff; border-radius:22px; color:#fff; font-size:56px; cursor:pointer;
     box-shadow:0 6px 0 var(--shade); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; position:relative; }
-  .dance-tile .lab{ font:700 14px/1 "Fredoka",sans-serif; }
+  .dance-tile .lab{ display:none; }
+  .dance-tile span:first-child{ font-size:1em; line-height:1; }
   .dance-tile.hint{ outline:5px solid #fff36a; box-shadow:0 0 0 6px rgba(255,243,106,.45), 0 6px 0 var(--shade); }
   .dance-tile.lit{ transform:translateY(3px) scale(.96); }
   .hand-cue{ position:absolute; top:-8px; right:4px; font-size:28px; animation:handBob .6s ease-in-out infinite alternate; }
@@ -116,8 +117,8 @@
     #discoBall{ width:56px; height:60px; align-self:flex-start; margin-top:2px; }
     #hootDancer{ width:clamp(148px, 42vh, 188px); }
     #goalCue{ min-height:64px; min-width:64px; font-size:36px; padding:4px 10px; }
-    .dance-tile{ min-height:64px; font-size:28px; }
-    .dance-tile .lab{ font-size:12px; }
+    .dance-tile{ min-height:72px; font-size:46px; }
+    .dance-tile .lab{ display:none; }
     #danceFloor{ padding:2px 8px 6px; }
     #tileGrid{ gap:6px; }
   }
@@ -362,7 +363,7 @@
       if(!musicEl){
         musicEl = new Audio(songIdx % 2 ? "assets/voice/song-dance-party.mp3" : "assets/voice/song-hoot-party-inst.mp3");
         musicEl.loop = true;
-        musicEl.volume = 0.24;
+        musicEl.volume = 0.46;
       }
       if(musicEl.paused){ var p = musicEl.play(); if(p && p.catch) p.catch(function(){}); }
     }catch(e){}
@@ -404,11 +405,15 @@
     idleTimer = setTimeout(function(){
       if(mode === "follow" && phase === "copy") highlightMove(combo[step], true);
       else if(mode === "free" && !frozen) highlightMove(MOVES[0].id, true);
-      if(!idleSpoken){
-        idleSpoken = true;
+      speakGuide();
+      idleSpoken = true;
+      idleTimer = setTimeout(function again(){
+        if(!started || phase === "demo" || !winOverlay.hidden) return;
+        if(mode === "follow" && phase === "copy") highlightMove(combo[step], true);
         speakGuide();
-      }
-    }, stageNum === 1 ? 3500 : 5500);
+        idleTimer = setTimeout(again, 4500);
+      }, 4500);
+    }, stageNum === 1 ? 3500 : 4500);
   }
   function speakGuide(){
     if(frozen) say(hasHootClip("hoot-dnc-freeze") ? "hoot-dnc-freeze" : "hoot-super", true);
@@ -722,6 +727,12 @@
 })();
 </script>
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">
+<style>
+  @media (orientation:landscape) and (max-height:540px){
+    html:not(.hw-paint-v2), html:not(.hw-paint-v2) body{ height:100% !important; min-height:0 !important; overflow:hidden !important; }
+    html:not(.hw-paint-v2) #stage{ position:fixed !important; inset:0 !important; height:100% !important; min-height:0 !important; max-height:100% !important; overflow:hidden !important; }
+  }
+</style>
 <script src="js/hoot-game-tail.js?v=llprev3e159"></script>
 </body>
 </html>

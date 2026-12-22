@@ -55,7 +55,8 @@ window.__HOOT_SELF_COACH__=true;
     position:fixed;
     inset:0;
     width:100vw;
-    height:100dvh;
+    height:100%;
+    max-height:100%;
     overflow:hidden;
     display:flex;
     flex-direction:column;
@@ -163,7 +164,7 @@ window.__HOOT_SELF_COACH__=true;
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    padding:max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 4px max(72px, env(safe-area-inset-left));
+    padding:max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
     pointer-events:none;
   }
   #roomBar{
@@ -847,7 +848,7 @@ window.__HOOT_SELF_COACH__=true;
   /* ================= RESPONSIVE: iPHONE PORTRAIT (390x844) ================= */
   @media (max-width:640px){
     #hud{
-      padding:max(8px, env(safe-area-inset-top)) 8px 4px 66px;
+      padding:max(8px, env(safe-area-inset-top)) 8px 4px 8px;
       gap:6px;
     }
     #roomBar{ gap:6px; }
@@ -947,6 +948,8 @@ window.__HOOT_SELF_COACH__=true;
       border-radius:18px;
       padding:4px;
     }
+    .friend-name{ display:none; }
+    #bottomDock{ flex:0 0 auto; }
   }
 
   /* ================= RESPONSIVE: iPAD LANDSCAPE (1024x768) ================= */
@@ -970,6 +973,8 @@ window.__HOOT_SELF_COACH__=true;
     display:flex; align-items:center; justify-content:center; padding:16px;
   }
   #tapGate[hidden], #winOverlay[hidden], #questBar[hidden]{ display:none !important; }
+  #stage.questing #joyPill{ display:none; }
+  #playHomeBtn{ flex:0 0 auto; }
   .th-card{ background:#fffdf7; color:#3d2410; border:5px solid #fff; border-radius:28px; padding:20px; text-align:center; width:min(420px,100%); }
   #playBtn, #againBtn, #homeBtn, #freeBtn{
     min-width:160px; min-height:68px; margin:6px; border-radius:999px; border:4px solid #fff; color:#fff; font:700 20px Fredoka,sans-serif;
@@ -985,6 +990,10 @@ window.__HOOT_SELF_COACH__=true;
   }
   #freeBtn{ min-width:88px; min-height:52px; margin:0; }
   .zone-pod.hint-glow, .friend-tile.hint-glow{ box-shadow:0 0 0 5px #ffe066, 0 0 22px #f59e0b; }
+  @media (orientation:landscape) and (max-height:540px){
+    html:not(.hw-paint-v2), html:not(.hw-paint-v2) body{ height:100% !important; min-height:0 !important; overflow:hidden !important; }
+    html:not(.hw-paint-v2) #stage{ position:fixed !important; inset:0 !important; height:100% !important; min-height:0 !important; max-height:100% !important; overflow:hidden !important; }
+  }
   @media (orientation:landscape) and (max-height:450px){
     #hud{ padding-top:4px; padding-bottom:2px; }
     .room-btn, #soundBtn{ min-height:52px; height:52px; }
@@ -993,8 +1002,10 @@ window.__HOOT_SELF_COACH__=true;
     #insideScene, #yardScene{ grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
     .zone-art{ max-height:72px; }
     .friend-tile{ width:64px; height:64px; min-height:64px; }
+    .friend-tile.selected{ transform:none; }
     .friend-name{ display:none; }
-    #bottomDock{ flex:0 0 auto; padding:2px 8px 2px; }
+    #bottomDock{ flex:0 0 auto; padding:3px 8px; }
+    #stage{ height:100%; max-height:100%; }
     #questBar{ font-size:16px; margin-top:0; padding:2px 8px; }
     #freeBtn{ min-height:40px; min-width:72px; }
     #joyPill{ min-height:48px; height:48px; }
@@ -1060,7 +1071,7 @@ window.__HOOT_SELF_COACH__=true;
   <!-- TOP HUD -->
   <header id="hud">
     <nav id="roomBar" aria-label="Treehouse Rooms">
-      <button id="roomInsideBtn" class="room-btn active" type="button" data-room="inside" aria-label="Inside Treehouse" aria-pressed="true">🏠</button>
+      <button id="roomInsideBtn" class="room-btn active" type="button" data-room="inside" aria-label="Inside Treehouse" aria-pressed="true">🏡</button>
       <button id="roomYardBtn" class="room-btn" type="button" data-room="yard" aria-label="Sunny Backyard" aria-pressed="false">🌳</button>
     </nav>
     <div class="hud-right">
@@ -2069,8 +2080,9 @@ window.__HOOT_SELF_COACH__=true;
   function paintQuest(){
     var bar = document.getElementById("questBar");
     if(!bar) return;
-    if(!questMode || questIdx >= quests.length){ bar.hidden = true; return; }
+    if(!questMode || questIdx >= quests.length){ bar.hidden = true; document.getElementById("stage").classList.remove("questing"); return; }
     bar.hidden = false;
+    document.getElementById("stage").classList.add("questing");
     var q = quests[questIdx];
     document.getElementById("questPic").textContent = zoneGlyph(q.zone);
     document.getElementById("questWho").textContent = friendGlyph(q.friend);
@@ -2201,11 +2213,12 @@ window.__HOOT_SELF_COACH__=true;
     if(dead) return;
     idleTimer = setTimeout(showIdleHint, fastVisual ? 2200 : 5200);
     if(!idleVoiceReminded){
-      idleVoiceTimer = setTimeout(function(){
+      idleVoiceTimer = setTimeout(function remind(){
         if(dead) return;
         idleVoiceReminded = true;
         playTreehouseVoice("hoot-th-idle", "hoot-tap-big-btn", false);
-      }, 11500);
+        idleVoiceTimer = setTimeout(remind, 4500);
+      }, 4000);
     }
   }
 
@@ -2749,6 +2762,12 @@ window.__HOOT_SELF_COACH__=true;
 </script>
 
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">
+<style>
+  @media (orientation:landscape) and (max-height:540px){
+    html:not(.hw-paint-v2), html:not(.hw-paint-v2) body{ height:100% !important; min-height:0 !important; overflow:hidden !important; }
+    html:not(.hw-paint-v2) #stage{ position:fixed !important; inset:0 !important; height:100% !important; min-height:0 !important; max-height:100% !important; overflow:hidden !important; }
+  }
+</style>
 <script src="js/hoot-game-tail.js?v=llprev3e159"></script>
 </body>
 </html>

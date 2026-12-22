@@ -1008,10 +1008,11 @@ window.__HOOT_SELF_COACH__=true;
     }
   }
 
-  .tool-word, .pill-word, .sticker-btn small{ display:block; font:700 12px/1 "Fredoka",sans-serif; color:#0c4a6e; }
+  .tool-word, .pill-word, .sticker-btn small, .step-pip small{ display:none; }
   .vehicle-pill{ flex-direction:column; }
   .tool-btn{ flex-direction:column; gap:2px; }
   #winOverlay[hidden], #tapGate[hidden]{ display:none !important; }
+  body.won #bottomDock, body.won #celebrateActions, body.won #hud, body.won #stepRibbon{ visibility:hidden; }
   #truckMotion.waiting{ pointer-events:none; }
   @media (orientation:landscape) and (max-height:450px){
     #stageRow{ top:70px; left:6px; }
@@ -1238,10 +1239,9 @@ window.__HOOT_SELF_COACH__=true;
 
       <!-- Step 4 Celebration Actions: Big Honk + Next Truck -->
       <div id="celebrateActions" hidden>
-        <button id="honkBtn" class="action-fab" type="button" aria-label="Honk Horn">📣 Honk</button>
+        <button id="honkBtn" class="action-fab" type="button" aria-label="Honk Horn">📣</button>
         <button id="nextTruckBtn" class="action-fab" type="button" aria-label="Next Truck">
           <span id="nextTruckIcon" aria-hidden="true">🚌</span>
-          <span>Next</span>
         </button>
       </div>
     </div>
@@ -1275,10 +1275,10 @@ window.__HOOT_SELF_COACH__=true;
 
     <!-- Step 4: Optional Fun Hood Stickers (⭐ 🌈 ❤️ ⚡) -->
     <div id="stickerDock" class="dock-group" aria-label="Pick a hood sticker" hidden>
-      <button class="sticker-btn" data-sticker="star" type="button" aria-label="Star Sticker">⭐<small>Star</small></button>
-      <button class="sticker-btn" data-sticker="rainbow" type="button" aria-label="Rainbow Sticker">🌈<small>Rainbow</small></button>
-      <button class="sticker-btn" data-sticker="heart" type="button" aria-label="Heart Sticker">❤️<small>Heart</small></button>
-      <button class="sticker-btn" data-sticker="bolt" type="button" aria-label="Lightning Sticker">⚡<small>Bolt</small></button>
+      <button class="sticker-btn" data-sticker="star" type="button" aria-label="Star Sticker">⭐</button>
+      <button class="sticker-btn" data-sticker="rainbow" type="button" aria-label="Rainbow Sticker">🌈</button>
+      <button class="sticker-btn" data-sticker="heart" type="button" aria-label="Heart Sticker">❤️</button>
+      <button class="sticker-btn" data-sticker="bolt" type="button" aria-label="Lightning Sticker">⚡</button>
     </div>
   </footer>
 </div>
@@ -2159,11 +2159,12 @@ window.__HOOT_SELF_COACH__=true;
     var visualDelay = fastVisual ? 1800 : 3800;
     idleTimer = setTimeout(showPhaseHint, visualDelay);
     if(!idleVoiceReminded){
-      idleVoiceTimer = setTimeout(function(){
+      idleVoiceTimer = setTimeout(function remind(){
         if(dead || phase === "celebrate") return;
         idleVoiceReminded = true;
         speakCurrentStepGuide(false);
-      }, 9500);
+        idleVoiceTimer = setTimeout(remind, 4500);
+      }, 4000);
     }
   }
 
@@ -2207,7 +2208,7 @@ window.__HOOT_SELF_COACH__=true;
 
     /* Warm base mud coat over vehicle silhouette */
     var g = mudCtx.createLinearGradient(110, 120, 520, 340);
-    var mudA = STAGE >= 4 ? 0.62 : STAGE === 3 ? 0.52 : 0.42;
+    var mudA = STAGE >= 4 ? 0.34 : STAGE === 3 ? 0.32 : 0.28;
     g.addColorStop(0, "rgba(126, 78, 38, " + mudA + ")");
     g.addColorStop(0.5, "rgba(104, 62, 28, " + (mudA + 0.06) + ")");
     g.addColorStop(1, "rgba(84, 46, 18, " + (mudA + 0.08) + ")");
@@ -2215,13 +2216,13 @@ window.__HOOT_SELF_COACH__=true;
     mudCtx.fillRect(80, 65, 480, 290);
 
     /* Thick squishy mud blobs & splash splatters */
-    var blobCount = STAGE >= 4 ? 78 : STAGE === 1 ? 28 : 48;
+    var blobCount = STAGE >= 4 ? 36 : STAGE === 1 ? 22 : 30;
     for(var i = 0; i < blobCount; i++){
       var cx = 110 + rand() * 420;
       var cy = 110 + rand() * 215;
       var rx = 18 + rand() * 34;
       var ry = 14 + rand() * 26;
-      mudCtx.fillStyle = i % 3 === 0 ? "#5c3314" : (i % 3 === 1 ? "#7a4720" : "#91582a");
+      mudCtx.fillStyle = i % 3 === 0 ? "rgba(92,51,20,.72)" : (i % 3 === 1 ? "rgba(122,71,32,.68)" : "rgba(145,88,42,.64)");
       mudCtx.beginPath();
       mudCtx.ellipse(cx, cy, rx, ry, rand() * Math.PI, 0, Math.PI * 2);
       mudCtx.fill();
@@ -2654,6 +2655,7 @@ window.__HOOT_SELF_COACH__=true;
         allFourCelebrated = true;
         var winNow = document.getElementById("winOverlay");
         if(winNow) winNow.hidden = false;
+        document.body.classList.add("won");
       }
       return;
     }
@@ -2678,6 +2680,7 @@ window.__HOOT_SELF_COACH__=true;
         playCarWashGuide("hoot-cw-win", "hoot-win-yay", false);
         var win = document.getElementById("winOverlay");
         if(win) win.hidden = false;
+        document.body.classList.add("won");
       } else {
         var v = VEHICLES[vehicleId] || VEHICLES.firetruck;
         playCarWashGuide(v.cleanClip, v.cleanFallback, false);
@@ -3178,6 +3181,7 @@ window.__HOOT_SELF_COACH__=true;
       shuffleOrder();
       var win = document.getElementById("winOverlay");
       if(win) win.hidden = true;
+      document.body.classList.remove("won");
       startVehicle(VEHICLE_ORDER[0], false);
     });
   }
@@ -3259,6 +3263,12 @@ window.__HOOT_SELF_COACH__=true;
 </script>
 
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">
+<style>
+  @media (orientation:landscape) and (max-height:540px){
+    html:not(.hw-paint-v2), html:not(.hw-paint-v2) body{ height:100% !important; min-height:0 !important; overflow:hidden !important; }
+    html:not(.hw-paint-v2) #stage{ position:fixed !important; inset:0 !important; height:100% !important; min-height:0 !important; max-height:100% !important; overflow:hidden !important; }
+  }
+</style>
 <script src="js/hoot-game-tail.js?v=llprev3e159"></script>
 </body>
 </html>

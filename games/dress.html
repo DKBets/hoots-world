@@ -980,15 +980,19 @@
     #mirrorStage{ max-height:210px; padding-top:4px; }
     #figureBtn{ max-height:180px; }
     #toyBar{ width:100%; max-width:none; gap:6px; }
-    .act-btn{ height:56px; min-height:56px; }
-    .toy-ic{ font-size:22px; }
-    .toy-lab{ font-size:11px; }
-    #wardrobePanel{ max-height:100%; }
-    #catRow{ max-height:56px; }
-    .cat-btn{ height:52px; min-height:52px; }
-    #tiles{ grid-template-columns:repeat(4, minmax(0,1fr)); grid-template-rows:repeat(2, minmax(64px, 1fr)); gap:6px; max-height:150px; }
-    .tile{ min-height:64px; height:68px; }
-    .tile svg{ width:48px; height:42px; }
+    .act-btn{ height:64px; min-height:64px; }
+    .toy-lab{ display:none; }
+    .toy-ic{ font-size:32px; }
+    #hootGuideBtn{ display:none; }
+    #topHeader{ grid-template-columns:auto 1fr auto; }
+    #charRow{ grid-template-columns:repeat(6, minmax(64px, 1fr)); }
+    .char-chip{ min-width:64px; height:64px; min-height:64px; }
+    #wardrobePanel{ max-height:100%; display:flex; flex-direction:column; }
+    #catRow{ max-height:64px; }
+    .cat-btn{ height:56px; min-height:56px; }
+    #tiles{ flex:1 1 auto; grid-template-columns:repeat(3, minmax(0,1fr)); grid-template-rows:repeat(2, minmax(72px, 1fr)); gap:8px; max-height:none; height:100%; }
+    .tile{ min-height:72px; height:auto; }
+    .tile svg{ width:64px; height:56px; }
     #questCue{ top:58px; }
   }
   @media (prefers-reduced-motion: reduce){
@@ -1724,11 +1728,12 @@ function armIdle(isBoot){
     if(firstOff) firstOff.classList.add("hint-glow");
   }, vDelay);
   if(!idleVoiceReminded){
-    idleVoiceTimer = setTimeout(function(){
+    idleVoiceTimer = setTimeout(function remind(){
       if(dead || paradeActive) return;
       idleVoiceReminded = true;
       playDressGuide("hoot-drs-idle", "hoot-tap-big-btn", false);
-    }, 9500);
+      idleVoiceTimer = setTimeout(remind, 4500);
+    }, 4000);
   }
 }
 function noteInteraction(){
@@ -2415,6 +2420,12 @@ window.__dressGame = {
 </script>
 
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">
+<style>
+  @media (orientation:landscape) and (max-height:540px){
+    html:not(.hw-paint-v2), html:not(.hw-paint-v2) body{ height:100% !important; min-height:0 !important; overflow:hidden !important; }
+    html:not(.hw-paint-v2) #stage{ position:fixed !important; inset:0 !important; height:100% !important; min-height:0 !important; max-height:100% !important; overflow:hidden !important; }
+  }
+</style>
 <script src="js/hoot-game-tail.js?v=llprev3e159"></script>
 </body>
 </html>
