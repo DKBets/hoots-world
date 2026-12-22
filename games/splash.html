@@ -605,8 +605,23 @@
   var voiceGen = 0, voicePriority = false, audioUnlocked = false, pendingBootClip = null;
   var dead = false, won = false, rafId = null, idleTimer = null, winTimer = null;
 
+  function clipFileExists(id){
+    if(!id) return false;
+    clipFileExists.cache = clipFileExists.cache || {};
+    if(Object.prototype.hasOwnProperty.call(clipFileExists.cache, id)) return clipFileExists.cache[id];
+    var ok = false;
+    try{
+      var req = new XMLHttpRequest();
+      req.open("HEAD", VBASE + id + ".mp3", false);
+      req.send(null);
+      ok = req.status >= 200 && req.status < 400;
+    }catch(e){ ok = false; }
+    clipFileExists.cache[id] = ok;
+    return ok;
+  }
   function clipReady(id){
     if(!id) return false;
+    if(!clipFileExists(id)) return false;
     if(hasHootClip(id)) return true;
     try{
       if(window.HOOT_HAVE) return false;
@@ -643,7 +658,7 @@
     var valid = clips.map(function(c){
       if(!c) return null;
       if(c === "word-snowman") return clipReady(c) ? c : "word-penguin";
-      if(c === "word-thunder") return clipReady(c) ? c : "word-frog";
+      if(c === "word-thunder") return clipReady(c) ? c : null;
       if(c === "word-snow") return clipReady(c) ? c : "word-penguin";
       if(c === "word-wind") return clipReady(c) ? c : "word-kite";
       if(c === "word-sunshine") return clipReady(c) ? c : "word-flower";
@@ -664,6 +679,7 @@
       if(dead || gen !== voiceGen) return;
       if(i >= valid.length){ finish(); return; }
       var id = valid[i++];
+      if(!clipFileExists(id)){ step(); return; }
       voiceA.muted = false;
       voiceA.src = VBASE + id + ".mp3";
       voiceA.onended = step;
@@ -711,14 +727,14 @@
     });
     if(bubble && cueMode && !won){
       var names = { storm: "storm", snow: "snow", wind: "wind", sun: "sunshine" };
-      bubble.innerHTML = "👆 Make <b>" + names[ck] + "</b>!";
+      bubble.innerHTML = "👆 Tap the <b>" + names[ck] + "</b> lever!";
     } else if(bubble && !won){
       bubble.innerHTML = "👆 Tap a big lever!";
     }
   }
   function weatherVoiceFor(key, val){
     if(key === "storm"){
-      var stormFallback = clipReady("hoot-wea-rain") ? "hoot-wea-rain" : (clipReady("word-thunder") ? "word-thunder" : "word-frog");
+      var stormFallback = clipReady("hoot-wea-rain") ? "hoot-wea-rain" : (clipReady("word-thunder") ? "word-thunder" : "");
       return resolveSplClip("hoot-spl-storm", stormFallback);
     }
     if(key === "snow"){
@@ -1017,7 +1033,11 @@
         updateCueHighlight();
       }
       var hitGoal = awardStar();
-      if(!hitGoal && val >= 0.25){
+      if(!hitGoal && cueMode){
+        var nextCue = "hoot-spl-cue-" + currentCueKey();
+        if(clipReady(nextCue)) playVoice([nextCue], true);
+        else if(val >= 0.25) playVoice([weatherVoiceFor(key, val)], true);
+      } else if(!hitGoal && val >= 0.25){
         playVoice([weatherVoiceFor(key, val), nextPraise()], true);
       }
       if(key === "storm" && val >= 0.65){
@@ -1117,7 +1137,7 @@
     clearIdle();
     stopVoice();
     starEls.forEach(function(el){ el.classList.remove("on"); });
-    levels.storm = 0; levels.snow = 0; levels.wind = 0; levels.sun = 0.85;
+    levels.storm = 0; levels.snow = 0; levels.wind = 0; levels.sun = cueMode ? 0.35 : 0.55;
     updateWorldFromLevers(null);
     updateCueHighlight();
     var firstClip = clipReady("hoot-wea-welcome") ? "hoot-wea-welcome" : (clipReady("hoot-weather-idle") ? "hoot-weather-idle" : "hoot-welcome");
@@ -1130,8 +1150,8 @@
       }catch(e){}
     }
     if(!chainedBoot && sessionStarted){
-      var introClip = clipReady("hoot-weather-intro") ? "hoot-weather-intro" : firstClip;
-      playVoice([introClip], true);
+      var introClip = cueMode ? "hoot-spl-cue-" + currentCueKey() : "hoot-spl-tap-lever";
+      if(clipReady(introClip)) playVoice([introClip], true);
     }
     if(sessionStarted) armIdle();
     if(!rafId) rafId = requestAnimationFrame(render);

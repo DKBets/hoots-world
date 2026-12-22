@@ -26,6 +26,7 @@
   }
   #tapPlayBtn{ width:min(86vw,340px); min-height:168px; font-size:32px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
   h1{ margin:0; font-size:clamp(28px,5vw,42px); color:#FFFBF2; text-shadow:0 3px 0 #4A2511; }
+  #hubPrompt{ margin:0; font-size:22px; font-weight:800; color:#FFFBF2; text-shadow:0 2px 0 #4A2511; }
   .stations{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px; width:min(92vw,760px); }
   .station{ width:min(42vw,280px); min-height:180px; font-size:26px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
   .hoot-badge{ width:92px; height:92px; border-radius:50%; display:grid; place-items:center; font-size:56px; background:#FFD43B; border:5px solid #4A2511; box-shadow:0 6px 0 #4A2511; }
@@ -64,7 +65,7 @@
   [hidden]{ display:none !important; }
   .made-row{ display:flex; justify-content:center; align-items:center; gap:12px; margin:8px 0 10px; }
   .made-row img, #madeCone{
-    width:132px; height:132px; object-fit:cover; border-radius:22px;
+    width:132px; height:132px; object-fit:contain; border-radius:22px;
     border:4px solid var(--outline); background:#FDE68A; display:grid; place-items:center; overflow:hidden;
   }
   #madeCone svg{ width:108px; height:124px; display:block; }
@@ -99,6 +100,7 @@
   <div id="hub" hidden>
     <div class="hoot-badge" aria-hidden="true">🦉</div>
     <h1>Hoot's Kitchen</h1>
+    <p id="hubPrompt">Tap Pizza or Ice Cream</p>
     <div class="stations">
       <button class="station" type="button" data-station="pizza" aria-label="Pizza station">
         <img src="/assets/pizza_cartoon/thumb_pizza.jpg" alt="" />
@@ -189,8 +191,13 @@
   document.getElementById("tapPlayBtn").addEventListener("click", function(){
     started = true;
     try{
-      var voice = new Audio("/assets/voice/hoot-welcome.mp3");
-      voice.play().catch(function(){});
+      var req = new XMLHttpRequest();
+      req.open("HEAD", "/assets/voice/hoot-kitchen-welcome.mp3", false);
+      req.send(null);
+      if(req.status >= 200 && req.status < 400){
+        var voice = new Audio("/assets/voice/hoot-kitchen-welcome.mp3");
+        voice.play().catch(function(){});
+      }
     }catch(e){}
     veil.hidden = true;
     var wanted = params.get("station");

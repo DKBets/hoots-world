@@ -827,23 +827,16 @@
     audioUnlocked = true;
     audio();
     try{
-      var el = getVoiceEl();
-      if(!vPlaying){
-        el.muted = true;
-        var p = el.play();
-        if(p && p.then){
-          p.then(function(){
-            el.pause(); el.currentTime = 0; el.muted = false;
-            if(pendingBootClip){
-              var c = pendingBootClip; pendingBootClip = null;
-              sayClips([c], true);
-            }
-          }).catch(function(){ el.muted = false; });
-        } else {
-          el.muted = false;
-        }
-      }
-    }catch(e){ if(voiceEl) voiceEl.muted = false; }
+      var unlockEl = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=");
+      unlockEl.muted = true;
+      var p = unlockEl.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+    if(pendingBootClip && !vPlaying){
+      var pending = pendingBootClip;
+      pendingBootClip = null;
+      sayClips([pending], true);
+    }
   }
   document.addEventListener("pointerdown", unlockAudioOnce, { passive: true, capture: true });
   document.addEventListener("pointerdown", function(){ idleVoiceReminded = false; }, true);
@@ -873,6 +866,7 @@
     if(vPlaying || dead) return;
     var file = vQueue.shift();
     if(!file) return;
+    if(!hasVoice(file.replace(/\.mp3$/, ""))){ pumpVoice(); return; }
     if(!soundOn || hubMuted()){ pumpVoice(); return; }
     var el = getVoiceEl();
     vPlaying = true;
@@ -916,7 +910,18 @@
       if(window.HOOT_HAVE) return false;
       if(window.parent && window.parent !== window && window.parent.HOOT_HAVE) return false;
     }catch(e){}
-    return !!id;
+    if(!id) return false;
+    hasVoice.cache = hasVoice.cache || {};
+    if(Object.prototype.hasOwnProperty.call(hasVoice.cache, id)) return hasVoice.cache[id];
+    var ok = false;
+    try{
+      var req = new XMLHttpRequest();
+      req.open("HEAD", VBASE + id + ".mp3", false);
+      req.send(null);
+      ok = req.status >= 200 && req.status < 400;
+    }catch(e){ ok = false; }
+    hasVoice.cache[id] = ok;
+    return ok;
   }
   function foodClip(food, qty){
     return qty === 1 ? ("food-" + food.id + "-one.mp3") : ("food-" + food.id + ".mp3");
@@ -1570,7 +1575,15 @@
       winStars.appendChild(starEl);
     }
     var cheer = document.getElementById("winCheer");
-    if(cheer) cheer.textContent = "You fed Hoot " + earned + " gold star" + (earned === 1 ? "" : "s") + ". What a yummy picnic!";
+    if(cheer){
+      var names = [];
+      eatenHistory.forEach(function(f){
+        var n = f && f.name ? String(f.name).toLowerCase() : "";
+        if(n && names.indexOf(n) < 0) names.push(n);
+      });
+      var foodText = names.length === 0 ? "yummy food" : (names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1]);
+      cheer.textContent = "You fed Hoot " + foodText + ". What a yummy picnic!";
+    }
     winOverlay.hidden = false;
     sayClips([fromSmoothie && hasVoice("hoot-feed-smoothie-yum") ? "hoot-feed-smoothie-yum.mp3" : "hoot-win-yay.mp3"], true);
   }

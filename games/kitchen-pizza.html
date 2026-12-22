@@ -6,7 +6,7 @@
 <script src="js/hoot-game-head.js?v=llprev3e161"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Hoot's Pizza Shop</title>
+<title>Hoot's Kitchen Pizza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -232,7 +232,7 @@
     padding:24px 24px; text-align:center; max-width:460px; width:100%;
     box-shadow:0 14px 0 var(--outline), 0 24px 48px rgba(0,0,0,.5);
   }
-  .win-card img, .win-card canvas{ width:100%; max-height:190px; object-fit:cover; border-radius:20px; border:4px solid var(--outline); margin-bottom:10px; background:#F6C27A; }
+  .win-card img, .win-card canvas{ width:100%; max-height:190px; object-fit:contain; border-radius:20px; border:4px solid var(--outline); margin-bottom:10px; background:#F6C27A; }
   .win-card h2{ margin:0 0 8px; font-family:"Fredoka",sans-serif; font-size:32px; color:var(--ink); }
   .win-card p{ margin:0 0 18px; font-weight:800; font-size:17px; color:#5C3018; }
   .big-play{
@@ -346,7 +346,7 @@
     .mode-chip{ min-height:64px; }
     #winOverlay{ padding:8px; align-items:center; }
     .win-card{ padding:10px 14px; max-width:520px; }
-    .win-card canvas{ max-height:92px; margin-bottom:4px; }
+    .win-card canvas{ max-height:118px; margin-bottom:4px; object-fit:contain; }
     .win-card h2{ font-size:24px; margin-bottom:2px; }
     .win-card p{ font-size:14px; margin-bottom:8px; }
     .win-btns{ gap:8px; }
@@ -362,7 +362,7 @@
       <span>Tap to Play</span>
     </button>
   </div>
-  <canvas id="cv" aria-label="Hoot's Pizza Shop"></canvas>
+  <canvas id="cv" aria-label="Hoot's Kitchen Pizza"></canvas>
 
   <!-- Top HUD -->
   <div id="hud">
@@ -476,8 +476,27 @@
         window.parent.__hwIntroPlaying && window.parent.__hwIntroPlaying());
     }catch(e){ return false; }
   }
+  var lastPlayId = "", lastPlayAt = 0;
+  function clipFileExists(id){
+    if(!id) return false;
+    clipFileExists.cache = clipFileExists.cache || {};
+    if(Object.prototype.hasOwnProperty.call(clipFileExists.cache, id)) return clipFileExists.cache[id];
+    var ok = false;
+    try{
+      var req = new XMLHttpRequest();
+      req.open("HEAD", "assets/voice/" + id + ".mp3", false);
+      req.send(null);
+      ok = req.status >= 200 && req.status < 400;
+    }catch(e){ ok = false; }
+    clipFileExists.cache[id] = ok;
+    return ok;
+  }
   function playClip(id){
-    if(!id) return;
+    if(!id || !clipFileExists(id)) return;
+    var now = Date.now();
+    if(id === lastPlayId && now - lastPlayAt < 1200) return;
+    if(id === lastPlayId && voiceA && !voiceA.paused && !voiceA.ended) return;
+    lastPlayId = id; lastPlayAt = now;
     var myGen = ++voiceGen;
     stopAllParentVoice();
     voiceA.onended = null; voiceA.onerror = null;
@@ -1183,7 +1202,7 @@
     renderTray();
 
     bubble.innerHTML = "🥖 Tap the dough!";
-    setStepClip(speakClipId || "hoot-piz-welcome", sessionStarted);
+    setStepClip(speakClipId || "hoot-kitchen-pizza-welcome", sessionStarted);
   }
 
   /* STEP 1: DOUGH (4 taps -> elastic spring jelly wobble + flour puffs + air toss!) */
@@ -1519,7 +1538,7 @@
       nextPizzaBtn.hidden = true;
       renderTray();
       bubble.innerHTML = "👑 Your pizza is ready!";
-      setStepClip("hoot-piz-yummy", true);
+      setStepClip("hoot-piz-yummy", false);
       winOverlay.hidden = false;
       document.getElementById("modeRow").hidden = true;
       document.getElementById("doneBtn").hidden = true;
@@ -1714,7 +1733,7 @@
     starCountEl.textContent = "0";
     updateServedHUD();
     document.getElementById("modeRow").hidden = false;
-    startNewPizza("hoot-piz-welcome");
+    startNewPizza("hoot-kitchen-pizza-welcome");
   });
   document.getElementById("homeBtn").addEventListener("click", goHome);
   document.getElementById("winKitchenBtn").addEventListener("click", function(){
@@ -1729,19 +1748,19 @@
     document.getElementById("tapPlayVeil").hidden = true;
     document.getElementById("modeRow").hidden = false;
     sessionStarted = true;
-    startNewPizza("hoot-piz-welcome");
+    startNewPizza("hoot-kitchen-pizza-welcome");
   });
   document.getElementById("orderModeBtn").addEventListener("click", function(){
     playMode = "order";
     document.getElementById("orderModeBtn").classList.add("on");
     document.getElementById("freeModeBtn").classList.remove("on");
-    startNewPizza("hoot-piz-welcome");
+    startNewPizza("hoot-kitchen-pizza-welcome");
   });
   document.getElementById("freeModeBtn").addEventListener("click", function(){
     playMode = "free";
     document.getElementById("freeModeBtn").classList.add("on");
     document.getElementById("orderModeBtn").classList.remove("on");
-    startNewPizza("hoot-piz-welcome");
+    startNewPizza("hoot-kitchen-pizza-welcome");
   });
 
   /* =========================================================================
@@ -1810,10 +1829,13 @@
     var dctx = dest.getContext("2d");
     dctx.fillStyle = "#F6C27A";
     dctx.fillRect(0, 0, dest.width, dest.height);
-    var sw = cv.width * 0.62;
-    var sh = cv.height * 0.46;
-    var sx = (cv.width - sw) / 2;
-    var sy = Math.max(0, cv.height * 0.30);
+    var bg = boardGeom();
+    var halfW = bg.r * 1.55;
+    var halfH = bg.r * bg.squash * 1.7;
+    var sx = Math.max(0, (bg.cx - halfW) * DPR);
+    var sy = Math.max(0, (bg.cy - halfH) * DPR);
+    var sw = Math.min(cv.width - sx, halfW * 2 * DPR);
+    var sh = Math.min(cv.height - sy, halfH * 2 * DPR);
     dctx.drawImage(cv, sx, sy, sw, sh, 0, 0, dest.width, dest.height);
   }
 
@@ -1940,7 +1962,7 @@
     }
 
     /* 5. Crisp Cartoon Cut Lines Across the Pizza */
-    if(cutAngles.length > 0){
+    if(cutAngles.length > 0 && phase !== "serving" && phase !== "celebration"){
       ctx.save();
       cutAngles.forEach(function(ang){
         var ca = Math.cos(ang), sa = Math.sin(ang);

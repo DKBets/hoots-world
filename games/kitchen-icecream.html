@@ -7,7 +7,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍦</text></svg>" />
-<title>Hoot's Ice Cream Truck</title>
+<title>Hoot's Kitchen Ice Cream</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -1263,7 +1263,7 @@
       <div id="winCone" aria-label="The ice cream you made"></div>
       <h2>Ice Cream Star!</h2>
       <p id="winCheer">You made a yummy ice cream!</p>
-      <div class="win-stars" id="winSummary">⭐ 0 • 🍦 0</div>
+      <div class="win-stars" id="winSummary" hidden>⭐ 0 • 🍦 0</div>
       <div class="win-btns">
         <button id="againBtn" class="big-play spring-btn" type="button">↻ Play Again</button>
         <button id="homeBtn" type="button">🏠 Home</button>
@@ -1298,8 +1298,22 @@
   }
 
 
-  function clipReady(id){
+  function clipFileExists(id){
     if(!id) return false;
+    clipFileExists.cache = clipFileExists.cache || {};
+    if(Object.prototype.hasOwnProperty.call(clipFileExists.cache, id)) return clipFileExists.cache[id];
+    var ok = false;
+    try{
+      var req = new XMLHttpRequest();
+      req.open("HEAD", "assets/voice/" + id + ".mp3", false);
+      req.send(null);
+      ok = req.status >= 200 && req.status < 400;
+    }catch(e){ ok = false; }
+    clipFileExists.cache[id] = ok;
+    return ok;
+  }
+  function clipReady(id){
+    if(!id || !clipFileExists(id)) return false;
     if(hasHootClip(id)) return true;
     try{
       if(window.HOOT_HAVE) return false;
@@ -1308,11 +1322,13 @@
     return true;
   }
   function resolveIceClip(customId, fallbackId){
-    return (customId && clipReady(customId)) ? customId : fallbackId;
+    if(customId && clipReady(customId)) return customId;
+    if(fallbackId && clipReady(fallbackId)) return fallbackId;
+    return "";
   }
 
   function playVoice(id, isBoot){
-    if(!id) return;
+    if(!id || !clipFileExists(id)) return;
     var src = "assets/voice/" + id + ".mp3";
     if(isBoot){
       try{
@@ -1334,7 +1350,7 @@
 
   function stepGuideForCurrentState(isBoot){
     if(state.step === "cone"){
-      playStepGuide("hoot-ice-cone", "hoot-welcome", isBoot);
+      playStepGuide("hoot-kitchen-ice-welcome", "hoot-kitchen-ice-welcome", isBoot);
     } else if(state.step === "scoop"){
       playStepGuide("hoot-ice-scoop", "hoot-tap-big-btn", false);
     } else if(state.step === "toppings"){
@@ -3173,7 +3189,7 @@
     document.getElementById("tapPlayVeil").hidden = true;
     document.getElementById("modeRow").hidden = false;
     sessionStarted = true;
-    startNewCone({ customVoice: "hoot-ice-cone", voice: "hoot-welcome", isBoot: true });
+    startNewCone({ customVoice: "hoot-kitchen-ice-welcome", voice: "hoot-kitchen-ice-welcome", isBoot: true });
   });
   document.getElementById("orderModeBtn").addEventListener("click", function(){
     playMode = "order";
