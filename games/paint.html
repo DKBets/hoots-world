@@ -341,9 +341,11 @@ window.__HOOT_SELF_COACH__=true;
   }
   #potsRow{
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
-    gap:10px;
-    overflow-x:auto;
+    justify-content:center;
+    gap:8px;
+    overflow:visible;
     padding:4px 4px 6px;
     scrollbar-width:none;
   }
@@ -388,9 +390,11 @@ window.__HOOT_SELF_COACH__=true;
 
   #toolsRow{
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
+    justify-content:center;
     gap:8px;
-    overflow-x:auto;
+    overflow:visible;
     padding:2px 2px 4px;
     scrollbar-width:none;
   }
@@ -655,32 +659,47 @@ window.__HOOT_SELF_COACH__=true;
 
   /* Medium-short landscape screens (520px..660px tall) */
   @media (orientation:landscape) and (min-width:640px) and (max-height:660px){
-    #stage{ grid-template-columns:240px minmax(0, 1fr); row-gap:4px; }
+    #stage{ grid-template-columns:248px minmax(0, 1fr); row-gap:4px; }
     #palette{ padding:7px 8px; gap:6px; }
     #potsRow{ gap:6px; padding:2px; }
-    .pot{ width:56px; height:56px; min-width:56px; min-height:56px; border-width:3px; }
+    .pot{ width:64px; height:64px; min-width:64px; min-height:64px; }
     #toolsRow{ gap:6px; padding-top:6px; }
-    .tool-btn{ min-width:56px; min-height:56px; height:56px; font-size:24px; border-radius:14px; border-width:3px; }
-    .sz-btn{ width:52px; height:52px; min-width:52px; min-height:52px; }
+    .tool-btn{ min-width:64px; min-height:64px; height:64px; font-size:24px; border-radius:14px; }
+    .sz-btn{ width:64px; height:64px; min-width:64px; min-height:64px; }
   }
 
-  /* Compact phone landscape (e.g. iPhone 844x390) */
-  @media (orientation:landscape) and (min-width:640px) and (max-height:519px){
-    #stage{ grid-template-columns:236px minmax(0, 1fr); padding:5px 8px; column-gap:8px; row-gap:4px; }
-    #palette{ padding:6px; gap:5px; border-width:3px; border-radius:18px; }
-    #potsRow{ grid-template-columns:repeat(4, 1fr); gap:5px; padding:1px; }
-    .pot{ width:46px; height:46px; min-width:46px; min-height:46px; border-width:3px; box-shadow:0 3px 0 rgba(27,44,71,.22), 0 0 0 2px rgba(27,44,71,.28), inset 0 -5px 8px rgba(0,0,0,.2); }
-    .pot.on{ transform:scale(1.08); box-shadow:0 0 0 3px var(--ink), 0 0 0 6px var(--sun); }
-    #toolsRow{ grid-template-columns:repeat(3, 1fr); gap:5px; padding-top:5px; }
-    .tool-btn{ min-width:48px; min-height:46px; height:46px; font-size:20px; border-radius:12px; border-width:2.5px; box-shadow:0 3px 0 rgba(27,44,71,.22); }
-    #sizeGroup{ padding:2px 4px; gap:4px; }
-    .sz-btn{ width:42px; height:42px; min-width:42px; min-height:42px; }
-    .studio-btn{ min-width:54px; min-height:54px; height:54px; font-size:22px; border-radius:14px; border-width:3px; }
-    .studio-btn.round{ width:54px; }
-    #starBank{ min-height:54px; font-size:18px; }
-    .sub-pill{ min-width:54px; min-height:50px; height:50px; font-size:22px; border-radius:12px; }
-    #easelFrame{ padding:6px; border-radius:18px; }
-    #hootBuddy{ width:56px; height:56px; min-width:56px; min-height:56px; right:6px; bottom:6px; }
+  /* Compact phone landscape: every colour and tool stays on screen in two full-width rows */
+  @media (orientation:landscape) and (max-height:519px){
+    #stage{
+      display:flex;
+      flex-direction:column;
+      grid-template-columns:none;
+      padding:2px 6px 2px;
+    }
+    #topbar{ padding:2px 4px; gap:6px; }
+    #workspace{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; gap:4px; padding:0; }
+    #easelFrame{ min-height:0; flex:1 1 auto; padding:6px; border-radius:18px; }
+    #palette{
+      width:100%; height:auto; max-height:none;
+      overflow:visible; flex:0 0 auto;
+      padding:2px 4px; gap:2px; border-radius:16px;
+    }
+    #potsRow, #toolsRow{
+      display:flex; flex-wrap:nowrap; justify-content:center;
+      overflow:visible; gap:3px; padding:1px;
+    }
+    .pot, .tool-btn, .sz-btn,
+    body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+    .pot.on{ transform:none; }
+    #buntingSvg{ display:none; }
+    #starBank{ display:none; }
+    .studio-btn{ min-width:64px; height:64px; }
+    #sizeGroup{ padding:2px 4px; gap:3px; }
+    .sz-btn.on, .tool-btn.on, .pot.on{ transform:none; }
+    #subStrip{ padding:0 4px 2px; }
+    #easelFrame{ padding:4px; }
   }
 
   /* Compact Phone Portrait (390x844: ALL TARGETS >=64px, ZERO OVERLAP!) */
@@ -703,16 +722,82 @@ window.__HOOT_SELF_COACH__=true;
     .studio-btn.round{ width:64px; }
     #starBank{ display:none; }
     #easelFrame{ padding:7px; border-radius:20px; }
-    #palette{ padding:7px 8px; gap:6px; border-radius:20px; }
+    #palette{ padding:7px 8px; gap:6px; border-radius:20px; max-height:none; overflow:visible; flex:0 0 auto; }
+    #workspace{ flex:1 1 auto; min-height:120px; }
+    #easelFrame{ min-height:120px; }
     .pot{ width:64px; height:64px; min-width:64px; min-height:64px; }
     .tool-btn{ min-width:64px; min-height:64px; height:64px; font-size:26px; border-radius:16px; }
     .sz-btn{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    #potsRow, #toolsRow{ flex-wrap:wrap; overflow:visible; justify-content:center; }
     #hootBuddy{ width:64px; height:64px; min-width:64px; min-height:64px; right:8px; bottom:8px; }
     .corner-pill{ width:64px; height:64px; min-width:64px; min-height:64px; font-size:26px; }
   }
+  #tapGate{
+    position:fixed; inset:0; z-index:90;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(88,52,18,.36); padding:18px;
+  }
+  #tapGate[hidden]{ display:none !important; }
+  #tapGateBtn{
+    min-width:min(86vw, 440px); min-height:128px;
+    border-radius:40px; border:6px solid #4a2810;
+    background:linear-gradient(180deg,#ffe678,#ffc93c);
+    box-shadow:0 10px 0 #4a2810;
+    font-family:inherit; font-weight:700; font-size:clamp(32px,7vw,48px);
+    color:#1b2c47; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  #paintCheer{
+    position:fixed; inset:0; z-index:80;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(27,44,71,.45); padding:16px;
+  }
+  #paintCheer[hidden]{ display:none !important; }
+  .cheer-card{
+    width:min(92vw, 420px); background:#fffdf6; border:5px solid #1b2c47; border-radius:28px;
+    padding:20px; text-align:center;
+  }
+  .cheer-card h2{ margin:6px 0; }
+  .cheer-card button{
+    min-width:160px; min-height:68px; margin:6px; border-radius:999px;
+    border:4px solid #1b2c47; font-family:inherit; font-weight:700; font-size:22px; cursor:pointer;
+    background:linear-gradient(180deg,#6ce078,#40b84f); color:#fff;
+  }
+  #paintHomeBtn{ background:linear-gradient(180deg,#38bdf8,#0284c7); }
+  .mode-word{ font-size:14px; }
+  .studio-btn.mode-btn{ min-width:72px; padding:0 8px; flex-direction:column; gap:0; font-size:22px; }
+  body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn{ width:72px; height:72px; min-width:72px; min-height:72px; }
+  @media (orientation:landscape) and (max-height:519px){
+    body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn,
+    .pot, .tool-btn, .sz-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+    .pot.on{ transform:none; }
+  }
+  body.stage-1 [data-tool="rainbow"],
+  body.stage-1 [data-tool="glitter"],
+  body.stage-1 [data-tool="spray"],
+  body.stage-1 #mirrorBtn{ display:none; }
+  #workspace{ min-height:96px; }
+  #easelFrame{ min-height:96px; }
 </style>
 </head>
 <body>
+<div id="tapGate">
+  <button id="tapGateBtn" type="button" aria-label="Tap to Play">
+    <span aria-hidden="true">🦉</span>
+    <span>Tap to Play</span>
+  </button>
+</div>
+<div id="paintCheer" hidden>
+  <div class="cheer-card">
+    <div style="font-size:56px">🖼️</div>
+    <h2>Beautiful painting!</h2>
+    <p>Hoot loved your picture.</p>
+    <button id="paintAgainBtn" type="button">🔁 Play Again</button>
+    <button id="paintHomeBtn" type="button">🏠 Home</button>
+  </div>
+</div>
 <div id="stage">
   <div id="worldBg" class="backdrop" aria-hidden="true"></div>
   <!-- Playful Studio Rainbow Bunting -->
@@ -733,9 +818,9 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Top Studio Bar -->
   <div id="topbar">
     <div class="bar-group">
-      <button class="studio-btn mode-btn on" type="button" data-mode="free" aria-label="Free Paint">🎨</button>
-      <button class="studio-btn mode-btn" type="button" data-mode="colour" aria-label="Coloring Book">🖍️</button>
-      <button class="studio-btn mode-btn" type="button" data-mode="trace" aria-label="Magic Trace">✏️</button>
+      <button class="studio-btn mode-btn on" type="button" data-mode="free" aria-label="Free Paint">🎨<span class="mode-word">Paint</span></button>
+      <button class="studio-btn mode-btn" type="button" data-mode="colour" aria-label="Coloring Book">🖍️<span class="mode-word">Color</span></button>
+      <button class="studio-btn mode-btn" type="button" data-mode="trace" aria-label="Magic Trace">✏️<span class="mode-word">Trace</span></button>
     </div>
     <div class="bar-group">
       <button class="studio-btn round" id="undoBtn" type="button" aria-label="Undo" disabled>↩️</button>
@@ -899,22 +984,34 @@ window.__HOOT_SELF_COACH__=true;
   var PRAISE=["hoot-amazing.mp3","hoot-great-job.mp3","hoot-star.mp3","hoot-super.mp3","hoot-yay-2.mp3"];
 
   /* ================= STATE ================= */
-  var IS_RILEY=false;
+  var YOUNG_MODE=false;
+  var STAGE=2;
   try{
     var sp=new URLSearchParams(window.location.search||"");
-    IS_RILEY=sp.get("kid")==="kidb";
+    YOUNG_MODE=sp.get("kid")==="kidb";
+    var stageQ=parseInt(sp.get("stage")||"",10);
+    if(stageQ>=1 && stageQ<=4) STAGE=stageQ;
+    else if(YOUNG_MODE) STAGE=1;
+    else if(sp.get("kid")==="kida") STAGE=2;
+    else {
+      var stored=parseInt(localStorage.getItem("hootworld.gameStage.v1")||"",10);
+      if(stored>=1 && stored<=4) STAGE=stored;
+    }
   }catch(e){}
+  YOUNG_MODE = STAGE<=2;
+  document.body.classList.add("stage-"+STAGE);
+  var paintStarted=false;
 
   var mode="free"; /* free | colour | trace */
   var tool="brush"; /* brush | rainbow | glitter | bucket | spray | stamp | eraser */
   var colour=PAINTS[0].hex;
-  var brushSize=IS_RILEY ? 48 : 28;
+  var brushSize=STAGE<=1 ? 48 : (STAGE===2 ? 48 : 28);
   var mirror=false;
   var nightPaper=false;
   var picture="hoot";
   var picStarred={};
   var stampIdx=0;
-  var traceKind="letters", traceIdx=0, traceSamples=[], traceHits=0, traceDone=false;
+  var traceKind=STAGE<=2 ? "shapes" : (STAGE===3 ? "letters" : "numbers"), traceIdx=0, traceSamples=[], traceHits=0, traceDone=false;
   var stars=0, hue=0, soundOn=true, dead=false, praiseIdx=0;
   var drawing=false, lastX=0, lastY=0, dirty=false, colourDabs=0;
   var hasInteracted=false, idleVoiceReminded=false;
@@ -1143,6 +1240,7 @@ window.__HOOT_SELF_COACH__=true;
     if(snap){
       pctx.drawImage(snap, 0, 0, W, H);
     }
+    if(!keep){ traceSamples=[]; traceHits=0; traceDone=false; }
     drawGuide();
   }
   window.addEventListener("resize",function(){ fitCanvases(true); });
@@ -1361,8 +1459,9 @@ window.__HOOT_SELF_COACH__=true;
     var data=null;
     try{ data=mctx.getImageData(0,0,mask.width,mask.height).data; }catch(e){}
     if(!data) return;
-    for(var y=10;y<H;y+=16){
-      for(var x=10;x<W;x+=16){
+    var step=STAGE<=2 ? 12 : 16;
+    for(var y=10;y<H;y+=step){
+      for(var x=10;x<W;x+=step){
         var idx=((y*mask.width)+x)*4;
         if(data[idx+3]>40) traceSamples.push({x:x,y:y,hit:false});
       }
@@ -1384,6 +1483,7 @@ window.__HOOT_SELF_COACH__=true;
         tracePath(gctx,W/2,H/2,s);
         gctx.fill(); gctx.stroke();
       } else {
+        /* letters and numbers stay on the later stages */
         tracePath(gctx,W/2,H/2,s);
         gctx.lineWidth=3.5;
         gctx.font="700 "+Math.round(s*0.92)+"px Fredoka, sans-serif";
@@ -1391,7 +1491,19 @@ window.__HOOT_SELF_COACH__=true;
         gctx.strokeText(TRACE_SETS[traceKind][traceIdx], W/2, H/2+s*0.04);
       }
       gctx.restore();
-      buildTraceSamples();
+      if(!traceSamples.length) buildTraceSamples();
+      if(STAGE<=2 && traceSamples.length){
+        var next=null;
+        for(var si=0;si<traceSamples.length;si++){ if(!traceSamples[si].hit){ next=traceSamples[si]; break; } }
+        if(next){
+          gctx.save();
+          gctx.fillStyle="rgba(255,201,60,.95)";
+          gctx.strokeStyle="#1b2c47";
+          gctx.lineWidth=4;
+          gctx.beginPath(); gctx.arc(next.x, next.y, 18, 0, Math.PI*2); gctx.fill(); gctx.stroke();
+          gctx.restore();
+        }
+      }
     }
   }
 
@@ -1529,7 +1641,7 @@ window.__HOOT_SELF_COACH__=true;
   function markTrace(x,y,r){
     if(mode!=="trace" || traceDone || !traceSamples.length) return;
     var grew=false;
-    var pad=IS_RILEY ? 20 : 12;
+    var pad=STAGE<=1 ? 56 : (STAGE===2 ? 40 : (STAGE===3 ? 24 : 16));
     var rr=(r+pad)*(r+pad);
     for(var i=0;i<traceSamples.length;i++){
       var sm=traceSamples[i];
@@ -1537,7 +1649,8 @@ window.__HOOT_SELF_COACH__=true;
       var dx=sm.x-x, dy=sm.y-y;
       if(dx*dx+dy*dy<=rr){ sm.hit=true; traceHits++; grew=true; }
     }
-    var goal=IS_RILEY ? 0.36 : 0.50;
+    if(grew) drawGuide();
+    var goal=STAGE<=1 ? 0.16 : (STAGE===2 ? 0.24 : (STAGE===3 ? 0.40 : 0.52));
     if(grew && traceHits/traceSamples.length>=goal){
       traceDone=true;
       addStar();
@@ -1559,6 +1672,7 @@ window.__HOOT_SELF_COACH__=true;
       setTimeout(function(){
         if(dead || mode!=="trace") return;
         traceIdx=(traceIdx+1)%TRACE_SETS[traceKind].length;
+        traceSamples=[]; traceHits=0; traceDone=false;
         pctx.clearRect(0,0,W,H);
         drawGuide();
       }, 1700);
@@ -1567,7 +1681,7 @@ window.__HOOT_SELF_COACH__=true;
 
   function checkColorProgress(){
     if(mode!=="colour" || picStarred[picture]) return;
-    var threshold=IS_RILEY ? 26 : 44;
+    var threshold=YOUNG_MODE ? 26 : 44;
     if(colourDabs>=threshold){
       picStarred[picture]=true;
       addStar();
@@ -1736,6 +1850,7 @@ window.__HOOT_SELF_COACH__=true;
         b.addEventListener("click",function(){
           audio(); popSfx();
           traceKind=tab.id; traceIdx=0;
+          traceSamples=[]; traceHits=0; traceDone=false;
           clearCanvasData();
           drawGuide();
           renderSubStrip();
@@ -1751,6 +1866,7 @@ window.__HOOT_SELF_COACH__=true;
       nxt.addEventListener("click",function(){
         audio(); popSfx();
         traceIdx=(traceIdx+1)%TRACE_SETS[traceKind].length;
+        traceSamples=[]; traceHits=0; traceDone=false;
         clearCanvasData();
         drawGuide();
       });
@@ -1976,15 +2092,58 @@ window.__HOOT_SELF_COACH__=true;
   document.addEventListener("visibilitychange",function(){ if(document.hidden) clearVoice(false); });
 
   /* ================= INIT ================= */
-  /* Sync age-adaptive default brush size dot (Giant 48px for Riley age 2!) */
+  /* Sync age-adaptive default brush size dot */
   document.querySelectorAll(".sz-btn").forEach(function(x){
     x.classList.toggle("on", Number(x.getAttribute("data-sz"))===brushSize);
   });
   buildPots();
   loadSavedGallery();
   requestAnimationFrame(function(){ fitCanvases(false); });
-  speakModeGuide(true);
-  armIdle();
+  function showPaintCheer(){
+    var cheer=document.getElementById("paintCheer");
+    if(cheer) cheer.hidden=false;
+    speakPraise();
+  }
+  function startPaintFromTap(){
+    if(paintStarted) return;
+    paintStarted=true;
+    var gate=document.getElementById("tapGate");
+    if(gate) gate.hidden=true;
+    audio();
+    speakModeGuide(true);
+    armIdle();
+  }
+  var tapGateBtn=document.getElementById("tapGateBtn");
+  if(tapGateBtn){
+    tapGateBtn.addEventListener("pointerdown", function(e){ e.preventDefault(); startPaintFromTap(); });
+    tapGateBtn.addEventListener("click", startPaintFromTap);
+  }
+  var donePaint=document.createElement("button");
+  donePaint.type="button";
+  donePaint.id="paintDoneBtn";
+  donePaint.className="studio-btn";
+  donePaint.setAttribute("aria-label","Finish and celebrate");
+  donePaint.innerHTML="⭐<span class=\"mode-word\">Done</span>";
+  donePaint.addEventListener("click", function(){ audio(); starSfx(); showPaintCheer(); });
+  var topGroups=document.querySelectorAll("#topbar .bar-group");
+  if(topGroups[1]) topGroups[1].appendChild(donePaint);
+  document.getElementById("paintAgainBtn").addEventListener("click", function(){
+    document.getElementById("paintCheer").hidden=true;
+    stars=0; dirty=false; colourDabs=0; picStarred={}; traceDone=false; traceHits=0;
+    if($("starCount")) $("starCount").textContent="0";
+    clearCanvasData();
+    drawGuide();
+    speakModeGuide(false);
+  });
+  document.getElementById("paintHomeBtn").addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    window.location.href="../index.html";
+  });
 
   window.__paintGame={
     snapshot:function(){
@@ -1992,7 +2151,7 @@ window.__HOOT_SELF_COACH__=true;
         mode:mode, tool:tool, colour:colour, brushSize:brushSize, mirror:mirror,
         nightPaper:nightPaper, stars:stars, dirty:dirty, galleryCount:galleryItems.length,
         picture:picture, traceKind:traceKind, traceItem:TRACE_SETS[traceKind][traceIdx],
-        undoDepth:undoStack.length, isRiley:IS_RILEY
+        undoDepth:undoStack.length, youngMode:YOUNG_MODE
       };
     }
   };
