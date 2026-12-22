@@ -330,7 +330,7 @@
   <div id="winOverlay" hidden>
     <div class="win-card">
       <div class="win-trophy" aria-hidden="true">⭐👑🦋🚀</div>
-      <h2>Starlight Wizard!</h2>
+      <h2 id="winHeading">Star catcher!</h2>
       <p id="winSummary">You caught glowing stars, shook your star lantern, and lit up the night sky!</p>
       <div class="win-btns">
         <button id="againBtn" class="big-play" type="button">🔁 Play Again</button>
@@ -752,7 +752,7 @@
     var fromLeft = Math.random() < 0.5;
     var sx = fromX !== undefined ? fromX : (fromLeft ? Math.max(48, W * 0.12) : Math.min(W - 48, W * 0.88));
     var playTop = isPortrait() ? 168 : 118;
-    var playBot = Math.max(playTop + 80, jr.cy - jr.h * 0.42);
+    var playBot = Math.max(playTop + 80, jr.cy - jr.h * 0.62);
     var sy = fromY !== undefined ? fromY : (playTop + Math.random() * Math.max(80, playBot - playTop));
     var vx = fromX !== undefined ? ((Math.random() - 0.5) * 90) : ((fromLeft ? 1 : -1) * (58 + Math.random() * 68));
     var vy = fromY !== undefined ? (-40 - Math.random() * 35) : ((Math.random() - 0.5) * 28);
@@ -770,7 +770,7 @@
       }
     }
     var sz = (stage === 1 ? 92 : (stage === 2 ? 82 : 74)) + Math.random() * 8;
-    if(!isPortrait()) sz += 6;
+    if(!isPortrait()) sz = Math.min(sz, 76);
     flyingStars.push({
       x: sx, y: sy, vx: vx, vy: vy, baseY: sy,
       sz: sz, rot: (Math.random() - 0.5) * 0.4, vr: (Math.random() - 0.5) * 1.1,
@@ -1025,9 +1025,22 @@
   function showTwinkleWin(){
     roundGen++; won = true; clearIdleHelp();
     var litCnt = litSkyCount();
-    document.getElementById("winSummary").textContent = litCnt >= 4
-      ? "You lit up all 4 magical constellations, unlocked Rainbow Aurora Wizard Mode, and caught " + starsCaught + " twinkling stars!"
-      : "Amazing star catching! You lit up " + litCnt + " constellation" + (litCnt === 1 ? "" : "s") + " and earned " + totalStars + " stars!";
+    var caught = starsCaught + (phase === "catch" ? caughtCount : 0);
+    if(phase !== "catch" && caught < starsCaught) caught = starsCaught;
+    var heading = document.getElementById("winHeading");
+    var summary = document.getElementById("winSummary");
+    if(litCnt >= 4){
+      heading.textContent = "Starlight Wizard!";
+      summary.textContent = "You lit up all 4 skies and caught " + starsCaught + " twinkling stars!";
+    } else if(starsCaught > 0 || litCnt > 0){
+      heading.textContent = "Star catcher!";
+      var line = "You caught " + starsCaught + " twinkling star" + (starsCaught === 1 ? "" : "s");
+      if(litCnt > 0) line += " and lit up " + litCnt + " sky" + (litCnt === 1 ? "" : "s");
+      summary.textContent = line + "!";
+    } else {
+      heading.textContent = "Lovely sky!";
+      summary.textContent = "Hoot loved watching the stars with you!";
+    }
     winOverlay.hidden = false;
     playVoice(["hoot-win-star"]);
   }
@@ -1328,12 +1341,30 @@
 
       /* Keep gently inside upper catchable sky */
       var minY = isPortrait() ? 138 : 108;
-      var maxY = jr.cy - jr.h * 0.42;
+      var maxY = (jr.cy - jr.h * 0.52) - st.sz * 0.55;
       if(st.y < minY){ st.y = minY; st.vy = Math.abs(st.vy) * 0.6; }
       if(st.y > maxY){ st.y = maxY; st.vy = -Math.abs(st.vy) * 0.6; }
       var edge = Math.max(36, st.sz * 0.55);
       if(st.x < edge){ st.x = edge; st.vx = Math.abs(st.vx); }
       if(st.x > W - edge){ st.x = W - edge; st.vx = -Math.abs(st.vx); }
+      var buddy = buddyPos();
+      if(Math.hypot(st.x - buddy.x, st.y - buddy.y) < (st.sz * 0.48 + buddy.w * 0.38)){
+        st.y = Math.min(st.y, buddy.y - buddy.h * 0.42 - st.sz * 0.5);
+        st.vy = -Math.abs(st.vy) * 0.5;
+      }
+      for(var oj = 0; oj < flyingStars.length; oj++){
+        if(oj === si) continue;
+        var other = flyingStars[oj];
+        var dx = st.x - other.x, dy = st.y - other.y;
+        var dist = Math.hypot(dx, dy) || 1;
+        var need = (st.sz + other.sz) * 0.58;
+        if(dist < need){
+          st.x += (dx / dist) * (need - dist);
+          st.y += (dy / dist) * (need - dist) * 0.35;
+          if(st.y > maxY) st.y = maxY;
+          if(st.y < minY) st.y = minY;
+        }
+      }
 
       /* Shimmering comet tail */
       st.trail.push({ x: st.x, y: st.y });

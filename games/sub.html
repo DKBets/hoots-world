@@ -191,6 +191,7 @@
     padding:0 12px; cursor:pointer; box-shadow:0 5px 0 var(--outline);
     display:inline-flex; align-items:center; justify-content:center; gap:4px;
   }
+  .swim-btn{
     box-shadow:0 6px 0 var(--outline), 0 8px 20px rgba(0,0,0,.35), inset 0 4px 6px rgba(255,255,255,.42);
     cursor:pointer;
     touch-action:none;
@@ -387,15 +388,16 @@
       margin:2px auto 0 auto;
     }
     #hootBtn{ width:64px; height:64px; flex:0 0 64px; }
-    #starPill{ min-height:64px; min-width:66px; padding:0 10px; font-size:19px; gap:4px; }
-    #doneBtn{ min-width:84px; min-height:64px; padding:0 12px; font-size:16px; }
+    #starPill, #doneBtn, #zonePill{ display:none; }
+    #playHomeBtn{ font-size:0; min-width:64px; width:64px; padding:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; line-height:1; }
     #doneBtn .done-lbl{ display:inline; }
     .zone-btn{ min-height:64px; padding:0 12px; font-size:15px; }
 
     #bottomHud{ padding:0 10px; gap:6px; bottom:max(10px, env(safe-area-inset-bottom)); }
     #swimPad{ gap:6px; }
     .swim-btn{ width:64px; height:64px; font-size:20px; }
-    #playHomeBtn{ min-width:64px; padding:0 8px; font-size:13px; }
+    #playHomeBtn{ min-width:64px; width:64px; padding:0; font-size:0; }
     #pearlBar{ gap:5px; padding:7px 9px; }
     .pearl-slot{ width:24px; height:24px; border-width:2.5px; }
     #chestBadge{ width:30px; height:30px; }
@@ -1288,10 +1290,15 @@
 
   function showSubWin(){
     state.won = true;
-    document.getElementById("winStars").textContent = String(state.stars);
-    document.getElementById("winLetters").textContent = String(state.lettersCollected);
-    document.getElementById("winChests").textContent = String(state.chestsOpened);
-    document.getElementById("winHeading").textContent = "You found " + state.lettersCollected + " letters!";
+    var stats = document.querySelector("#winOverlay .win-stats");
+    var bits = [];
+    if(state.lettersCollected > 0) bits.push('<span class="win-stat">🔤 <span id="winLetters">' + state.lettersCollected + "</span></span>");
+    if(state.stars > 0) bits.push('<span class="win-stat">⭐ <span id="winStars">' + state.stars + "</span></span>");
+    if(state.chestsOpened > 0) bits.push('<span class="win-stat">💎 <span id="winChests">' + state.chestsOpened + "</span></span>");
+    if(stats) stats.innerHTML = bits.join("");
+    document.getElementById("winHeading").textContent = state.lettersCollected > 0
+      ? "You found " + state.lettersCollected + " letters!"
+      : "Hoot loved this ocean trip!";
     winOverlay.hidden = false;
     sfxTreasureFanfare();
     playVoiceSeq(["hoot-win-star"]);

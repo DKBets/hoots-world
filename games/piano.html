@@ -454,6 +454,10 @@ window.__HOOT_SELF_COACH__=true;
     #skyScene{ min-height:0; }
     #hootMusic{ width:72px; }
     #stagePick{ bottom:auto; top:78px; flex-direction:row; }
+    #soundBtn, #instCycleBtn, #starBank, .pill-lbl{ display:none; }
+    #modeFreeBtn, #modeSongBtn, #challengeBtn{ width:64px; min-width:64px; padding:0; }
+    #playHomeBtn{ min-width:64px; width:64px; padding:0; font-size:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; }
   }
 
   /* ================= PORTRAIT PHONE RESPONSIVE (390x844: ALL TARGETS >=64px, ZERO OVERLAP) ================= */
@@ -489,7 +493,10 @@ window.__HOOT_SELF_COACH__=true;
     }
     .pill-lbl{ font-size:13px; }
     .hud-pill.round{ width:auto; min-width:64px; }
-    #playHomeBtn{ min-width:64px; min-height:64px; height:64px; padding:0 8px; font-size:13px; }
+    #playHomeBtn{ min-width:64px; min-height:64px; height:64px; padding:0; font-size:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; }
+    #soundBtn, #instCycleBtn, #starBank, .pill-lbl{ display:none; }
+    #modeFreeBtn, #modeSongBtn, #challengeBtn{ width:64px; min-width:64px; padding:0; }
     #starBank{
       min-height:64px;
       height:64px;
@@ -555,7 +562,7 @@ window.__HOOT_SELF_COACH__=true;
         </div>
       </div>
       <div class="hud-group">
-        <button class="hud-pill" id="challengeBtn" type="button" aria-label="Copy Hoot challenge">👆 Copy</button>
+        <button class="hud-pill" id="challengeBtn" type="button" aria-label="Copy Hoot challenge">👆<span class="pill-lbl">Copy</span></button>
         <button class="hud-pill" id="soundBtn" type="button" aria-label="Sound on or off">🔊<span class="pill-lbl">Sound</span></button>
         <button class="hud-pill" id="instCycleBtn" type="button" aria-label="Change piano sound">🎹<span class="pill-lbl" id="instCycleLbl">Piano</span></button>
         <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
@@ -975,7 +982,7 @@ window.__HOOT_SELF_COACH__=true;
     b.style.setProperty("--khi", k.hi);
     b.style.setProperty("--kdeep", k.deep);
     b.setAttribute("aria-label","Piano key "+k.n);
-    b.innerHTML='<span class="k-emo" aria-hidden="true">'+k.emo+'</span><span class="k-note">'+k.n+'</span>';
+    b.innerHTML='<span class="k-emo" aria-hidden="true">'+k.emo+'</span>';
     keysRow.appendChild(b);
     keyEls.push(b);
   });
