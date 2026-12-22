@@ -949,7 +949,7 @@
     .char-chip svg{ width:48px; height:48px; }
   }
 
-  .toy-lab{ display:block; font:700 13px/1 "Fredoka",sans-serif; color:#2b2342; }
+  .toy-lab{ display:none; }
   .act-btn{ flex-direction:column; gap:2px; min-height:68px; }
   #playHomeBtn{ min-width:64px; min-height:64px; font-size:28px; }
   #tapGate{ position:fixed; inset:0; z-index:70; background:rgba(43,35,66,.5); display:flex; align-items:center; justify-content:center; padding:16px; }
@@ -972,6 +972,13 @@
   #homeBtn{ background:linear-gradient(180deg,#38bdf8,#0284c7); }
   #questCue{ position:fixed; left:50%; top:86px; transform:translateX(-50%); z-index:25; background:#fffdf7; border:3px solid #fff; border-radius:999px; padding:8px 14px; font-size:28px; }
   .tile.hint-glow, #paradeBtn.hint-ready{ box-shadow:0 0 0 5px #ffe066, 0 0 18px #f59e0b; }
+  @media (orientation:landscape) and (min-width:900px){
+    .toy-lab{ display:none; }
+    #tiles{ grid-template-columns:repeat(2, minmax(0,1fr)); grid-template-rows:repeat(2, minmax(0,1fr)); height:100%; }
+    .tile{ height:100%; display:flex; align-items:center; justify-content:center; }
+    .tile svg{ width:72%; height:72%; max-width:150px; max-height:150px; }
+    #wardrobePanel{ display:flex; flex-direction:column; }
+  }
   @media (orientation:landscape) and (max-height:500px){
     #stage{ gap:4px; padding:4px 8px; }
     #topHeader{ min-height:0; }
@@ -990,9 +997,9 @@
     #wardrobePanel{ max-height:100%; display:flex; flex-direction:column; }
     #catRow{ max-height:64px; }
     .cat-btn{ height:56px; min-height:56px; }
-    #tiles{ flex:1 1 auto; grid-template-columns:repeat(3, minmax(0,1fr)); grid-template-rows:1fr; gap:8px; max-height:none; height:100%; align-content:stretch; }
-    .tile{ min-height:96px; height:100%; }
-    .tile svg{ width:88px; height:76px; }
+    #tiles{ flex:1 1 auto; grid-template-columns:repeat(2, minmax(0,1fr)); grid-template-rows:repeat(2, minmax(0, 1fr)); gap:8px; max-height:none; height:100%; }
+    .tile{ min-height:72px; height:100%; display:flex; align-items:center; justify-content:center; }
+    .tile svg{ width:82%; height:82%; max-width:130px; max-height:130px; }
     #questCue{ top:58px; }
   }
   @media (prefers-reduced-motion: reduce){
@@ -1113,7 +1120,7 @@
   <div id="winOverlay" hidden>
     <div class="dress-card">
       <div id="winMsg" style="font:700 26px Fredoka,sans-serif; margin-bottom:6px">You dressed Hoot for the parade!</div>
-      <div style="font-size:36px">⭐ 🎉</div>
+      <div id="winStars" style="font-size:36px">⭐</div>
       <div id="winActions">
         <button id="againBtn" type="button">🔁 Play Again</button>
         <button id="homeBtn" type="button">🏠 Home</button>
@@ -1579,7 +1586,7 @@ function hasExistingClip(file){
   return true;
 }
 function resolveDressClip(customId, fallbackId){
-  var chosen = (customId && hasHootClip(customId)) ? customId : fallbackId;
+  var chosen = customId || fallbackId;
   if(!chosen) return null;
   return /\.mp3$/i.test(chosen) ? chosen : (chosen + ".mp3");
 }
@@ -1906,7 +1913,7 @@ function renderCats(){
 
 function wardrobeChoices(list){
   if(!list.length) return list;
-  var keep = STAGE === 1 ? 2 : 3;
+  var keep = STAGE === 1 ? 4 : STAGE === 2 ? 4 : 6;
   if(keep > list.length) keep = list.length;
   var start = (wardrobeRound + STAGE - 1) % list.length;
   var picked = [];
@@ -2241,6 +2248,8 @@ paradeBtn.addEventListener("click", function(){
     var win = $("winOverlay");
     var msg = $("winMsg");
     if(msg) msg.textContent = "You dressed Hoot for the parade!";
+    var winStars = $("winStars");
+    if(winStars) winStars.textContent = Array(Math.max(1, STAGE)).fill("⭐").join(" ");
     stageEl.classList.add("celebrating");
     if(win) win.hidden = false;
   }, 3000);

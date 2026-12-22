@@ -999,8 +999,10 @@ window.__HOOT_SELF_COACH__=true;
     .room-btn, #soundBtn{ min-height:52px; height:52px; }
     #arena{ padding:2px 8px; min-height:0; flex:1 1 auto; overflow:hidden; }
     .room-scene{ max-height:100%; height:100%; }
-    #insideScene, #yardScene{ grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
-    .zone-art{ max-height:72px; }
+    #insideScene, #yardScene{ grid-template-columns:repeat(4, 1fr); grid-template-rows:1fr; }
+    .zone-art{ max-height:150px; width:86%; max-width:160px; height:auto; }
+    #insideScene, #yardScene{ gap:6px; }
+    .zone-pod{ padding:4px; }
     .friend-tile{ width:64px; height:64px; min-height:64px; }
     .friend-tile.selected{ transform:none; }
     .friend-name{ display:none; }
@@ -1087,7 +1089,7 @@ window.__HOOT_SELF_COACH__=true;
     <span id="questPic">🛏️</span>
     <span id="questWho">🦉</span>
     <span id="questProg">0/2</span>
-    <button id="freeBtn" type="button">🎨 Free</button>
+    <button id="freeBtn" type="button" aria-label="Free play">🎨</button>
   </div>
 
   <!-- MAIN PRETEND-PLAY STAGE -->
@@ -1472,7 +1474,7 @@ window.__HOOT_SELF_COACH__=true;
   <div id="winOverlay" hidden>
     <div class="th-card">
       <div id="winMsg" style="font:700 26px Fredoka,sans-serif; margin-bottom:6px">You helped your friends!</div>
-      <div style="font-size:36px">🏡 ⭐ ⭐ ⭐</div>
+      <div id="winStars" style="font-size:36px">⭐ ⭐ ⭐</div>
       <button id="againBtn" type="button">🔁 Play Again</button>
       <button id="homeBtn" type="button">🏠 Home</button>
     </div>
@@ -1705,7 +1707,7 @@ window.__HOOT_SELF_COACH__=true;
 
 
   function resolveClip(customId, fallbackId){
-    var chosen = (customId && hasHootClip(customId)) ? customId : fallbackId;
+    var chosen = customId || fallbackId;
     return chosen ? (chosen.indexOf(".mp3") >= 0 ? chosen : chosen + ".mp3") : null;
   }
 
@@ -2092,7 +2094,9 @@ window.__HOOT_SELF_COACH__=true;
   function showWin(){
     var win = document.getElementById("winOverlay");
     if(win) win.hidden = false;
-    playTreehouseVoice("hoot-th-welcome", "hoot-win-yay", false);
+    var stars = document.getElementById("winStars");
+    if(stars) stars.textContent = Array(Math.max(1, quests.length || 3)).fill("⭐").join(" ");
+    playTreehouseVoice("hoot-win-yay", "hoot-win-yay", false);
   }
   function checkQuest(fid, z){
     if(!questMode || questIdx >= quests.length) return true;
