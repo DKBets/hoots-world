@@ -109,17 +109,20 @@
     #hud{ flex-wrap:wrap; row-gap:6px; }
     #hud .hud-group:first-child{ width:100%; justify-content:space-between; }
     #hud .hud-group:last-child{ margin-left:auto; }
-    .mode-pill{ min-width:64px; padding:0 6px; }
-    .mode-pill .mode-word{ display:none; }
-    .quiz-card{ width:clamp(108px, 38vw, 140px); height:clamp(108px, 38vw, 140px); }
+    .mode-pill{ min-width:64px; min-height:64px; height:64px; padding:2px 4px; flex-direction:column; gap:0; }
+    .mode-pill .mode-word{ display:inline; font-size:11px; }
+    .quiz-card{ width:clamp(120px, 40vw, 156px); height:clamp(120px, 40vw, 156px); }
   }
-  .quiz-card svg, .quiz-prompt-pic svg, .win-mini svg{ width:78%; height:78%; display:block; }
+  .quiz-card .quiz-pic{ width:92%; height:92%; display:grid; place-items:center; }
+  .quiz-card svg, .quiz-prompt-pic svg, .win-mini svg{ width:100%; height:100%; display:block; }
   .win-mini{ display:grid; place-items:center; }
-  .quiz-prompt-pic{ width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; }
+  .quiz-prompt-pic{ width:56px; height:56px; display:inline-flex; align-items:center; justify-content:center; }
+  .quiz-sound-btn{ width:64px; height:64px; border:0; border-radius:50%; background:#ffc93c; font-size:32px; }
   @media (orientation:landscape) and (max-height:430px){
-    .quiz-card{ width:72px !important; height:72px !important; min-width:72px; min-height:72px; }
-    .quiz-card .quiz-pic{ font-size:36px; }
+    .quiz-card{ width:108px !important; height:108px !important; min-width:108px; min-height:108px; }
   }
+  #winStars span{ font-size:40px; display:inline-block; width:44px; }
+  #winStars span.lit{ animation:none; }
   .mode-pill.on{
     background:linear-gradient(180deg, #ffe885 0%, #ffc93c 100%);
     border-color:#17324f;
@@ -398,7 +401,7 @@
     padding:22px 20px 20px; text-align:center;
   }
   #winStars{ font-size:40px; letter-spacing:6px; color:#dbe7f3; line-height:1; }
-  #winStars span.lit{ color:#ffc93c; text-shadow:0 0 18px rgba(255,201,60,.95); display:inline-block; animation:slotFed .45s cubic-bezier(.34,1.8,.5,1); }
+  #winStars span.lit{ color:#ffc93c; text-shadow:0 0 18px rgba(255,201,60,.95); display:inline-block; width:44px; font-size:40px; animation:none; }
   #winTitle{ font-size:clamp(26px, 6.5vw, 34px); margin:10px 0 8px; color:#17324f; }
   #winFriends{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:10px 0 18px; }
   .win-mini{ width:56px; height:56px; border-radius:50%; background:#e6faec; border:3px solid #17324f; padding:6px; }
@@ -1136,8 +1139,7 @@
     idleVisualTimer = setTimeout(function(){
       if(state !== "playing" || dead || inputLock) return;
       if(mode === "quiz" && quizTarget){
-        var quizMatch = homesGrid.querySelector('.quiz-card[data-id="' + quizTarget.id + '"]');
-        if(quizMatch){ quizMatch.classList.add("hint", "hw-glow"); hwPlaceHand(quizMatch); }
+        sayClips([quizTarget.sound], true);
         return;
       }
       if(!current) return;
@@ -1523,10 +1525,13 @@
         winFriends.appendChild(d);
       });
     }
-    var stEls = winStars.children;
-    for(var i = 0; i < stEls.length; i++){
-      stEls[i].classList.remove("lit");
-      (function(el, ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(stEls[i], 140 + i * 140);
+    var earned = mode === "quiz" ? quizRound : (mode === "explore" ? Math.max(homed.length, 1) : homed.length);
+    winStars.innerHTML = "";
+    for(var i = 0; i < earned; i++){
+      var star = document.createElement("span");
+      star.className = "lit";
+      star.textContent = "★";
+      winStars.appendChild(star);
     }
     winOverlay.hidden = false;
     var title = document.getElementById("winTitle");
@@ -1664,7 +1669,12 @@
       b.addEventListener("click", function(){ onQuizChoice(f, b); });
       homesGrid.appendChild(b);
     });
-    cloudInner.innerHTML = '<span class="quiz-prompt-pic" aria-hidden="true">' + quizTarget.pic + '</span><span class="cloud-q">🔊</span>';
+    cloudInner.innerHTML = '<button type="button" class="quiz-sound-btn" aria-label="Hear the animal sound">🔊</button>';
+    var soundCue = cloudInner.querySelector(".quiz-sound-btn");
+    if(soundCue) soundCue.addEventListener("click", function(){
+      unlockAudioOnce();
+      if(quizTarget) sayClips([quizTarget.sound, quizTarget.ask], true);
+    });
     var strip = document.getElementById("villageStrip");
     if(strip) strip.hidden = true;
     var clips = [quizTarget.sound, quizTarget.ask];
@@ -1684,6 +1694,7 @@
       }
       sayClips(["hoot-try-again.mp3", quizTarget.sound], true);
       setTimeout(function(){
+        cloudInner.innerHTML = '<span class="quiz-prompt-pic" aria-hidden="true">' + quizTarget.pic + '</span><span class="cloud-q">🔊</span>';
         var right = homesGrid.querySelector('.quiz-card[data-id="' + quizTarget.id + '"]');
         if(right){ right.classList.add("hint", "hw-glow"); hwPlaceHand(right); }
       }, 700);

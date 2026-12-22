@@ -622,7 +622,10 @@
     animation:cardPop .46s cubic-bezier(.34,1.6,.5,1);
   }
   @keyframes cardPop{ from{transform:scale(.58) translateY(28px); opacity:0} to{transform:scale(1) translateY(0); opacity:1} }
+  #winTitle{ font-size:clamp(26px,6vw,34px); margin:8px 0; color:#0b3152; }
   #winStars{ font-size:40px; letter-spacing:6px; color:#c8e4f0; line-height:1.1; }
+  #winStars span{ display:inline-block; width:44px; font-size:40px; }
+  #playHomeBtn{ min-width:64px; min-height:64px; }
   #winStars .lit{ color:#ffc93c; text-shadow:0 3px 0 #d98c00; }
   #winTrophy{ font-size:52px; margin:6px 0; line-height:1.1; }
   #winChips{
@@ -998,10 +1001,11 @@
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group">
-      <button class="hud-pill mode-btn active" id="mode5Btn" type="button" aria-label="Count 1 to 5" aria-pressed="true">1–5</button>
-      <button class="hud-pill mode-btn" id="mode10Btn" type="button" aria-label="Count 1 to 10" aria-pressed="false">1–10</button>
-      <button class="hud-pill mode-btn round" id="modeFreeBtn" type="button" aria-label="Free Bubble Pop" aria-pressed="false">🫧</button>
+      <button class="hud-pill mode-btn active" id="mode5Btn" type="button" aria-label="Count the bubbles" aria-pressed="true">🫧<span class="mode-word"> Count</span></button>
+      <button class="hud-pill mode-btn" id="mode10Btn" type="button" aria-label="Count more bubbles" aria-pressed="false">🔢<span class="mode-word"> More</span></button>
+      <button class="hud-pill mode-btn" id="modeFreeBtn" type="button" aria-label="Free Bubble Pop" aria-pressed="false">✨<span class="mode-word"> Pop</span></button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="mode-word"> Home</span></button>
     </div>
     <div id="starBank" aria-label="Stars collected">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d98c00" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -1082,7 +1086,8 @@
   <!-- Win Celebration Overlay -->
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="Pearl Ladder Complete">
-      <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div id="winStars" aria-hidden="true"></div>
+      <h2 id="winTitle">You counted them all!</h2>
       <div id="winTrophy" aria-hidden="true">🫧🦪🌟</div>
       <div id="winChips"></div>
       <div class="win-btns">
@@ -1167,6 +1172,8 @@
     }
     var home = document.getElementById("homeBtn");
     if(home) home.addEventListener("click", hwGoHome);
+    var playHome = document.getElementById("playHomeBtn");
+    if(playHome) playHome.addEventListener("click", hwGoHome);
   }
   function hwPlaceHand(el){
     var old = document.querySelectorAll(".hw-hand");
@@ -2026,11 +2033,16 @@
       chip.textContent = String(n);
       winChips.appendChild(chip);
     }
-    var st = winStars.children;
-    for(var i = 0; i < st.length; i++){
-      st[i].classList.remove("lit");
-      (function(el, ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(st[i], 160 + i * 140);
+    winStars.innerHTML = "";
+    var earnedStars = mode === "free" ? 3 : Math.max(1, Math.min(5, maxN >= 10 ? 5 : maxN >= 5 ? 4 : 3));
+    for(var i = 0; i < earnedStars; i++){
+      var star = document.createElement("span");
+      star.className = "lit";
+      star.textContent = "★";
+      winStars.appendChild(star);
     }
+    var winTitle = document.getElementById("winTitle");
+    if(winTitle) winTitle.textContent = mode === "free" ? "What a happy pop!" : "You counted them all!";
     winOverlay.hidden = false;
     winFanfareSfx();
     clearVoice(true);
@@ -2187,7 +2199,6 @@
       setModeUI(mode10Btn);
     } else     if(hwStage === 1){
       mode = "count"; maxN = 3;
-      mode5Btn.textContent = "1–3";
       setModeUI(mode5Btn);
     } else {
       mode = "count"; maxN = 5;

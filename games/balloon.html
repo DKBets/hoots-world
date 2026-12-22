@@ -421,7 +421,10 @@ window.__HOOT_SELF_COACH__=true;
     animation:cardPop .46s cubic-bezier(.34,1.6,.5,1);
   }
   @keyframes cardPop{ from{transform:scale(.58) translateY(28px); opacity:0} to{transform:scale(1) translateY(0); opacity:1} }
+  #winTitle{ font-size:clamp(26px,6vw,34px); margin:8px 0; color:#17324f; }
   #winStars{ font-size:40px; letter-spacing:6px; color:#d0e6f4; }
+  #winStars span{ display:inline-block; width:44px; font-size:40px; }
+  #playHomeBtn{ min-width:64px; min-height:64px; }
   #winStars .lit{ color:var(--sun); text-shadow:0 3px 0 #d99400; }
   #winTrophy{ font-size:56px; margin:6px 0; }
   #winChips{ display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:12px 0 20px; }
@@ -601,6 +604,7 @@ window.__HOOT_SELF_COACH__=true;
       <button class="hud-pill mode-btn active" id="modeQuestBtn" type="button" aria-label="ABC Quest" aria-pressed="true">🎈<span class="mode-word"> Quest</span></button>
       <button class="hud-pill mode-btn" id="modeFreeBtn" type="button" aria-label="Free Pop Party" aria-pressed="false">🎉<span class="mode-word"> Free</span></button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="mode-word"> Home</span></button>
     </div>
     <div id="starBank" aria-label="Stars collected">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -673,7 +677,8 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Win Celebration Overlay -->
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="You popped all letter balloons!">
-      <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div id="winStars" aria-hidden="true"></div>
+      <h2 id="winTitle">You popped them all!</h2>
       <div id="winTrophy" aria-hidden="true">🎈🌟🎉</div>
       <div id="winChips"></div>
       <div class="win-btns">
@@ -775,6 +780,8 @@ window.__HOOT_SELF_COACH__=true;
     }
     var home = document.getElementById("homeBtn");
     if(home) home.addEventListener("click", hwGoHome);
+    var playHome = document.getElementById("playHomeBtn");
+    if(playHome) playHome.addEventListener("click", hwGoHome);
   }
   function hwPlaceHand(el){
     var old = document.querySelectorAll(".hw-hand");
@@ -1358,11 +1365,16 @@ window.__HOOT_SELF_COACH__=true;
       s.textContent=L;
       winChips.appendChild(s);
     });
-    var st=winStars.children;
-    for(var i=0;i<st.length;i++){
-      st[i].classList.remove("lit");
-      (function(el,ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(st[i], 180+i*150);
+    winStars.innerHTML="";
+    var earnedStars = Math.max(1, Math.min(5, popped.length || 3));
+    for(var i=0;i<earnedStars;i++){
+      var star=document.createElement("span");
+      star.className="lit";
+      star.textContent="★";
+      winStars.appendChild(star);
     }
+    var winTitle=document.getElementById("winTitle");
+    if(winTitle) winTitle.textContent = mode==="free" ? "What a balloon party!" : "You popped them all!";
     winOverlay.hidden=false;
     starSfx();
     clearVoice(true);

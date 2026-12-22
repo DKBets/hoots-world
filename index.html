@@ -2422,6 +2422,47 @@
       @media (max-width:600px) and (prefers-color-scheme: dark){ .tutor-hoot.ot-bubble::before{ border-top-color:#8fa8c8; } }
       @media (prefers-reduced-motion: reduce){ .ot-hoot.is-speaking svg, .ot-hoot.is-speaking .beak{ animation:none; } }
     </style>
+  <style>
+    #preview-banner{ display:none !important; }
+    #game-library{ padding-bottom:140px; }
+    #game-library .hub-head{
+      background:linear-gradient(180deg,#8ed8ff 0%, #ffe08a 100%);
+      color:#17324f;
+    }
+    #game-library .hub-head h2{ color:#17324f; }
+    #game-library .hub-head p{ color:#17324f; opacity:1; }
+    #game-library .hub-card{
+      align-items:center;
+      min-height:132px;
+      padding:16px;
+    }
+    #game-library .hub-ic{ font-size:64px; line-height:1; }
+    #game-library .hub-card h3{ font-size:1.35rem; margin:0; }
+    #game-library .hub-card p,
+    #game-library .hub-card .hub-meta,
+    #game-library .hub-card .hub-go{ display:none; }
+    body[data-view="games"] .wrap{ padding-bottom:220px; }
+    body[data-view="games"] #ll-tabs{ display:none !important; }
+    @media (max-width:700px){
+      body[data-view="games"] .wrap{ padding-bottom:240px; }
+      #game-library .hub-head{ padding:10px 12px; }
+      #game-library .hub-head h2{ font-size:1.25rem; }
+      #game-library .hub-finder{ display:none; }
+      #game-library .hub-head{ margin-bottom:8px; }
+      #game-library .hub-card{ min-height:108px; }
+      #game-library .hub-grid{ margin-top:8px; }
+    }
+    @media (orientation:landscape) and (max-height:430px){
+      body[data-view="games"] .wrap{ padding-bottom:120px; }
+      body[data-view="games"] #main-nav{
+        max-height:64px; overflow:hidden; flex-wrap:nowrap; padding:4px;
+      }
+      body[data-view="games"] #main-nav .nav-btn{ min-height:52px; }
+      #game-library .hub-head,
+      #game-library .hub-finder{ display:none; }
+      #game-library .hub-card{ min-height:84px; }
+    }
+  </style>
   <link rel="stylesheet" href="hw-ll-shell.css?v=llprev3e160">
   <link rel="stylesheet" href="js/hw-learn-fx.css?v=llprev3e118">
   <link rel="stylesheet" href="js/hw-monti-works.css?v=llprev3e66">
@@ -2429,7 +2470,7 @@
 <script src="js/safe-preview.js?v=llprev3e66"></script>
 <script src="js/hoot-account.js?v=llprev3e66"></script>
 </head>
-  <body class="welcome-open ll-shell" data-view="home"><div id="preview-banner">Preview copy: nothing here changes your family's data.</div>
+  <body class="welcome-open ll-shell" data-view="home">
 <header class="ll-shell-header" id="ll-shell-header"><h1>🌈 Hoot's World</h1><div class="stars" id="ll-stars" aria-label="Stars earned">⭐ 0</div></header>
 
     <nav class="main-nav" id="main-nav" aria-label="Main sections — everything is one tap away">
@@ -3357,15 +3398,6 @@
               <span class="hub-go">Play Feed Hoot →</span>
             </span>
           </a>
-          <a class="hub-card hub-card-peek" href="../peekaboo-forest/" data-cat="animals" data-keys="hide and seek forest friends peekaboo finding" aria-label="Open Peekaboo Forest, the full standalone game">
-            <span class="hub-ic" aria-hidden="true">🦊</span>
-            <span>
-              <h3>Peekaboo Forest</h3>
-              <p>Eight forest friends are hiding — behind the bush, the hollow tree, the log and the flowers! Tap to find them, guess who is hiding from Hoot's clues, and join the Forest Parade.</p>
-              <span class="hub-meta"><span>Full game · Opens here</span><span>Hide &amp; seek</span><span>8 forest friends</span></span>
-              <span class="hub-go">Play Peekaboo Forest →</span>
-            </span>
-          </a>
           <a class="hub-card hub-card-find" href="../find-it/" data-cat="explore" data-keys="finding hunt treasure letters colours garden beach forest seek" aria-label="Open Find It, the full standalone game">
             <span class="hub-ic" aria-hidden="true">🔎</span>
             <span>
@@ -3418,15 +3450,6 @@
               <p>Make a pizza with Hoot: dough, sauce, cheese, toppings, bake, slice and serve.</p>
               <span class="hub-meta"><span>Full game · Opens here</span><span>Make</span><span>Ages 2–6</span></span>
               <span class="hub-go">Play Pizza Shop →</span>
-            </span>
-          </a>
-          <a class="hub-card hub-card-icecream" href="../ice-cream-truck/" data-cat="make" data-keys="ice cream scoops cone toppings truck" aria-label="Open Hoot's Ice Cream Truck, the full standalone game">
-            <span class="hub-ic" aria-hidden="true">🍦</span>
-            <span>
-              <h3>Hoot's Ice Cream Truck</h3>
-              <p>Scoop ice cream, add a topping, and serve a cone to a friend.</p>
-              <span class="hub-meta"><span>Full game · Opens here</span><span>Make</span><span>Ages 2–6</span></span>
-              <span class="hub-go">Play Ice Cream Truck →</span>
             </span>
           </a>
           <a class="hub-card hub-card-dino" href="../dino-dig/" data-cat="explore" data-keys="dinosaur dig bones museum fossil" aria-label="Open Dino Dig Museum, the full standalone game">

@@ -67,7 +67,6 @@ var HW_THUMBS = {
     { key: "splash", title: "Thunder Weather Machine", cat: "Weather", emo: "⛈️", color: "#0096C7" },
     { key: "shapes", title: "Fireworks Night", cat: "Fireworks", emo: "🎆", color: "#7209B7" },
     { key: "feed", title: "Feed Hoot", cat: "Play", emo: "😋", color: "#E0457B" },
-    { key: "peek", title: "Peekaboo Forest", cat: "Play", emo: "🌳", color: "#3A56D4" },
     { key: "find", title: "Find It!", cat: "Looking", emo: "🔎", color: "#0B8A5F" },
     { key: "memory", title: "Memory Match Meadow", cat: "Memory", emo: "🌸", color: "#E0457B" },
     { key: "bubblepop", title: "Bubble Number Pop", cat: "Numbers", emo: "🫧", color: "#3A56D4" },
@@ -76,7 +75,6 @@ var HW_THUMBS = {
     { key: "dino", title: "Dino Dig Museum", cat: "Dinosaurs", emo: "🦕", color: "#fed7aa" },
     { key: "train", title: "Wooden Train Builder", cat: "Toybox", emo: "🚂", color: "#fecaca" },
     { key: "sub", title: "3D Submarine Explorer", cat: "3D Ocean", emo: "🚤", color: "#0284C7" },
-    { key: "icecream", title: "Hoot's Ice Cream Truck", cat: "Kitchen", emo: "🍦", color: "#EC4899" },
     { key: "construction", title: "Hoot's Construction Yard", cat: "Trucks", emo: "🏗️", color: "#F59E0B" },
     { key: "carwash", title: "Muddy Truck Car Wash", cat: "Trucks", emo: "🫧", color: "#0EA5E9" },
     { key: "safari", title: "Safari Jeep Photo Adventure", cat: "Animals", emo: "🦁", color: "#D97706" },
@@ -1509,10 +1507,10 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
 
   /* v145: Flickable Storybook Game Library (Hero Snap Carousel + Horizontal Shelves + Grid Toggle) */
   var GAME_SHELVES = [
-    { id:"worlds",  emo:"🌟", label:"Big Worlds",        keys:["construction","carwash","safari","treehouse","sub","icecream","dino","train","pizza","rocket","twinkle","real","splash","shapes"] },
+    { id:"worlds",  emo:"🌟", label:"Big Worlds",        keys:["construction","carwash","safari","treehouse","sub","dino","train","pizza","rocket","twinkle","real","splash","shapes"] },
     { id:"learn",   emo:"🔤", label:"ABC, 123 & Puzzles",keys:["balloon","fishing","bubblepop","memory","find"] },
     { id:"create",  emo:"🎨", label:"Music, Art & Magic",keys:["paint","piano","band","dance","dress","magic"] },
-    { id:"animals", emo:"🐾", label:"Animals & Friends", keys:["feed","animals","peek"] }
+    { id:"animals", emo:"🐾", label:"Animals & Friends", keys:["feed","animals"] }
   ];
   var gameLibCat = "all";
   var gameLibView = "flick"; /* "flick" | "grid" */
