@@ -2122,16 +2122,18 @@
       var hud = document.getElementById("hud");
       var hudBox = hud ? hud.getBoundingClientRect() : null;
       var topSafe = halfH + 4;
-      if(hudBox && hudBox.bottom > 20) topSafe = Math.max(topSafe, hudBox.bottom + halfH + 2);
+      if(z.id !== "top" && hudBox && hudBox.bottom > 20) topSafe = Math.max(topSafe, hudBox.bottom + halfH + 2);
+      if(z.id === "top" && hudBox && hudBox.bottom > 20) topSafe = Math.max(topSafe, Math.min(hudBox.bottom, 168) + 8);
       var botSafe = H - halfH - 4;
       if(deckBox && deckBox.top > 40) botSafe = Math.min(botSafe, deckBox.top - 4 - halfH);
       if(signBox && signBox.width > 8){
         if(z.id === "top"){
-          p.y = Math.min(p.y, signBox.top - halfH - 4);
+          p.y = Math.min(p.y, signBox.top - halfH - 10);
         } else if(z.id === "left" || z.id === "right"){
           p.y = Math.max(p.y, signBox.bottom + halfH + 18);
         }
       }
+      if(z.id === "top" && W <= 540) p.x += 78;
       p.x = Math.max(halfW + 4, Math.min(W - halfW - 4, p.x));
       p.y = Math.max(topSafe, Math.min(botSafe, p.y));
       if(signBox && z.id === "top" && p.y + halfH > signBox.top - 2){
