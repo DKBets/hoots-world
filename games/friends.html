@@ -231,12 +231,14 @@
   }
   #quizSoundBadge{
     display:none;
-    font-size:30px;
-    padding:0 6px;
+    font-size:54px;
+    padding:0 8px;
+    line-height:1;
     color:#d6336c;
     letter-spacing:.02em;
     font-weight:700;
   }
+  #quizSoundBadge .quiz-count{ font-size:18px; display:block; }
 
   /* ================= PASTURE PLAYGROUND ================= */
   #pasture{
@@ -409,10 +411,93 @@
     .friend-btn{ max-height:152px; }
     #hootFarmer{ width:80px; }
   }
+
+  /* ===== 10/10 shared play pieces ===== */
+  #tapGate{
+    position:fixed; inset:0; z-index:90;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:20px;
+    background:rgba(8,36,64,.38);
+  }
+  #tapGate[hidden]{ display:none !important; }
+  #stagePick[hidden], #stagePickNote[hidden]{ display:none !important; }
+  #grownBtn{ min-height:48px; border:3px solid #fff; border-radius:999px; padding:8px 16px; font-weight:800; background:#fffdf7; color:#17324f; }
+  #tapPlayBtn{
+    min-width:min(88vw, 360px); min-height:132px;
+    border:6px solid #fff; border-radius:40px;
+    background:linear-gradient(180deg,#ffe578,#ffb703);
+    box-shadow:0 10px 0 #c98600, 0 18px 28px rgba(0,0,0,.22);
+    font-family:inherit; font-weight:800; font-size:clamp(28px,6.4vw,42px);
+    color:#17324f; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  #tapPlayBtn:active{ transform:translateY(4px); box-shadow:0 6px 0 #c98600; }
+  #tapPlayBtn .tap-hoot{ width:78px; height:78px; }
+  #stagePick{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; max-width:420px;
+  }
+  #stagePick button{
+    min-width:68px; min-height:68px; border-radius:18px; border:3px solid #fff;
+    font-weight:800; font-size:22px; background:#fffdf7; color:#17324f; cursor:pointer;
+  }
+  #stagePick button.on{ background:#ffe066; box-shadow:0 0 0 4px #fff; }
+  #stagePickNote{ color:#fff; font-weight:800; text-shadow:0 2px 0 rgba(0,0,0,.35); font-size:16px; }
+  .win-btns{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; }
+  #againBtn, #homeBtn, .win-btn{
+    min-width:148px !important; min-height:72px !important;
+    display:inline-flex !important; align-items:center; justify-content:center; gap:8px;
+    font-size:22px !important; font-weight:800; padding:10px 16px;
+  }
+  #homeBtn{
+    border:5px solid #fff; border-radius:999px; cursor:pointer;
+    background:linear-gradient(180deg,#4dabf7,#1c7ed6); color:#fff;
+    box-shadow:0 7px 0 #145ea0;
+  }
+  .hw-hand{
+    position:absolute; pointer-events:none; font-size:42px; z-index:50;
+    animation:hwHandBob .9s ease-in-out infinite;
+  }
+  @keyframes hwHandBob{ 50%{ transform:translateY(8px);} }
+  .hw-glow{
+    filter:drop-shadow(0 0 14px #ffe066) drop-shadow(0 0 8px #fff) !important;
+    outline:4px solid #ffe066;
+  }
+  .mode-btn .mode-word, .hud-pill .mode-word, .mode-pill .mode-word{
+    font-size:13px; font-weight:800; line-height:1;
+  }
+  @media (max-height:430px){
+    #tapPlayBtn{ min-height:96px; font-size:28px; }
+    #tapPlayBtn .tap-hoot{ width:56px; height:56px; }
+  }
+
+
+  @media (max-height:430px){
+    #hud{ padding-top:4px; }
+    #hootFarmer{ width:64px; }
+    #friendsGrid, #friendsGrid.cols-3{ grid-template-columns:repeat(4, 1fr); max-width:92vw; gap:8px; }
+    .friend-btn{ max-height:92px; }
+    .friend-btn .ani-emo{ font-size:42px; }
+    #farmerBar{ min-height:64px; }
+  }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="tapGate">
+    <button id="tapPlayBtn" type="button" aria-label="Tap to Play">
+      <svg class="tap-hoot" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="32" fill="#a06a3b"/><ellipse cx="60" cy="80" rx="22" ry="20" fill="#fdeed3"/><path d="M28 28 Q22 8 40 16 Q46 20 44 34 Z" fill="#8a5a33"/><path d="M92 28 Q98 8 80 16 Q74 20 76 34 Z" fill="#8a5a33"/><circle cx="60" cy="48" r="30" fill="#a06a3b"/><ellipse cx="48" cy="48" rx="13" ry="14" fill="#fdeed3"/><ellipse cx="72" cy="48" rx="13" ry="14" fill="#fdeed3"/><circle cx="48" cy="48" r="6" fill="#17324f"/><circle cx="72" cy="48" r="6" fill="#17324f"/><circle cx="50" cy="46" r="2" fill="#fff"/><circle cx="74" cy="46" r="2" fill="#fff"/><path d="M54 58 Q60 55 66 58 Q63 66 60 67 Q57 66 54 58 Z" fill="#ff9f1c"/></svg>
+      <span>Tap to Play</span>
+    </button>
+    <button id="grownBtn" type="button" aria-label="Grown-ups stage">Grown-ups</button>
+    <div id="stagePickNote" hidden>Grown-ups: pick a stage</div>
+    <div id="stagePick" role="group" aria-label="Growth stage" hidden>
+      <button type="button" data-stage="1" aria-label="Stage 1, ages 2 to 3">1</button>
+      <button type="button" data-stage="2" aria-label="Stage 2, ages 3 to 4">2</button>
+      <button type="button" data-stage="3" aria-label="Stage 3, ages 4 to 6">3</button>
+      <button type="button" data-stage="4" aria-label="Stage 4, ages 6 to 8">4</button>
+    </div>
+  </div>
+
   <!-- Pixar 3D Sunny Farmyard Backdrop (with gradient fallback underneath) -->
   <div id="pixarBg" class="pixar-backdrop" aria-hidden="true"></div>
 
@@ -437,8 +522,8 @@
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group">
-      <button class="hud-pill active" id="modeExploreBtn" type="button" aria-label="Meet Animal Friends" aria-pressed="true">🐾</button>
-      <button class="hud-pill" id="modeQuizBtn" type="button" aria-label="Who Says That Quiz" aria-pressed="false">🔍</button>
+      <button class="hud-pill active" id="modeExploreBtn" type="button" aria-label="Meet Animal Friends" aria-pressed="true">🐾<span class="mode-word"> Meet</span></button>
+      <button class="hud-pill" id="modeQuizBtn" type="button" aria-label="Who Says That Quiz" aria-pressed="false">🔍<span class="mode-word"> Quiz</span></button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
     </div>
     <div id="starBank" aria-label="Stars collected">
@@ -489,7 +574,8 @@
       <div class="win-parade" id="winParade">🐮 🐶 🐱 🦆 🐷 🐑 🐸 🐰</div>
       <div class="win-stars">⭐ ⭐ ⭐</div>
       <div class="win-btns">
-        <button id="againBtn" class="win-btn" type="button" aria-label="Play Again">▶ 🐾</button>
+        <button class="win-btn" id="againBtn" type="button" aria-label="Play Again">↻ Play Again</button>
+        <button class="win-btn" id="homeBtn" type="button" aria-label="Home">🏠 Home</button>
       </div>
     </div>
   </div>
@@ -511,11 +597,97 @@
   var PRAISE = ["hoot-great-job.mp3","hoot-amazing.mp3","hoot-super.mp3","hoot-yay-2.mp3"];
 
   /* Age-adaptive: Riley (kidb, age 2) gets 6 giant explore friends & 3-choice/3-round quiz! */
+
+  function hwReadStage(){
+    var q;
+    try{ q = new URLSearchParams(location.search || ""); }catch(e){ q = null; }
+    var s = q ? parseInt(q.get("stage") || "", 10) : NaN;
+    if(s >= 1 && s <= 4) return s;
+    try{
+      var stored = parseInt(localStorage.getItem("hw-stage") || "", 10);
+      if(stored >= 1 && stored <= 4) return stored;
+    }catch(e){}
+    var kid = q ? q.get("kid") : "";
+    if(kid === "kidb") return 1;
+    if(kid === "kida") return 2;
+    try{
+      if(window.parent && window.parent.__llIsRiley && window.parent.__llIsRiley()) return 1;
+    }catch(e){}
+    return 2;
+  }
+  var hwStage = hwReadStage();
+  function hwSetStage(n){
+    n = Math.max(1, Math.min(4, n|0));
+    hwStage = n;
+    try{ localStorage.setItem("hw-stage", String(n)); }catch(e){}
+    var picks = document.querySelectorAll("#stagePick button");
+    for(var i=0;i<picks.length;i++){
+      picks[i].classList.toggle("on", picks[i].getAttribute("data-stage") === String(n));
+    }
+    document.body.setAttribute("data-stage", String(n));
+  }
+  function hwGoHome(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "../index.html";
+  }
+  function hwBindGate(onStart){
+    hwSetStage(hwStage);
+    var gate = document.getElementById("tapGate");
+    var btn = document.getElementById("tapPlayBtn");
+    var started = false;
+    function start(){
+      if(started) return;
+      started = true;
+      if(gate) gate.hidden = true;
+      onStart();
+    }
+    if(btn) btn.addEventListener("click", start);
+    var grown=document.getElementById("grownBtn");
+    if(grown) grown.addEventListener("click", function(e){
+      e.stopPropagation();
+      var note=document.getElementById("stagePickNote");
+      var pick=document.getElementById("stagePick");
+      if(note) note.hidden=false;
+      if(pick) pick.hidden=false;
+    });
+    var picks = document.querySelectorAll("#stagePick button");
+    for(var i=0;i<picks.length;i++){
+      picks[i].addEventListener("click", function(e){
+        e.stopPropagation();
+        hwSetStage(parseInt(this.getAttribute("data-stage"), 10));
+      });
+    }
+    var home = document.getElementById("homeBtn");
+    if(home) home.addEventListener("click", hwGoHome);
+  }
+  function hwPlaceHand(el){
+    var old = document.querySelectorAll(".hw-hand");
+    for(var i=0;i<old.length;i++) old[i].remove();
+    if(!el) return;
+    var r = el.getBoundingClientRect();
+    var hand = document.createElement("div");
+    hand.className = "hw-hand";
+    hand.textContent = "👆";
+    hand.style.left = (r.left + r.width/2 - 16) + "px";
+    hand.style.top = (r.top - 8) + "px";
+    document.body.appendChild(hand);
+  }
+  function hwClearHand(){
+    var old = document.querySelectorAll(".hw-hand");
+    for(var i=0;i<old.length;i++) old[i].remove();
+  }
+
   var IS_RILEY = false;
-  try{ IS_RILEY = new URLSearchParams(window.location.search || "").get("kid") === "kidb"; }catch(e){}
-  var FRIENDS = IS_RILEY ? ALL_FRIENDS.slice(0, 6) : ALL_FRIENDS;
-  var QUIZ_CHOICES = IS_RILEY ? 3 : 4;
-  var QUIZ_GOAL = IS_RILEY ? 3 : 5;
+  hwSetStage(hwStage);
+  IS_RILEY = hwStage === 1;
+  var FRIENDS = hwStage === 1 ? ALL_FRIENDS.slice(0, 4) : hwStage === 2 ? ALL_FRIENDS.slice(0, 6) : ALL_FRIENDS;
+  var QUIZ_CHOICES = hwStage === 1 ? 2 : hwStage === 2 ? 3 : 4;
+  var QUIZ_GOAL = hwStage === 1 ? 3 : hwStage === 2 ? 4 : hwStage === 3 ? 5 : 8;
 
   var stage = document.getElementById("stage");
   var grid = document.getElementById("friendsGrid");
@@ -773,7 +945,7 @@
     } else {
       soundWave.style.display = "none";
       quizSoundBadge.style.display = "block";
-      quizSoundBadge.textContent = "🎵 " + Math.min(quizRound + 1, QUIZ_GOAL) + "/" + QUIZ_GOAL;
+      quizSoundBadge.innerHTML = (quizTarget ? '<span class="quiz-pic">' + quizTarget.emo + '</span>' : "🎵") + '<span class="quiz-count">' + Math.min(quizRound + 1, QUIZ_GOAL) + "/" + QUIZ_GOAL + "</span>";
     }
   }
 
@@ -880,6 +1052,7 @@
           playChime();
           showerConfetti();
           sayClips(["hoot-win-yay.mp3"], true);
+          hwClearHand();
           winOverlay.hidden = false;
         }, 900, 3200);
         return;
@@ -931,6 +1104,7 @@
         if(quizRound >= QUIZ_GOAL){
           showerConfetti();
           sayClips(["hoot-win-yay.mp3"], true);
+          hwClearHand();
           winOverlay.hidden = false;
         } else {
           startQuizRound(false);
@@ -940,6 +1114,10 @@
       btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
       playTone(170, 0.16, "sine");
       sayClips(["hoot-try-again.mp3", getQuizAskClip(quizTarget)], true);
+      setTimeout(function(){
+        var right = grid.querySelector('.friend-btn[data-id="' + quizTarget.id + '"]');
+        if(right){ right.classList.add("hint", "hw-glow"); hwPlaceHand(right); }
+      }, 700);
       armIdle();
     }
   }
@@ -1006,13 +1184,21 @@
     if(document.hidden) clearVoice();
   });
 
-  renderExplore(true);
+  function applyFriendsStage(){
+    IS_RILEY = hwStage === 1;
+    FRIENDS = hwStage === 1 ? ALL_FRIENDS.slice(0, 4) : hwStage === 2 ? ALL_FRIENDS.slice(0, 6) : ALL_FRIENDS;
+    QUIZ_CHOICES = hwStage === 1 ? 2 : hwStage === 2 ? 3 : 4;
+    QUIZ_GOAL = hwStage === 1 ? 3 : hwStage === 2 ? 4 : hwStage === 3 ? 5 : 8;
+    winParade.textContent = FRIENDS.map(function(f){ return f.emo; }).join(" ");
+  }
+  hwBindGate(function(){ applyFriendsStage(); unlockAudioOnce(); renderExplore(true); });
 
   window.__friendsGame = {
     snapshot: function(){
       return {
         mode: mode,
         isRiley: IS_RILEY,
+        stage: hwStage,
         stars: stars,
         metCount: Object.keys(metSet).length,
         quizRound: quizRound,
