@@ -220,6 +220,13 @@ window.__HOOT_SELF_COACH__=true;
     gap:10px;
     pointer-events:auto;
   }
+  #homeHud{
+    min-width:72px;min-height:64px;height:64px;padding:4px 10px;border-radius:18px;
+    border:4px solid #fffdf5;background:linear-gradient(180deg,#fff,#dbeafe);
+    box-shadow:0 5px 0 #1e3a5f;font-family:inherit;font-weight:900;font-size:1.7rem;color:#1e293b;cursor:pointer;
+    width:64px;padding:0;display:grid;place-items:center;
+  }
+  .hoot-belly-hit{min-width:64px !important;min-height:64px !important;width:64px !important;height:64px !important}
   #starPill{
     min-height:64px;
     height:64px;
@@ -320,6 +327,19 @@ window.__HOOT_SELF_COACH__=true;
     align-self:flex-end;
     padding-bottom:6px;
     z-index:14;
+  }
+  @media (min-width:641px){
+    #arena{ position:relative; justify-content:center; }
+    #hootWrap{
+      position:absolute;
+      left:clamp(6px, 1.6vw, 22px);
+      bottom:4px;
+    }
+    #playStage{
+      margin-left:auto;
+      margin-right:auto;
+      width:min(100%, 780px);
+    }
   }
   #hootBtn{
     width:clamp(124px, 16vw, 184px);
@@ -606,7 +626,7 @@ window.__HOOT_SELF_COACH__=true;
     transition:filter .2s ease;
   }
   .skel-slot .slot-ghost{
-    opacity:.34;
+    opacity:.78;
     transition:opacity .25s ease, transform .25s ease;
   }
   .skel-slot.suggest .slot-ghost{
@@ -1033,6 +1053,36 @@ window.__HOOT_SELF_COACH__=true;
     transform:scale(1.12);
   }
   #dragGhost svg{ width:100%; height:100%; display:block; }
+  .action-fab{ font-size:16px !important; font-weight:800; gap:4px; padding:0 12px !important; min-width:88px !important; }
+  #tapGate{
+    position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
+    background:rgba(14,80,120,.28); padding:18px;
+  }
+  #tapPlayBtn{
+    min-width:min(86vw,360px); min-height:120px; border-radius:36px; border:5px solid #3d2410;
+    background:linear-gradient(180deg,#ffe066,#fab005); box-shadow:0 10px 0 #3d2410;
+    font-family:inherit; font-weight:900; font-size:clamp(1.6rem,5vw,2.3rem); color:#3d2410; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  }
+  #tapPlayBtn .play-ico{ font-size:64px; line-height:1; }
+  #tapPlayBtn .hand-ico{ font-size:36px; }
+  #winOverlay{
+    position:fixed; inset:0; z-index:30; background:rgba(61,36,16,.5);
+    display:flex; align-items:center; justify-content:center; padding:16px;
+  }
+  .win-card{
+    width:min(92vw,480px); background:linear-gradient(180deg,#fff,#fff9db);
+    border:5px solid #3d2410; border-radius:32px; padding:22px 18px; text-align:center;
+    box-shadow:0 12px 0 #3d2410;
+  }
+  .win-btns{ display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+  .win-btn{
+    min-height:68px; min-width:150px; padding:10px 18px; border-radius:999px; border:4px solid #3d2410;
+    background:linear-gradient(180deg,#ffe066,#fab005); font-family:inherit; font-size:1.15rem;
+    font-weight:900; box-shadow:0 6px 0 #3d2410; cursor:pointer;
+  }
+  .win-btn.home{ background:linear-gradient(180deg,#fff,#dbeafe); }
+  body.stage-1 .bone-tile, body.kid-riley .bone-tile{ width:78px; height:78px; }
 
   .fly-bone{
     position:fixed;
@@ -1196,6 +1246,36 @@ window.__HOOT_SELF_COACH__=true;
     }
   }
 
+  @media (max-height:450px){
+    #hud{ padding-top:4px; padding-bottom:2px; }
+    #hootWrap{ display:none; }
+    #digPitFrame{
+      width:min(88vw, calc((100dvh - 168px) * 1.428));
+      max-height:calc(100dvh - 168px);
+    }
+    #bottomDock{ height:calc(76px + env(safe-area-inset-bottom)); padding-top:4px; padding-bottom:4px; }
+    body.stage-1 .bone-tile, body.kid-riley .bone-tile,
+    .bone-tile, .trophy-cup{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    .dino-pill, #soundBtn, #homeHud{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    #homeHud{ font-size:1.5rem; padding:0; }
+    #stage[data-phase="revived"] #hud,
+    #stage[data-phase="assemble"] #hud{ position:relative; z-index:20; }
+    #livingDinoBtn{ max-height:38dvh; width:auto; }
+    #reviveActions{ bottom:84px; }
+    #trophyShelf{ max-height:68px; }
+    #stage[data-phase="assemble"] #playStage,
+    #stage[data-phase="revived"] #playStage{
+      height:calc(100dvh - 148px);
+      max-height:calc(100dvh - 148px);
+      width:min(100%, 780px);
+    }
+    #skeletonWrap{ width:min(72vw, 460px); height:34dvh; max-height:34dvh; }
+    #skeletonSvg{ width:100%; height:100%; max-height:34dvh; }
+    #livingDinoBtn{ height:34dvh; max-height:34dvh; width:auto; }
+    #museumScene{ justify-content:center; align-items:center; padding-bottom:0; height:100%; }
+    #bottomDock{ position:relative; z-index:22; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.01s !important; }
   }
@@ -1242,6 +1322,7 @@ window.__HOOT_SELF_COACH__=true;
         </span>
       </div>
       <button id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button id="homeHud" type="button" aria-label="Home">🏠</button>
     </div>
   </header>
 
@@ -1405,7 +1486,6 @@ window.__HOOT_SELF_COACH__=true;
             <button id="feedFab" class="action-fab" type="button" aria-label="Feed dinosaur a snack">🍎</button>
             <button id="nextDinoBtn" class="action-fab" type="button" aria-label="Next Dinosaur">
               <span id="nextDinoIcon" aria-hidden="true">🦕</span>
-              <span aria-hidden="true">▶</span>
             </button>
           </div>
         </div>
@@ -1461,6 +1541,20 @@ window.__HOOT_SELF_COACH__=true;
 
 <!-- Dragging Ghost & Sparkle/Confetti FX Layer -->
 <div id="dragGhost" hidden></div>
+<div id="tapGate">
+  <button id="tapPlayBtn" type="button" aria-label="Tap to Play"><span class="play-ico" aria-hidden="true">▶</span><span class="hand-ico" aria-hidden="true">👆</span></button>
+</div>
+<div id="winOverlay" hidden>
+  <div class="win-card">
+    <div style="font-size:3rem" aria-hidden="true">🏆🦕🦖</div>
+    <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Museum Complete!</h2>
+    <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">You revived every dinosaur in the collection!</p>
+    <div class="win-btns">
+      <button id="againBtn" class="win-btn" type="button">🔁 Play Again</button>
+      <button id="homeBtn" class="win-btn home" type="button">🏠 Home</button>
+    </div>
+  </div>
+</div>
 <div id="fxLayer" aria-hidden="true"></div>
 
 <script>
@@ -1846,10 +1940,17 @@ window.__HOOT_SELF_COACH__=true;
 
   /* Age-adaptive defaults: Riley (kidb, age 2) gets an extra-wide forgiving brush! */
   var IS_RILEY = false;
+  var STAGE = 2;
   try{
     var sp = new URLSearchParams(window.location.search || "");
-    IS_RILEY = sp.get("kid") === "kidb";
+    var qStage = parseInt(sp.get("stage") || "", 10);
+    if(qStage >= 1 && qStage <= 4) STAGE = qStage;
+    IS_RILEY = sp.get("kid") === "kidb" || STAGE === 1;
+    if(IS_RILEY && !(qStage >= 1 && qStage <= 4)) STAGE = 1;
   }catch(e){}
+  if(IS_RILEY) document.body.classList.add("kid-riley");
+  var startedPlay = false;
+  var ignoreClicksUntil = 0;
 
   var dinoId = "trex";
   var phase = "dig"; /* "dig" | "assemble" | "revived" */
@@ -1923,7 +2024,8 @@ window.__HOOT_SELF_COACH__=true;
 
 
   function resolveDinoClip(customId, fallbackId){
-    var chosen = (customId && hasHootClip(customId)) ? customId : fallbackId;
+    var chosen = customId || fallbackId;
+    if(customId && window.hasHootClip && !window.hasHootClip(customId) && window.parent !== window) chosen = fallbackId || customId;
     return chosen ? (chosen.indexOf(".mp3") >= 0 ? chosen : chosen + ".mp3") : null;
   }
 
@@ -1978,6 +2080,7 @@ window.__HOOT_SELF_COACH__=true;
     if(dead || !soundOn || voicePlaying || !voiceQueue.length) return;
     var clip = voiceQueue.shift();
     voicePlaying = true;
+    duckBed(true);
     voiceEl.muted = false;
     voiceEl.src = "assets/voice/" + clip;
     var p = voiceEl.play();
@@ -1992,10 +2095,12 @@ window.__HOOT_SELF_COACH__=true;
   voiceEl.addEventListener("ended", function(){
     voicePlaying = false;
     pumpVoice();
+    if(!voicePlaying) duckBed(false);
   });
   voiceEl.addEventListener("error", function(){
     voicePlaying = false;
     pumpVoice();
+    if(!voicePlaying) duckBed(false);
   });
 
   function enqueueVoice(clip, interrupt){
@@ -2021,7 +2126,7 @@ window.__HOOT_SELF_COACH__=true;
         }
       }catch(e){}
     }
-    enqueueVoice(clip, true);
+    enqueueVoice(clip, !voicePlaying && !voiceQueue.length);
   }
 
   function speakCurrentPhaseGuide(isBoot){
@@ -2187,8 +2292,8 @@ window.__HOOT_SELF_COACH__=true;
       filt.frequency.exponentialRampToValueAtTime(340, t + 0.64);
 
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.24, t + 0.07);
-      gain.gain.setValueAtTime(0.22, t + 0.34);
+      gain.gain.linearRampToValueAtTime(0.11, t + 0.07);
+      gain.gain.setValueAtTime(0.10, t + 0.34);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
 
       osc1.connect(filt);
@@ -2217,7 +2322,7 @@ window.__HOOT_SELF_COACH__=true;
         var g = ctx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, t + i * 0.055);
-        g.gain.setValueAtTime(0.14, t + i * 0.055);
+        g.gain.setValueAtTime(0.045, t + i * 0.055);
         g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.42);
         osc.connect(g);
         g.connect(ctx.destination);
@@ -2610,7 +2715,7 @@ window.__HOOT_SELF_COACH__=true;
       spawnSparkles(startX, startY, 14);
       var bv = BONE_VOICE[part];
       var boneClip = resolveDinoClip(bv ? bv.custom : null, "name-number-" + bonesFound);
-      enqueueVoice(boneClip, true);
+      enqueueVoice(boneClip, false);
 
       if(tile){
         var tr = tile.getBoundingClientRect();
@@ -2852,7 +2957,7 @@ window.__HOOT_SELF_COACH__=true;
     updateSuggestedSlot();
 
     if(bonesPlaced < 4){
-      enqueueVoice("name-number-" + bonesPlaced + ".mp3", true);
+      enqueueVoice("name-number-" + bonesPlaced + ".mp3", false);
       armIdle(false);
     } else {
       /* 4th bone snapped in -> RAINBOW MAGIC REVIVAL! */
@@ -2908,6 +3013,9 @@ window.__HOOT_SELF_COACH__=true;
     });
 
     var allFourDone = DINO_ORDER.every(function(k){ return !!revivedMap[k]; });
+    ignoreClicksUntil = Date.now() + 800;
+    nextDinoBtn.disabled = true;
+    later(function(){ nextDinoBtn.disabled = false; }, 800);
 
     /* Confetti, Sparkles, Fanfare, Dino Roar & Named Hoot Celebration! */
     revivalFanfareSfx();
@@ -2924,6 +3032,8 @@ window.__HOOT_SELF_COACH__=true;
       if(allFourDone && !museumCelebrated){
         museumCelebrated = true;
         playDinoGuide("hoot-dino-museum", "hoot-win-yay", false);
+        var winEl = document.getElementById("winOverlay");
+        if(winEl) winEl.hidden = false;
       } else {
         var rv = DINO_REVIVE_VOICE[dinoId] || DINO_REVIVE_VOICE.trex;
         playDinoGuide(rv.custom, rv.fallback, false);
@@ -3078,7 +3188,8 @@ window.__HOOT_SELF_COACH__=true;
     });
 
     /* Also support standard click (for keyboard & automated tests) */
-    tile.addEventListener("click", function(){
+    tile.addEventListener("click", function(e){
+      if(e && e.detail !== 0) return;
       if(dead || phase !== "assemble") return;
       var part = tile.dataset.part;
       if(!foundMap[part] || placedMap[part]) return;
@@ -3197,6 +3308,7 @@ window.__HOOT_SELF_COACH__=true;
   if(feedFab) feedFab.addEventListener("click", function(){ feedDinosaur(); });
 
   nextDinoBtn.addEventListener("click", function(){
+    if(Date.now() < ignoreClicksUntil) return;
     unlockAudioOnce();
     getAudioCtx();
     clickPopSfx(820);
@@ -3257,7 +3369,62 @@ window.__HOOT_SELF_COACH__=true;
   /* ============================================================================
      BOOT & PUBLIC TEST HOOK (window.__dinoGame)
      ============================================================================ */
-  startDino("trex", true);
+  document.body.classList.add("stage-" + STAGE);
+  var tapGate = document.getElementById("tapGate");
+  var tapPlayBtn = document.getElementById("tapPlayBtn");
+  function goHome(){
+    enqueueVoice("name-home", true);
+    setTimeout(function(){
+      try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
+      if(window.parent === window) location.href = "../index.html";
+    }, 700);
+  }
+  var bedGain = null;
+  function duckBed(on){
+    if(!bedGain || !audioCtx) return;
+    bedGain.gain.setTargetAtTime(on ? 0.012 : 0.03, audioCtx.currentTime, 0.06);
+  }
+  function startBed(){
+    var ctx = getAudioCtx();
+    if(!ctx || bedGain) return;
+    bedGain = ctx.createGain();
+    bedGain.gain.value = 0.03;
+    bedGain.connect(ctx.destination);
+    [[146,"sine",0.7],[196,"triangle",0.28],[220,"sine",0.18]].forEach(function(spec){
+      var osc = ctx.createOscillator();
+      var og = ctx.createGain();
+      osc.type = spec[1];
+      osc.frequency.value = spec[0];
+      og.gain.value = spec[2];
+      osc.connect(og);
+      og.connect(bedGain);
+      osc.start();
+    });
+  }
+  function beginPlay(){
+    if(startedPlay) return;
+    startedPlay = true;
+    if(tapGate) tapGate.hidden = true;
+    unlockAudioOnce();
+    startBed();
+    startDino("trex", true);
+  }
+  if(tapPlayBtn) tapPlayBtn.addEventListener("click", beginPlay);
+  var againBtn = document.getElementById("againBtn");
+  var homeBtn = document.getElementById("homeBtn");
+  if(againBtn) againBtn.addEventListener("click", function(){
+    revivedMap = {};
+    revivedCount = 0;
+    stars = 0;
+    museumCelebrated = false;
+    var winEl = document.getElementById("winOverlay");
+    if(winEl) winEl.hidden = true;
+    updateHudProgress(false);
+    startDino("trex", false);
+  });
+  if(homeBtn) homeBtn.addEventListener("click", goHome);
+  var homeHud = document.getElementById("homeHud");
+  if(homeHud) homeHud.addEventListener("click", goHome);
   dustRaf = requestAnimationFrame(tickDust);
 
   function snapshot(){
@@ -3267,7 +3434,10 @@ window.__HOOT_SELF_COACH__=true;
       bonesFound: bonesFound,
       bonesPlaced: bonesPlaced,
       revivedCount: revivedCount,
-      stars: stars
+      stars: stars,
+      revivedMap: revivedMap,
+      stage: STAGE,
+      startedPlay: startedPlay
     };
   }
 
