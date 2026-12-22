@@ -19,11 +19,9 @@
   #stage{
     position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;
     display:flex;flex-direction:column;
-    background:
-      radial-gradient(circle at 18% 12%,rgba(255,255,255,.55) 0%,transparent 28%),
-      linear-gradient(180deg,#7dd3fc 0%,#bae6fd 34%,#bbf7d0 68%,#86efac 100%);
+    background:#f3e0c4 url("assets/worlds3d/bg_shapes.jpg") center/cover no-repeat;
   }
-  #skyDecor{position:absolute;inset:0;pointer-events:none;z-index:0}
+  #skyDecor,#gardenProps{display:none}
   #fwCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
   #hud{
     position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -45,7 +43,8 @@
   }
   #promptShape{width:64px;height:64px;flex:none}
   #promptShape svg,.shape-svg{width:100%;height:100%;display:block}
-  #promptText{font-weight:800;font-size:clamp(.95rem,2.4vw,1.2rem);color:var(--ink);line-height:1.15}
+  #promptText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #promptShape{width:72px;height:72px}
   #starBar{
     display:flex;align-items:center;gap:3px;min-height:64px;padding:4px 10px;
     background:#fff;border:3.5px solid #f59e0b;border-radius:999px;font-weight:900;
@@ -61,10 +60,10 @@
     position:relative;z-index:6;display:flex;justify-content:center;gap:8px;padding:2px 10px 6px;
   }
   .mode-btn{
-    min-width:92px;min-height:64px;border-radius:18px;border:3.5px solid var(--ink);
-    background:linear-gradient(180deg,#fff,#fde68a);font-family:inherit;font-weight:900;
-    font-size:.95rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:4px 10px;
+    min-width:72px;min-height:64px;width:72px;height:64px;border-radius:18px;border:3.5px solid var(--ink);
+    background:linear-gradient(180deg,#fff,#fde68a);cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:6px;
   }
+  .mode-btn svg{width:100%;height:100%;display:block}
   .mode-btn.active{background:linear-gradient(180deg,#fde047,#f59e0b)}
   #playArea{
     position:relative;z-index:5;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
@@ -145,6 +144,7 @@
     border:5px solid var(--ink);border-radius:32px;padding:22px 18px;text-align:center;
     box-shadow:0 12px 0 var(--ink);
   }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .win-card h2{margin:8px 0 6px;font-size:1.8rem}
   .win-card p{margin:0 0 14px;font-weight:800;color:#334155}
   .win-shapes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -240,9 +240,15 @@
   </div>
 
   <div id="modeRow">
-    <button class="mode-btn active" data-mode="sort" type="button">Sort</button>
-    <button class="mode-btn" data-mode="find" type="button">Find</button>
-    <button class="mode-btn" data-mode="pattern" type="button" id="patternModeBtn">Pattern</button>
+    <button class="mode-btn active" data-mode="sort" type="button" aria-label="Sort shapes into holes">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="22" height="22" rx="5" fill="#f472b6" stroke="#1e293b" stroke-width="3"/><rect x="34" y="32" width="22" height="22" rx="5" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="4 3"/><path d="M30 22 H40" stroke="#1e293b" stroke-width="3"/></svg>
+    </button>
+    <button class="mode-btn" data-mode="find" type="button" aria-label="Find the matching shape">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="14" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/><circle cx="28" cy="28" r="7" fill="none" stroke="#1e293b" stroke-width="3"/><path d="M38 38 L52 52" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/></svg>
+    </button>
+    <button class="mode-btn" data-mode="pattern" type="button" id="patternModeBtn" aria-label="Finish the shape pattern">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="12" cy="32" r="7" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/><rect x="24" y="25" width="14" height="14" rx="3" fill="#f472b6" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="32" r="7" fill="#fde68a" stroke="#1e293b" stroke-width="2" stroke-dasharray="3 2"/></svg>
+    </button>
   </div>
 
   <div id="playArea">
@@ -263,8 +269,8 @@
 <div id="winOverlay" hidden>
   <div class="win-card">
     <div class="win-shapes" id="winShapes"></div>
-    <h2>Shape Star!</h2>
-    <p id="winRecap">You matched the shapes and lit the fireworks!</p>
+    <h2 class="sr-only">Shape Star!</h2>
+    <p id="winRecap" class="sr-only">You matched the shapes and lit the fireworks!</p>
     <div class="win-btns">
       <button id="againBtn" class="win-btn" type="button">🔁 Play Again</button>
       <button id="homeBtn" class="win-btn home" type="button">🏠 Home</button>
@@ -367,19 +373,31 @@
     if(!clips || !clips.length) return;
     var i=0;
     function step(){
-      if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); return; }
+      if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); duckBed(false); return; }
       var id=clips[i++]; if(!id){ step(); return; }
       voiceA.src="assets/voice/"+id+".mp3";
       voiceA.onended=step; voiceA.onerror=step;
       document.getElementById("hootBtn").classList.add("talking");
+      duckBed(true);
       var p=voiceA.play(); if(p&&p.catch) p.catch(function(){ step(); });
     }
     try{ voiceA.pause(); }catch(e){}
     step();
   }
+  var bedNodes=null;
+  function startBed(){
+    var ac=ensureAudio(); if(!ac || bedNodes) return;
+    var g=ac.createGain(); g.gain.value=0.018; g.connect(ac.destination);
+    var o1=ac.createOscillator(), o2=ac.createOscillator();
+    o1.type="sine"; o2.type="triangle";
+    o1.frequency.value=196; o2.frequency.value=247;
+    o1.connect(g); o2.connect(g); o1.start(); o2.start();
+    bedNodes={g:g,o1:o1,o2:o2};
+  }
+  function duckBed(on){ if(bedNodes) bedNodes.g.gain.setTargetAtTime(on?0.006:0.018, bedNodes.g.context.currentTime, 0.05); }
   function unlock(){
     if(audioUnlocked) return;
-    audioUnlocked=true; ensureAudio();
+    audioUnlocked=true; ensureAudio(); startBed();
     try{ voiceA.muted=true; var p=voiceA.play(); if(p&&p.then) p.then(function(){ voiceA.pause(); voiceA.currentTime=0; voiceA.muted=false; }).catch(function(){ voiceA.muted=false; }); }catch(e){}
   }
 
@@ -631,6 +649,7 @@
   }
   function startGame(){
     started=true; won=false; stars=0; selected=null; placed={};
+    startBed();
     winOverlay.hidden=true; document.getElementById("tapGate").hidden=true;
     document.getElementById("promptCard").style.visibility="visible";
     buildStars(); paintStars();
@@ -647,7 +666,11 @@
   document.getElementById("homeHud").addEventListener("click", goHome);
   document.getElementById("hootBtn").addEventListener("click", function(){ unlock(); showHint(true); playVoice([target?SHAPES[target].call:"hoot-tap-big-btn"]); });
   document.querySelectorAll(".mode-btn").forEach(function(b){
-    b.addEventListener("click", function(){ unlock(); beep(700,0.08); setMode(b.dataset.mode); });
+    b.addEventListener("click", function(){
+      unlock(); beep(700,0.08); setMode(b.dataset.mode);
+      var clip = b.dataset.mode==="find" ? (target ? SHAPES[target].call : "call-shape-circle") : b.dataset.mode==="pattern" ? "ask-what-comes-next" : (target ? SHAPES[target].call : "call-shape-circle");
+      playVoice([clip]);
+    });
   });
   document.getElementById("stage").addEventListener("pointerdown", function(){
     if(!started) return;

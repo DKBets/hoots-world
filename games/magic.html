@@ -20,15 +20,16 @@ window.__HOOT_SELF_COACH__=true;
   [hidden]{display:none !important}
   html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Fredoka","Nunito",system-ui,sans-serif;background:#140931;color:var(--cream);touch-action:manipulation}
   #stage{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-  #worldBg{position:absolute;inset:0;z-index:0;background:url("assets/worlds3d/bg_magic.jpg") center/cover no-repeat, linear-gradient(180deg,#100729,#31196b)}
+  #worldBg{position:absolute;inset:0;z-index:0;background:url("assets/worlds3d/bg_magic.jpg") center 72%/cover no-repeat, linear-gradient(180deg,#100729,#31196b)}
   #worldBg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(28,12,68,.12),rgba(12,4,32,.42))}
   #hud{position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 4px}
   .hud-group{display:flex;align-items:center;gap:8px}
   .mode-btn,.hud-pill{
     min-width:64px;min-height:64px;border-radius:18px;border:3.5px solid #ffd84d;
     background:linear-gradient(180deg,#5d2ad1,#2c106e);color:#fff;font-family:inherit;font-weight:900;
-    font-size:.92rem;cursor:pointer;padding:4px 10px;box-shadow:0 4px 0 #1a0a3a;
+    font-size:1.6rem;cursor:pointer;padding:4px 10px;box-shadow:0 4px 0 #1a0a3a;
   }
+  .mode-btn svg{width:42px;height:42px;display:block}
   .mode-btn.active{background:linear-gradient(180deg,#ffe066,#f59e0b);color:var(--ink)}
   #starPill{min-height:64px;padding:0 12px;border-radius:999px;border:3.5px solid var(--gold);background:rgba(20,9,49,.8);display:flex;align-items:center;gap:6px;font-weight:900}
   #arena{position:relative;z-index:6;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 12px 8px;gap:10px}
@@ -36,9 +37,11 @@ window.__HOOT_SELF_COACH__=true;
   #curtainL{left:0;border-right:5px solid #ffd84d}
   #curtainR{right:0;border-left:5px solid #ffd84d;background:linear-gradient(270deg,#7f1233,#c81e4a 55%,#7f1233)}
   #banner{
-    min-height:48px;padding:6px 16px;border-radius:999px;border:3px solid var(--gold);
-    background:rgba(20,9,49,.72);font-weight:800;font-size:clamp(.95rem,2.4vw,1.2rem);text-align:center;
+    min-height:64px;padding:6px 12px;border-radius:22px;border:3px solid var(--gold);
+    background:rgba(20,9,49,.72);display:flex;align-items:center;justify-content:center;gap:8px;
   }
+  #banner .cue{width:48px;height:48px;display:block}
+  #banner .cue-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   #cast{
     width:min(96vw,980px);flex:1 1 auto;min-height:0;
     display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.8vw,36px);
@@ -62,6 +65,16 @@ window.__HOOT_SELF_COACH__=true;
   .lantern.l1{left:22%;top:22%}
   .lantern.l2{left:46%;top:20%;font-size:52px}
   .lantern.l3{right:22%;top:22%}
+  .spark{position:absolute;color:#fde68a;font-size:28px;text-shadow:0 0 12px #f59e0b}
+  .spark.s1{left:28%;top:36%}
+  .spark.s2{right:28%;top:34%}
+  .spark.s3{left:38%;top:46%}
+  .spark.s4{right:36%;top:44%}
+  @media (max-width:640px){
+    #hootBtn{width:128px;height:156px}
+    #hatBtn{width:188px;height:224px}
+    .lantern.l2{top:28%;font-size:64px}
+  }
   @media (max-width:640px){
     #cast{background:linear-gradient(180deg, transparent 58%, rgba(91,33,182,.34) 58%, rgba(76,29,149,.5) 100%); border-radius:28px}
     .prop-star{top:34%;font-size:64px}
@@ -161,6 +174,10 @@ window.__HOOT_SELF_COACH__=true;
     <div class="lantern l1">🏮</div>
     <div class="lantern l2">🌙</div>
     <div class="lantern l3">🏮</div>
+    <div class="spark s1">✦</div>
+    <div class="spark s2">✧</div>
+    <div class="spark s3">✦</div>
+    <div class="spark s4">✧</div>
     <span class="footlight" style="left:18%"></span>
     <span class="footlight" style="left:32%"></span>
     <span class="footlight" style="left:50%"></span>
@@ -169,9 +186,9 @@ window.__HOOT_SELF_COACH__=true;
   </div>
   <header id="hud">
     <div class="hud-group">
-      <button class="mode-btn active" data-mode="pop" type="button">🪄 Pop</button>
-      <button class="mode-btn" data-mode="guess" type="button">❓ Guess</button>
-      <button class="mode-btn" data-mode="cards" type="button" id="cardsModeBtn">🃏 Cards</button>
+      <button class="mode-btn active" data-mode="pop" type="button" aria-label="Pop a surprise from the hat"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 16 h28 l-4 30 h-20 z" fill="#3c2287" stroke="#ffd84d" stroke-width="3"/><ellipse cx="32" cy="48" rx="22" ry="6" fill="#5b21b6" stroke="#ffd84d" stroke-width="3"/></svg></button>
+      <button class="mode-btn" data-mode="guess" type="button" aria-label="Guess who is in the hat">👀</button>
+      <button class="mode-btn" data-mode="cards" type="button" id="cardsModeBtn" aria-label="Match the cards">🃏</button>
     </div>
     <div class="hud-group">
       <div id="starPill"><span>★</span><span id="starNum">0</span></div>
@@ -179,7 +196,7 @@ window.__HOOT_SELF_COACH__=true;
     </div>
   </header>
   <main id="arena">
-    <div id="banner">Tap the wand, then the hat!</div>
+    <div id="banner" aria-live="polite"></div>
     <div id="cast">
       <button id="hootBtn" type="button" aria-label="Magician Hoot">
         <svg viewBox="0 0 220 240" aria-hidden="true">
@@ -241,8 +258,8 @@ window.__HOOT_SELF_COACH__=true;
 <div id="winOverlay" hidden>
   <div class="win-card">
     <div id="winTrophies" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"></div>
-    <h2>Showtime Star!</h2>
-    <p>The audience cheered for your magic tricks!</p>
+    <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Showtime Star!</h2>
+    <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The audience cheered for your magic tricks!</p>
     <div class="win-btns">
       <button id="againBtn" class="win-btn" type="button">🔁 Play Again</button>
       <button id="homeBtn" class="win-btn home" type="button">🏠 Home</button>
@@ -296,11 +313,14 @@ window.__HOOT_SELF_COACH__=true;
   function playVoice(clips){
     if(!clips||!clips.length) return;
     var i=0;
-    function step(){ if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); return;} var id=clips[i++]; if(!id){step();return;} voiceA.src="assets/voice/"+id+".mp3"; voiceA.onended=step; voiceA.onerror=step; document.getElementById("hootBtn").classList.add("talking"); var p=voiceA.play(); if(p&&p.catch) p.catch(function(){step();}); }
+    function step(){ if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); duckBed(false); return;} var id=clips[i++]; if(!id){step();return;} voiceA.src="assets/voice/"+id+".mp3"; voiceA.onended=step; voiceA.onerror=step; document.getElementById("hootBtn").classList.add("talking"); duckBed(true); var p=voiceA.play(); if(p&&p.catch) p.catch(function(){step();}); }
     try{voiceA.pause();}catch(e){}
     step();
   }
-  function unlock(){ if(audioUnlocked) return; audioUnlocked=true; ensureAudio(); try{ voiceA.muted=true; var p=voiceA.play(); if(p&&p.then) p.then(function(){ voiceA.pause(); voiceA.currentTime=0; voiceA.muted=false; }).catch(function(){voiceA.muted=false;}); }catch(e){} }
+  var bed=null;
+  function startBed(){ var ac=ensureAudio(); if(!ac||bed) return; var g=ac.createGain(); g.gain.value=0.016; g.connect(ac.destination); var o=ac.createOscillator(); o.type="sine"; o.frequency.value=174; o.connect(g); o.start(); bed=g; }
+  function duckBed(on){ if(bed) bed.gain.setTargetAtTime(on?0.005:0.016, bed.context.currentTime, 0.05); }
+  function unlock(){ if(audioUnlocked) return; audioUnlocked=true; ensureAudio(); startBed(); try{ voiceA.muted=true; var p=voiceA.play(); if(p&&p.then) p.then(function(){ voiceA.pause(); voiceA.currentTime=0; voiceA.muted=false; }).catch(function(){voiceA.muted=false;}); }catch(e){} }
   function goHome(){ try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){} if(window.parent===window) location.href="../index.html"; }
 
   function nextItem(){
@@ -331,10 +351,18 @@ window.__HOOT_SELF_COACH__=true;
     glowTimer=setTimeout(function(){ if(correct){ correct.classList.add("glow"); pointAt(correct);} }, 900);
   }
 
+  function setBanner(kind){
+    var hat='<svg class="cue" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 18 h28 l-4 28 h-20 z" fill="#3c2287" stroke="#ffd84d" stroke-width="3"/><ellipse cx="32" cy="48" rx="22" ry="6" fill="#3d238a" stroke="#ffd84d" stroke-width="3"/></svg>';
+    var wand='<svg class="cue" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L40 24" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/><path d="M44 10 l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#ffd84d"/></svg>';
+    var eye='<svg class="cue" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="22" ry="14" fill="#fff" stroke="#221242" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#221242"/></svg>';
+    var card='<svg class="cue" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="28" height="40" rx="6" fill="#fff" stroke="#221242" stroke-width="3"/><rect x="24" y="16" width="28" height="40" rx="6" fill="#fde68a" stroke="#221242" stroke-width="3"/></svg>';
+    var html = kind==="wandhat" ? wand+hat : kind==="guess" ? eye+hat : kind==="cards" ? card : hat;
+    banner.innerHTML = html + '<span class="cue-text">'+kind+'</span>';
+  }
   function preparePop(){
     mode="pop"; charged = stageNum===1; revealed=false; nextItem();
     revealBtn.hidden=true; guessRow.hidden=true; cardRow.hidden=true; wandBtn.style.visibility = "visible";
-    banner.textContent = stageNum===1 ? "Tap the magic hat!" : "Tap the wand, then the hat!";
+    setBanner(stageNum===1 || charged ? "hat" : "wandhat");
     var intro = stars===0 ? (stageNum===1 ? "hoot-mag-tap-hat" : "hoot-mag-welcome") : "hoot-mag-idle";
     if(intro !== lastIdle){ playVoice([intro]); lastIdle=intro; }
     armIdle();
@@ -353,7 +381,7 @@ window.__HOOT_SELF_COACH__=true;
   function prepareGuess(){
     mode="guess"; revealed=false; charged=false; nextItem();
     revealBtn.hidden=true; guessRow.hidden=false; cardRow.hidden=true; wandBtn.style.visibility="visible";
-    banner.textContent="Who is in the hat?";
+    setBanner("guess");
     var opts=shuffle([current].concat(shuffle(ITEMS.filter(function(it){return it.id!==current.id;})).slice(0, CHOICES-1)));
     guessRow.innerHTML="";
     opts.forEach(function(it){
@@ -372,7 +400,7 @@ window.__HOOT_SELF_COACH__=true;
   function prepareCards(){
     mode="cards"; revealed=false; nextItem();
     revealBtn.hidden=true; guessRow.hidden=true; cardRow.hidden=false;
-    banner.textContent="Find the matching card!";
+    setBanner("cards");
     var opts=shuffle([current].concat(shuffle(ITEMS.filter(function(it){return it.id!==current.id;})).slice(0, 3)));
     cardRow.innerHTML="";
     opts.forEach(function(it){
@@ -400,7 +428,7 @@ window.__HOOT_SELF_COACH__=true;
   }
   function showWin(){
     if(won) return; won=true; clearHints(); winOverlay.hidden=false;
-    banner.hidden=true; banner.textContent="";
+    banner.hidden=true; banner.innerHTML="";
     var box=document.getElementById("winTrophies"); box.innerHTML="";
     collected.slice(-GOAL).forEach(function(it){ var d=document.createElement("div"); d.className="tok"; d.innerHTML=it.svg; box.appendChild(d); });
     playVoice(["hoot-mag-win"]); beep(523,0.2); beep(659,0.2); beep(784,0.25);
@@ -408,16 +436,16 @@ window.__HOOT_SELF_COACH__=true;
   function startShow(){
     started=true; won=false; stars=0; collected=[]; deck=shuffle(ITEMS);
     document.getElementById("starNum").textContent="0";
-    document.getElementById("tapGate").hidden=true; winOverlay.hidden=true; banner.hidden=false; renderShelf();
+    document.getElementById("tapGate").hidden=true; winOverlay.hidden=true; banner.hidden=false; startBed(); renderShelf();
     prepareCurrentMode();
   }
 
-  wandBtn.addEventListener("click", function(){ if(!started||won) return; unlock(); beep(880); charged=true; wandBtn.classList.add("glow"); banner.textContent="Now tap the hat!"; playVoice(["hoot-mag-tap-hat"]); sparkle(wandBtn.getBoundingClientRect().left+40, wandBtn.getBoundingClientRect().top); armIdle(); });
+  wandBtn.addEventListener("click", function(){ if(!started||won) return; unlock(); beep(880); charged=true; wandBtn.classList.add("glow"); setBanner("hat"); playVoice(["hoot-mag-tap-hat"]); sparkle(wandBtn.getBoundingClientRect().left+40, wandBtn.getBoundingClientRect().top); armIdle(); });
   hatBtn.addEventListener("click", function(){
     if(!started||won) return; unlock(); beep(520);
     if(mode==="guess"){ playVoice(["ask-whos-in-hat"]); return; }
     if(mode==="cards"){ beep(400); return; }
-    if(!charged){ banner.textContent="Tap the wand first!"; playVoice(["hoot-mag-tap-hat"]); wandBtn.classList.add("glow"); pointAt(wandBtn); return; }
+    if(!charged){ setBanner("wandhat"); playVoice(["hoot-mag-tap-hat"]); wandBtn.classList.add("glow"); pointAt(wandBtn); return; }
     popSurprise();
   });
   revealBtn.addEventListener("click", function(){ if(current){ beep(1000); playVoice([current.voice]); } });

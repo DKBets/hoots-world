@@ -392,13 +392,7 @@ window.__HOOT_SELF_COACH__=true;
   #phaseExcavator{
     background:linear-gradient(180deg, rgba(139,224,255,.46) 0%, rgba(255,235,180,.42) 42%, rgba(212,155,84,.92) 50%, rgba(164,104,44,.98) 100%);
   }
-  #phaseExcavator::after{
-    content:"Tap a dirt pile";
-    position:absolute;left:50%;top:10px;transform:translateX(-50%);
-    background:#fffdf6;color:#3b2310;border:3px solid #3b2310;border-radius:999px;
-    padding:6px 14px;font-weight:900;font-size:1rem;z-index:6;pointer-events:none;
-    box-shadow:0 4px 0 #3b2310;
-  }
+  .pill-word{display:none}
   #excavatorWorld{
     position:relative;
     flex:1 1 auto;
@@ -1995,8 +1989,8 @@ window.__HOOT_SELF_COACH__=true;
 
     <!-- Phase 2 Dock: Big Dump Button / Steamroll Button + Progress Bar -->
     <div id="dockRoller" class="dock-row" hidden>
-      <button id="tipBtn" class="dock-cta" type="button" aria-label="Tip dump truck">⬇️ Tip</button>
-      <button id="rollTapBtn" class="dock-cta" type="button" aria-label="Roll road forward" hidden>🚜 Roll</button>
+      <button id="tipBtn" class="dock-cta" type="button" aria-label="Tip dump truck">⬇️</button>
+      <button id="rollTapBtn" class="dock-cta" type="button" aria-label="Roll road forward" hidden>🚜</button>
       <div id="rollMeterWrap" aria-label="Road progress" hidden>
         <div id="rollMeterFill"></div>
       </div>
@@ -2007,7 +2001,7 @@ window.__HOOT_SELF_COACH__=true;
 
     <!-- Grand Finale Dock: Big Glowing Honk + Build Again -->
     <div id="dockFinale" class="dock-row" hidden>
-      <button id="honkBtn" class="dock-cta" type="button" aria-label="Honk horn">📣 Honk</button>
+      <button id="honkBtn" class="dock-cta" type="button" aria-label="Honk horn">📣</button>
       <button id="againBtn" class="dock-cta" type="button" aria-label="Play Again">🔁 Play Again</button>
       <button id="homeBtn" class="dock-cta" type="button" aria-label="Home">🏠 Home</button>
     </div>
@@ -3627,11 +3621,25 @@ window.__HOOT_SELF_COACH__=true;
   var tapGate = document.getElementById("tapGate");
   var tapPlayBtn = document.getElementById("tapPlayBtn");
   var homeBtn = document.getElementById("homeBtn");
+  var bedGain = null;
+  function startBed(){
+    var ctx = getAudioCtx();
+    if(!ctx || bedGain) return;
+    bedGain = ctx.createGain();
+    bedGain.gain.value = 0.014;
+    bedGain.connect(ctx.destination);
+    var osc = ctx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.value = 110;
+    osc.connect(bedGain);
+    osc.start();
+  }
   function beginPlay(){
     if(startedPlay) return;
     startedPlay = true;
     if(tapGate) tapGate.hidden = true;
     unlockAudioOnce();
+    startBed();
     startFreshBuild(true);
   }
   if(tapPlayBtn) tapPlayBtn.addEventListener("click", beginPlay);

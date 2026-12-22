@@ -1480,11 +1480,10 @@ window.__HOOT_SELF_COACH__=true;
 
           <!-- Phase 3 Action Buttons: Roar Again + Feed Dino Snack + Next Dinosaur -->
           <div id="reviveActions" hidden>
-            <button id="roarFab" class="action-fab" type="button" aria-label="Roar">🔊 Roar</button>
-            <button id="feedFab" class="action-fab" type="button" aria-label="Feed dinosaur a snack">🍎 Feed</button>
+            <button id="roarFab" class="action-fab" type="button" aria-label="Roar">🔊</button>
+            <button id="feedFab" class="action-fab" type="button" aria-label="Feed dinosaur a snack">🍎</button>
             <button id="nextDinoBtn" class="action-fab" type="button" aria-label="Next Dinosaur">
               <span id="nextDinoIcon" aria-hidden="true">🦕</span>
-              <span>Next</span>
             </button>
           </div>
         </div>
@@ -3372,11 +3371,25 @@ window.__HOOT_SELF_COACH__=true;
     try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
     if(window.parent === window) location.href = "../index.html";
   }
+  var bedGain = null;
+  function startBed(){
+    var ctx = getAudioCtx();
+    if(!ctx || bedGain) return;
+    bedGain = ctx.createGain();
+    bedGain.gain.value = 0.014;
+    bedGain.connect(ctx.destination);
+    var osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = 146;
+    osc.connect(bedGain);
+    osc.start();
+  }
   function beginPlay(){
     if(startedPlay) return;
     startedPlay = true;
     if(tapGate) tapGate.hidden = true;
     unlockAudioOnce();
+    startBed();
     startDino("trex", true);
   }
   if(tapPlayBtn) tapPlayBtn.addEventListener("click", beginPlay);
