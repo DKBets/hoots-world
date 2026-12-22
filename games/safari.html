@@ -318,6 +318,46 @@ window.__HOOT_SELF_COACH__=true;
     display:inline-flex; align-items:center; justify-content:center; gap:10px;
   }
   .big-play:active{ transform:translateY(3px) scale(.96); box-shadow:0 3px 0 var(--outline); }
+  #winHomeBtn{
+    min-height:68px; min-width:150px; border:4.5px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg,#7ec8ff,#2563eb); color:#fff;
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:22px; padding:12px 24px; cursor:pointer;
+    box-shadow:0 7px 0 var(--outline);
+  }
+  #startOverlay{
+    position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+    background:rgba(46,24,6,.5); padding:16px;
+  }
+  #startOverlay[hidden]{ display:none !important; }
+  #startCard{
+    width:min(92vw,460px); background:linear-gradient(180deg,#fffdf4,#fef1d0);
+    border:6px solid var(--outline); border-radius:34px; padding:20px 16px 18px; text-align:center;
+    box-shadow:0 14px 0 var(--outline);
+  }
+  #playBtn{
+    min-width:230px; min-height:84px; margin-top:8px; border-radius:999px; border:4.5px solid var(--outline);
+    background:linear-gradient(180deg,#4ade80,#16a34a); color:#fff;
+    font-family:"Fredoka",sans-serif; font-size:30px; font-weight:800; cursor:pointer;
+    box-shadow:0 7px 0 var(--outline);
+  }
+  .stage-row{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .stage-btn{
+    min-width:74px; min-height:74px; border-radius:20px; border:4px solid var(--outline); background:#fff7d6;
+    font-family:"Fredoka",sans-serif; font-size:13px; font-weight:800; color:var(--ink); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .stage-btn.on{ background:linear-gradient(180deg,#ffe473,#ffc93c); }
+  #wantedSafari{
+    position:absolute; left:50%; top:max(78px, calc(env(safe-area-inset-top) + 72px));
+    transform:translateX(-50%); z-index:12; min-height:64px; min-width:88px;
+    display:none; align-items:center; justify-content:center;
+    background:#fffdf6; border:4px solid #fff; border-radius:22px; padding:4px 10px;
+    box-shadow:0 5px 0 var(--outline);
+  }
+  #wantedSafari.show{ display:flex; }
+  #wantedSafari svg{ width:56px; height:56px; }
+  .album-card{ max-width:560px; }
+  .album-stars{ font-size:46px; }
 
   /* ================= RESPONSIVE PORTRAIT (iPhone 390x844) ================= */
   @media (max-width: 720px){
@@ -397,8 +437,24 @@ window.__HOOT_SELF_COACH__=true;
       </div>
       <div id="winAlbumGrid" class="album-grid"></div>
       <div class="win-btns">
-        <button id="againBtn" class="big-play" type="button">▶ 🚙</button>
+        <button id="againBtn" class="big-play" type="button">▶ Play Again</button>
+        <button id="winHomeBtn" type="button">🏠 Home</button>
       </div>
+    </div>
+  </div>
+
+  <div id="wantedSafari" aria-label="Animal to photograph"></div>
+
+  <div id="startOverlay">
+    <div id="startCard">
+      <div style="font-size:64px;line-height:1">🦉</div>
+      <div class="stage-row" role="group" aria-label="Growth stage">
+        <button class="stage-btn" type="button" data-stage="1">🐣<br>Little</button>
+        <button class="stage-btn" type="button" data-stage="2">🐥<br>Young</button>
+        <button class="stage-btn" type="button" data-stage="3">🦉<br>Growing</button>
+        <button class="stage-btn" type="button" data-stage="4">🦅<br>Big Kid</button>
+      </div>
+      <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
 </div>
@@ -413,7 +469,17 @@ window.__HOOT_SELF_COACH__=true;
         - Zane (default):    6 photos to fill the Safari Album
      ========================================================================= */
   var isKidB = /(^|[?&])kid=kidb(&|$)/.test(location.search);
-  var TARGET_PHOTOS = isKidB ? 4 : 6;
+  var STAGE = 2;
+  try{
+    var stageQ = parseInt(new URLSearchParams(location.search).get("stage") || "", 10);
+    if(stageQ >= 1 && stageQ <= 4) STAGE = stageQ;
+    else if(isKidB) STAGE = 1;
+  }catch(e){ if(isKidB) STAGE = 1; }
+  var TARGET_PHOTOS = STAGE === 1 ? 3 : (STAGE === 2 ? 4 : 6);
+  var FIND_NAMED = STAGE >= 3;
+  var started = false;
+  var pendingSnap = false;
+  var decoys = [];
 
   var ANIMALS = [
     {
@@ -1098,6 +1164,34 @@ window.__HOOT_SELF_COACH__=true;
     };
     state.phase = "driving";
     state.targetSpeed = L.portrait ? 155 : 210;
+    decoys = [];
+    if(FIND_NAMED){
+      var others = ANIMALS.filter(function(a){ return a.id !== nextMeta.id; });
+      var decoyMeta = others[Math.floor(Math.random() * others.length)];
+      decoys.push({
+        id: decoyMeta.id,
+        meta: decoyMeta,
+        x: L.spotX - (STAGE >= 4 ? 150 : 130),
+        y: L.spotY,
+        stage: "spotlight",
+        hopT: 0,
+        blinkT: 2,
+        celebrateT: 0
+      });
+      if(STAGE >= 4 && others.length > 1){
+        var decoyMeta2 = others.filter(function(a){ return a.id !== decoyMeta.id; })[0];
+        decoys.push({
+          id: decoyMeta2.id, meta: decoyMeta2,
+          x: L.spotX + 140, y: L.spotY, stage: "spotlight",
+          hopT: 0, blinkT: 2.4, celebrateT: 0
+        });
+      }
+    }
+    var want = document.getElementById("wantedSafari");
+    if(want){
+      want.classList.toggle("show", FIND_NAMED);
+      want.innerHTML = FIND_NAMED ? (ANIMAL_SVGS[nextMeta.id] || "") : "";
+    }
     syncHud();
   }
 
@@ -1126,7 +1220,7 @@ window.__HOOT_SELF_COACH__=true;
     activeAnimal.hopT = 1.0;
 
     state.flashAlpha = 0.94;
-    state.stars++;
+    state.stars = state.photos.length + 1;
     jeep.cheerT = 1.5;
     jeep.bounceT = 1.0;
 
@@ -1257,12 +1351,17 @@ window.__HOOT_SELF_COACH__=true;
     state.won = false;
     state.phase = "driving";
     state.photos = [];
+    state.stars = 0;
     state.queue = buildSafariOrder();
     state.driveCooldown = isBoot ? 0.55 : 0.45;
     state.idleTimer = 0;
     state.idleSpokenCount = 0;
     activeAnimal = null;
     flyingPolaroid = null;
+    pendingSnap = false;
+    decoys = [];
+    var wantClear = document.getElementById("wantedSafari");
+    if(wantClear){ wantClear.classList.remove("show"); wantClear.innerHTML = ""; }
     confetti.length = 0;
     winOverlay.hidden = true;
     buildAlbumBar();
@@ -1291,8 +1390,20 @@ window.__HOOT_SELF_COACH__=true;
     var L = getLayout();
 
     /* 1. Super-forgiving animal tap hitbox (>= 135px radius!) -> Snap Photo! */
+    if(FIND_NAMED && decoys.length){
+      for(var di = 0; di < decoys.length; di++){
+        if(Math.hypot(px - decoys[di].x, py - decoys[di].y) <= 90){
+          spawnSparkles(decoys[di].x, decoys[di].y, 10, "#fde047");
+          sfxCameraShutter();
+          speakSafariGuide("hoot-saf-look", "hoot-look-closely", false);
+          state.nudgePulse = 1.6;
+          return;
+        }
+      }
+    }
+
     if(activeAnimal && (activeAnimal.stage === "spotlight" || (activeAnimal.stage === "entering" && activeAnimal.x < W - 30))){
-      var hitR = Math.max(135, 155 * L.scale);
+      var hitR = Math.max(STAGE === 1 ? 170 : 135, 155 * L.scale);
       if(Math.hypot(px - activeAnimal.x, py - activeAnimal.y) <= hitR){
         snapCurrentAnimal(false);
         return;
@@ -1306,7 +1417,7 @@ window.__HOOT_SELF_COACH__=true;
     }
 
     /* 3. Riley age-2 generosity: tapping anywhere on the right half while animal is in spotlight snaps! */
-    if(activeAnimal && activeAnimal.stage === "spotlight" && px > W * 0.44){
+    if(!FIND_NAMED && activeAnimal && activeAnimal.stage === "spotlight" && px > W * 0.44){
       snapCurrentAnimal(false);
       return;
     }
@@ -1322,7 +1433,8 @@ window.__HOOT_SELF_COACH__=true;
     if(activeAnimal && (activeAnimal.stage === "spotlight" || activeAnimal.stage === "entering")){
       snapCurrentAnimal(false);
     } else {
-      /* Even while driving between animals, shutter gives playful flash & speeds up arrival! */
+      /* Queue the photo so a tap while driving still counts when the animal arrives. */
+      pendingSnap = true;
       state.flashAlpha = 0.55;
       sfxCameraShutter();
       state.driveCooldown = Math.min(state.driveCooldown, 0.15);
@@ -1359,6 +1471,36 @@ window.__HOOT_SELF_COACH__=true;
   againBtn.addEventListener("click", function(){
     unlockAudioOnce();
     startNewSafari(false);
+  });
+  document.getElementById("winHomeBtn").addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
+  });
+  function syncStageButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".stage-btn"), function(b){
+      b.classList.toggle("on", Number(b.getAttribute("data-stage")) === STAGE);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".stage-btn"), function(b){
+    b.addEventListener("click", function(){
+      STAGE = Number(b.getAttribute("data-stage")) || 2;
+      TARGET_PHOTOS = STAGE === 1 ? 3 : (STAGE === 2 ? 4 : 6);
+      FIND_NAMED = STAGE >= 3;
+      syncStageButtons();
+      sfxCameraShutter();
+    });
+  });
+  document.getElementById("playBtn").addEventListener("click", function(){
+    unlockAudioOnce();
+    started = true;
+    document.getElementById("startOverlay").hidden = true;
+    startNewSafari(true);
+    requestAnimationFrame(render);
   });
 
   window.addEventListener("keydown", function(e){
@@ -2253,6 +2395,10 @@ window.__HOOT_SELF_COACH__=true;
           state.targetSpeed = 0; /* Gently pause jeep so Riley age 2 never misses a shot! */
           state.idleTimer = 0;
           syncHud();
+          if(pendingSnap){
+            pendingSnap = false;
+            snapCurrentAnimal(false);
+          }
           if(!activeAnimal.spotlightSpoken){
             activeAnimal.spotlightSpoken = true;
             if(state.photos.length === 0){
@@ -2281,7 +2427,7 @@ window.__HOOT_SELF_COACH__=true;
         /* Gentle Idle Reminder so a toddler is never stuck */
         state.idleTimer += dt;
         var threshold = state.idleSpokenCount === 0 ? 8.5 : 14.0;
-        if(state.idleTimer >= threshold){
+        if(state.idleSpokenCount < 2 && state.idleTimer >= threshold){
           state.idleTimer = 0;
           state.idleSpokenCount++;
           state.nudgePulse = 1.6;
@@ -2387,6 +2533,7 @@ window.__HOOT_SELF_COACH__=true;
     /* 4. Active Savanna Animal Habitat + Cute Animated Animal + Golden Viewfinder */
     if(activeAnimal){
       drawAnimalHabitat(activeAnimal, L);
+      decoys.forEach(function(d){ drawCuteAnimal(d, L); });
       drawCuteAnimal(activeAnimal, L);
       drawGoldenViewfinder(activeAnimal, L);
     }
@@ -2479,7 +2626,10 @@ window.__HOOT_SELF_COACH__=true;
       scrollX: Math.round(state.scrollX * 10) / 10,
       stars: state.stars,
       honks: state.honks,
-      won: state.won
+      won: state.won,
+      winShown: !winOverlay.hidden,
+      stage: STAGE,
+      started: started
     };
   }
 
@@ -2498,8 +2648,8 @@ window.__HOOT_SELF_COACH__=true;
     }
   };
 
-  startNewSafari(true);
-  requestAnimationFrame(render);
+  syncStageButtons();
+  resize();
 })();
 </script>
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">

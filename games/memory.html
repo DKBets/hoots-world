@@ -262,6 +262,7 @@ window.__HOOT_SELF_COACH__=true;
   }
   #grid.g-4{ grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(2, 1fr); max-width:440px; max-height:440px; }
   #grid.g-6{ grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); max-width:600px; max-height:430px; }
+  #grid.g-8{ grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 1fr); max-width:680px; max-height:420px; }
   #grid.g-12{ grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(3, 1fr); max-width:680px; max-height:520px; }
 
   /* 3D Glossy Clover-Leaf Flip Cards */
@@ -421,7 +422,8 @@ window.__HOOT_SELF_COACH__=true;
     box-shadow:0 14px 0 rgba(18,74,35,.25), 0 28px 54px rgba(12,48,24,.4);
     padding:22px 26px 20px;
     text-align:center;
-    width:min(90vw, 400px);
+    width:min(92vw, 400px);
+    max-width:calc(100vw - 24px);
     animation:winPop .45s cubic-bezier(.34,1.6,.5,1);
   }
   @keyframes winPop{ from{transform:scale(.6) translateY(28px); opacity:0} to{transform:scale(1) translateY(0); opacity:1} }
@@ -448,16 +450,17 @@ window.__HOOT_SELF_COACH__=true;
   .win-btns{
     display:flex;
     justify-content:center;
-    gap:12px;
+    flex-wrap:wrap;
+    gap:10px;
   }
   .win-act{
-    min-width:118px;
+    min-width:108px;
     min-height:72px;
-    padding:0 24px;
+    padding:8px 14px;
     border-radius:999px;
     border:4px solid #fff;
     font-family:"Fredoka",sans-serif;
-    font-size:30px;
+    font-size:22px;
     font-weight:700;
     cursor:pointer;
     color:#fff;
@@ -465,6 +468,36 @@ window.__HOOT_SELF_COACH__=true;
   #againBtn{ background:linear-gradient(180deg,#6ce078,#3db84d); box-shadow:0 7px 0 #238030; }
   #levelUpBtn{ background:linear-gradient(180deg,#ffd447,#f59e0b); color:var(--ink); box-shadow:0 7px 0 #b45309; }
   .win-act:active{ transform:translateY(3px) scale(.95); }
+  #winHomeBtn{
+    min-width:108px; min-height:72px; padding:8px 14px; border-radius:999px; border:4px solid #fff;
+    font-family:"Fredoka",sans-serif; font-size:22px; font-weight:700; cursor:pointer; color:#fff;
+    background:linear-gradient(180deg,#7ec8ff,#3b82f6); box-shadow:0 7px 0 #1d4ed8;
+  }
+  .hud-lab{ display:block; font-size:12px; font-weight:800; line-height:1; }
+  .size-btn{ flex-direction:column; height:auto; min-height:64px; }
+  #startOverlay{
+    position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
+    background:rgba(18,54,32,.46); padding:16px;
+  }
+  #startOverlay[hidden]{ display:none !important; }
+  #startCard{
+    width:min(92vw,460px); background:var(--cream); border:6px solid #fff; border-radius:36px;
+    padding:20px 16px 18px; text-align:center; box-shadow:0 14px 0 rgba(18,74,35,.25);
+  }
+  #playBtn{
+    min-width:230px; min-height:84px; margin-top:8px; border-radius:999px; border:4px solid #fff;
+    background:linear-gradient(180deg,#6ce078,#3db84d); color:#fff;
+    font-family:"Fredoka",sans-serif; font-size:30px; font-weight:800; cursor:pointer;
+    box-shadow:0 7px 0 #238030;
+  }
+  .stage-row{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .stage-btn{
+    min-width:74px; min-height:74px; border-radius:20px; border:4px solid #fff; background:#fff7d6;
+    font-family:"Fredoka",sans-serif; font-size:13px; font-weight:800; color:var(--ink); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .stage-btn.on{ background:linear-gradient(180deg,#ffe473,#ffc93c); }
+  .card.hint-glow{ filter:drop-shadow(0 0 12px #ffd43b); }
 
   .confetti{ position:absolute; z-index:28; width:12px; height:16px; border-radius:3px; pointer-events:none; }
 
@@ -494,11 +527,12 @@ window.__HOOT_SELF_COACH__=true;
     .hud-group{ gap:5px; }
     .hud-pill{ min-width:64px; min-height:64px; height:64px; padding:0 8px; font-size:19px; gap:3px; }
     .hud-pill.round{ width:64px; padding:0; font-size:24px; }
-    #starBank{ min-height:42px; height:42px; padding:0 12px 0 9px; font-size:20px; border-width:3px; }
+    #starBank{ min-height:64px; height:64px; padding:0 12px 0 9px; font-size:20px; border-width:3px; }
     #starBank svg{ width:22px; height:22px; }
     #boardFrame{ padding:8px; border-radius:22px; width:100%; height:min(100%, 430px); }
     #grid{ gap:8px; }
     #grid.g-6{ grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(3, 1fr); max-width:320px; }
+    #grid.g-8{ grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 1fr); max-width:360px; }
     #grid.g-12{ grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(4, 1fr); max-width:360px; }
     .face{ border-radius:18px; border-width:4px !important; }
     #hootMeadow{ width:78px; min-width:64px; min-height:64px; left:6px; bottom:4px; }
@@ -533,9 +567,9 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group">
-      <button class="hud-pill size-btn" type="button" data-pairs="2" aria-label="Easy 4 Cards">🍀 4</button>
-      <button class="hud-pill size-btn active" type="button" data-pairs="3" aria-label="Medium 6 Cards">🌼 6</button>
-      <button class="hud-pill size-btn" type="button" data-pairs="6" aria-label="Big 12 Cards">🌻 12</button>
+      <button class="hud-pill size-btn" type="button" data-pairs="2" aria-label="Easy 4 Cards">🍀<span class="hud-lab">4 Cards</span></button>
+      <button class="hud-pill size-btn active" type="button" data-pairs="3" aria-label="Medium 6 Cards">🌼<span class="hud-lab">6 Cards</span></button>
+      <button class="hud-pill size-btn" type="button" data-pairs="6" aria-label="Big 12 Cards">🌻<span class="hud-lab">12 Cards</span></button>
       <button class="hud-pill round" id="hintBtn" type="button" aria-label="Firefly Peek Hint">✨</button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
     </div>
@@ -590,9 +624,23 @@ window.__HOOT_SELF_COACH__=true;
       <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
       <div id="winRow"></div>
       <div class="win-btns">
-        <button class="win-act" id="againBtn" type="button" aria-label="Play Again">↻ ▶</button>
-        <button class="win-act" id="levelUpBtn" type="button" aria-label="Bigger Meadow">🌻+</button>
+        <button class="win-act" id="againBtn" type="button" aria-label="Play Again">▶ Play Again</button>
+        <button class="win-act" id="levelUpBtn" type="button" aria-label="More cards">🌻 More</button>
+        <button id="winHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       </div>
+    </div>
+  </div>
+
+  <div id="startOverlay">
+    <div id="startCard">
+      <div style="font-size:64px;line-height:1">🦉</div>
+      <div class="stage-row" role="group" aria-label="Growth stage">
+        <button class="stage-btn" type="button" data-stage="1">🐣<br>Little</button>
+        <button class="stage-btn" type="button" data-stage="2">🐥<br>Young</button>
+        <button class="stage-btn" type="button" data-stage="3">🦉<br>Growing</button>
+        <button class="stage-btn" type="button" data-stage="4">🦅<br>Big Kid</button>
+      </div>
+      <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
 </div>
@@ -624,10 +672,40 @@ window.__HOOT_SELF_COACH__=true;
     +'<circle cx="40" cy="40" r="11" fill="#ffe066" stroke="#fff" stroke-width="3"/></svg>';
 
   var IS_RILEY = false;
+  var STAGE = 2;
   try{
-    IS_RILEY = new URLSearchParams(window.location.search || "").get("kid") === "kidb";
+    var qs = new URLSearchParams(window.location.search || "");
+    IS_RILEY = qs.get("kid") === "kidb";
+    var stageQ = parseInt(qs.get("stage") || "", 10);
+    if(stageQ >= 1 && stageQ <= 4) STAGE = stageQ;
+    else if(IS_RILEY) STAGE = 1;
   }catch(e){}
-  var pairGoal = IS_RILEY ? 2 : 3; /* Riley (age 2) starts with 4 cards; Zane (age 3) starts with 6 cards */
+  function pairsForStage(stage){
+    if(stage === 1) return 2;
+    if(stage === 2) return 3;
+    if(stage === 3) return 4;
+    return 6;
+  }
+  var pairGoal = pairsForStage(STAGE);
+  var matchMode = STAGE >= 4 ? "count" : (STAGE >= 3 ? "letter" : "picture");
+  var winsAtStage = 0;
+  var started = false;
+  var LETTERS = [
+    {id:"A", emo:"🍎", letter:"A", bg:"#ffe5d9", word:"word-apple"},
+    {id:"B", emo:"🎈", letter:"B", bg:"#fff0cc", word:"word-balloon"},
+    {id:"C", emo:"🐱", letter:"C", bg:"#dcf7dc", word:"word-cat"},
+    {id:"D", emo:"🐶", letter:"D", bg:"#fff6c7", word:"word-dog"},
+    {id:"F", emo:"🐟", letter:"F", bg:"#e8eef7", word:"word-fish"},
+    {id:"S", emo:"☀️", letter:"S", bg:"#ffe0ee", word:"word-sun"}
+  ];
+  var COUNTS = [
+    {id:"1", n:1, emo:"⭐", bg:"#fff6c7"},
+    {id:"2", n:2, emo:"⭐⭐", bg:"#ffe5d9"},
+    {id:"3", n:3, emo:"⭐⭐⭐", bg:"#dcf7dc"},
+    {id:"4", n:4, emo:"🌼🌼🌼🌼", bg:"#e8eef7"},
+    {id:"5", n:5, emo:"🍎🍎🍎🍎🍎", bg:"#ffe0ee"},
+    {id:"6", n:6, emo:"🐝🐝🐝🐝🐝🐝", bg:"#fff0cc"}
+  ];
   var state="play"; /* play | checking | won */
   var cards=[], firstCard=null, matchedCount=0, stars=0, praiseIdx=0, wrongIdx=0;
   var soundOn=true, dead=false, idleTimer=null, peekTimer=null;
@@ -908,8 +986,22 @@ window.__HOOT_SELF_COACH__=true;
     winOverlay.hidden=true;
     arcSvg.innerHTML="";
 
-    roundAnimals=shuffle(ANIMALS.slice()).slice(0, pairGoal);
-    var deck=shuffle(roundAnimals.concat(roundAnimals));
+    var pool = matchMode === "letter" ? LETTERS : (matchMode === "count" ? COUNTS : ANIMALS);
+    roundAnimals=shuffle(pool.slice()).slice(0, pairGoal);
+    var deck=[];
+    roundAnimals.forEach(function(an){
+      if(matchMode === "letter"){
+        deck.push({id:an.id, bg:an.bg, face:an.letter, word:an.word, kind:"letter"});
+        deck.push({id:an.id, bg:an.bg, face:an.emo, word:an.word, kind:"pic"});
+      } else if(matchMode === "count"){
+        deck.push({id:an.id, bg:an.bg, face:String(an.n), word:null, kind:"num"});
+        deck.push({id:an.id, bg:an.bg, face:an.emo, word:null, kind:"amt"});
+      } else {
+        deck.push({id:an.id, bg:an.bg, face:an.emo, word:an.word, snd:an.snd, kind:"pic"});
+        deck.push({id:an.id, bg:an.bg, face:an.emo, word:an.word, snd:an.snd, kind:"pic"});
+      }
+    });
+    deck=shuffle(deck);
     grid.className="g-"+(pairGoal*2);
     grid.innerHTML="";
     cards=[];
@@ -922,7 +1014,7 @@ window.__HOOT_SELF_COACH__=true;
       btn.setAttribute("aria-label","Memory card");
       btn.innerHTML='<span class="inner">'
         +'<span class="face back">'+CLOVER_SVG+'</span>'
-        +'<span class="face front"><span class="medallion" style="background:'+an.bg+'"><span class="an-emo" aria-hidden="true">'+an.emo+'</span></span></span>'
+        +'<span class="face front"><span class="medallion" style="background:'+an.bg+'"><span class="an-emo" aria-hidden="true">'+an.face+'</span></span></span>'
         +'</span>';
       btn.addEventListener("pointerdown",function(e){
         e.preventDefault();
@@ -940,7 +1032,7 @@ window.__HOOT_SELF_COACH__=true;
     renderPairTray();
 
     /* Age-adaptive brief peek shimmer so 2-3yo toddlers glimpse the hiding friends! */
-    var peekMs = pairGoal<=2 ? (IS_RILEY ? 1300 : 1050) : (pairGoal<=3 ? (IS_RILEY ? 1150 : 900) : 750);
+    var peekMs = STAGE === 1 ? 1800 : (pairGoal<=2 ? 1300 : (pairGoal<=3 ? 1100 : 800));
     peeking=true;
     cards.forEach(function(c){ c.classList.add("up","peek-shimmer"); });
     peekTimer=setTimeout(function(){
@@ -1014,8 +1106,9 @@ window.__HOOT_SELF_COACH__=true;
         prev.classList.remove("up","wiggle");
         btn.classList.remove("up","wiggle");
         state="play";
+        setTimeout(function(){ if(!dead && state==="play") pulsePairHint(); }, 700);
         armIdle();
-      }, IS_RILEY ? 1250 : 1150);
+      }, STAGE === 1 ? 1500 : 1150);
     }
   }
 
@@ -1026,7 +1119,7 @@ window.__HOOT_SELF_COACH__=true;
     roundAnimals.forEach(function(an){
       var s=document.createElement("span");
       s.className="win-chip";
-      s.textContent=an.emo;
+      s.textContent=an.emo || an.letter || an.n;
       winRow.appendChild(s);
     });
     var st=winStars.children;
@@ -1035,7 +1128,8 @@ window.__HOOT_SELF_COACH__=true;
       (function(el,ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(st[i], 180+i*180);
     }
     levelUpBtn.style.display=(pairGoal<6)?"inline-flex":"none";
-    levelUpBtn.textContent=(pairGoal===2)?"🌼 6":"🌻 12";
+    levelUpBtn.innerHTML=(pairGoal===2)?"🌼 6 Cards":(pairGoal===3?"🌻 8 Cards":"🌻 12 Cards");
+    winsAtStage++;
     winOverlay.hidden=false;
     spawnConfetti(42);
     starSfx();
@@ -1048,6 +1142,7 @@ window.__HOOT_SELF_COACH__=true;
       unlockAudioOnce();
       audio(); flipSfx();
       pairGoal=Number(b.getAttribute("data-pairs"))||3;
+      matchMode = pairGoal>=6 && STAGE>=4 ? "count" : (pairGoal>=4 && STAGE>=3 ? "letter" : "picture");
       document.querySelectorAll(".size-btn").forEach(function(x){ x.classList.remove("active"); });
       b.classList.add("active");
       startRound(false);
@@ -1071,7 +1166,41 @@ window.__HOOT_SELF_COACH__=true;
   $("againBtn").addEventListener("click",function(){
     unlockAudioOnce();
     audio(); starSfx();
+    stars=0; starCount.textContent="0";
     startRound(false);
+  });
+  $("winHomeBtn").addEventListener("click",function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href="index.html";
+  });
+  function syncStageButtons(){
+    document.querySelectorAll(".stage-btn").forEach(function(b){
+      b.classList.toggle("on", Number(b.getAttribute("data-stage"))===STAGE);
+    });
+  }
+  document.querySelectorAll(".stage-btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      STAGE=Number(b.getAttribute("data-stage"))||2;
+      pairGoal=pairsForStage(STAGE);
+      matchMode = STAGE>=4 ? "count" : (STAGE>=3 ? "letter" : "picture");
+      winsAtStage=0;
+      document.querySelectorAll(".size-btn").forEach(function(x){
+        x.classList.toggle("active", Number(x.getAttribute("data-pairs"))===pairGoal || (pairGoal===4 && Number(x.getAttribute("data-pairs"))===3));
+      });
+      syncStageButtons();
+      flipSfx();
+    });
+  });
+  $("playBtn").addEventListener("click",function(){
+    unlockAudioOnce(); audio(); flipSfx();
+    started=true;
+    $("startOverlay").hidden=true;
+    startRound(true);
   });
   levelUpBtn.addEventListener("click",function(){
     unlockAudioOnce();
@@ -1122,14 +1251,15 @@ window.__HOOT_SELF_COACH__=true;
 
   /* ================= INIT ================= */
   document.querySelectorAll(".size-btn").forEach(function(x){
-    x.classList.toggle("active", Number(x.getAttribute("data-pairs"))===pairGoal);
+    x.classList.toggle("active", Number(x.getAttribute("data-pairs"))===pairGoal || (pairGoal===4 && Number(x.getAttribute("data-pairs"))===3));
   });
-  startRound(true);
+  syncStageButtons();
 
   window.__memoryGame={
     snapshot:function(){
       return {
-        state:state, pairGoal:pairGoal, matched:matchedCount, stars:stars,
+        state:state, pairGoal:pairGoal, matched:matchedCount, stars:stars, stage:STAGE,
+        matchMode:matchMode, started:started,
         cardCount:cards.length, winShown:!winOverlay.hidden
       };
     }
