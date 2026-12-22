@@ -5432,7 +5432,8 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
        position:fixed toast dropped over the top of the end screen and
        covered the celebration (Dawid's iPhone report, 2026-11-15). */
     var host = document.getElementById("ll-obody") || ov;
-    host.appendChild(d);
+    var endCard = host.querySelector(".hl-end:not([hidden]), .lsn-end:not([hidden])");
+    (endCard || host).appendChild(d);
     try { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
   }
   function we1HideQuestToast() { var t = document.getElementById("we1-quest-toast"); if (t) t.remove(); }

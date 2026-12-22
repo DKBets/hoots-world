@@ -20,13 +20,13 @@
   /* ---------- item vocab (what each picture is + the clip that names it) ---------- */
   var LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
   var LETTER_PIC = { a: ["🍎", "apple"], b: ["🎈", "balloon"], c: ["🐱", "cat"], d: ["🐶", "dog"], e: ["🥚", "egg"], f: ["🐟", "fish"], g: ["🐐", "goat"], h: ["🎩", "hat"], i: ["🧊", "igloo"], j: ["🧃", "juice"], k: ["🪁", "kite"], l: ["🦁", "lion"], m: ["🐵", "monkey"], n: ["🪺", "nest"], o: ["🐙", "octopus"], p: ["🐧", "penguin"], q: ["👑", "queen"], r: ["🌈", "rainbow"], s: ["☀️", "sun"], t: ["🐢", "turtle"], u: ["☂️", "umbrella"], v: ["🎻", "violin"], w: ["🐋", "whale"], x: ["🦊", "fox"], y: ["🪀", "yo-yo"], z: ["🦓", "zebra"] };
-  var LETTER_SOUND = { a: "ah", b: "buh", c: "kuh", d: "duh", e: "eh", f: "fff", g: "guh", h: "huh", i: "ih", j: "juh", k: "kuh", l: "lll", m: "mmm", n: "nnn", o: "the short o sound, as in octopus", p: "puh", q: "kwuh", r: "rrr", s: "sss", t: "tuh", u: "uh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz" };
+  var LETTER_SOUND = { a: "ah", b: "buh", c: "kuh", d: "duh", e: "eh", f: "fff", g: "guh", h: "huh", i: "ih", j: "juh", k: "kuh", l: "lll", m: "mmm", n: "nnn", o: "ŏ", p: "puh", q: "kwuh", r: "rrr", s: "sss", t: "tuh", u: "uh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz" };
   /* Clips whose current recording says the letter sound. Wrong or unrecorded sounds stay off. */
   var SOUND_OK = { b: 1, c: 1, d: 1, f: 1, g: 1, h: 1, j: 1, k: 1, m: 1, n: 1, p: 1, r: 1, s: 1, t: 1, w: 1, y: 1 };
   var SAFE_NAME = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: 1, q: 1, r: 1, s: 1, t: 1, u: 1, v: 1, w: 1, x: 1, y: 1, z: 1 };
   function letterTeachText(key) {
     var pic = LETTER_PIC[key] || ["", ""];
-    var sound = key === "o" ? "o, like octopus" : (LETTER_SOUND[key] || "its sound");
+    var sound = LETTER_SOUND[key] || "its sound";
     return "This is " + key.toUpperCase() + ". " + key.toUpperCase() + " says " + sound + ", like " + pic[1] + " " + pic[0] + ".";
   }
   var LETTER_COLORS = ["#C2410C", "#1D4ED8", "#1B7A34", "#6D28D9", "#B4231C", "#0E7490", "#BE185D"]; /* all >= 4.5:1 on white */
@@ -733,10 +733,20 @@
       choices.innerHTML = "";
       replay.textContent = "↻ Watch Hoot teach again";
       replay.disabled = false;
-      var sticker = typeof window.__llStickerFor === "function" ? window.__llStickerFor(lesson.title) : "🌟";
-      end.querySelector(".hl-sticker").textContent = sticker;
+      var stickerEl = end.querySelector(".hl-sticker");
       var hero = end.querySelector(".hl-endhero");
-      if (hero) hero.textContent = lesson.emo || sticker;
+      var letterKey = lesson.kind === "letter" && lesson.teach && lesson.teach[0];
+      var letterPic = letterKey && LETTER_PIC[letterKey];
+      if (letterPic) {
+        if (hero) {
+          hero.innerHTML = '<span class="hl-endletter">' + letterKey.toUpperCase() + '</span><span class="hl-endpic" aria-hidden="true">' + letterPic[0] + '</span><span class="hl-endword">' + letterPic[1] + "</span>";
+        }
+        if (stickerEl) { stickerEl.textContent = ""; stickerEl.hidden = true; }
+      } else {
+        var sticker = typeof window.__llStickerFor === "function" ? window.__llStickerFor(lesson.title) : "🌟";
+        if (stickerEl) { stickerEl.hidden = false; stickerEl.textContent = sticker; }
+        if (hero) hero.textContent = lesson.emo || sticker;
+      }
       var recapEl = end.querySelector(".hl-endrecap");
       if (recapEl) recapEl.textContent = lesson.recap || "You did it!";
       show.hidden = false;

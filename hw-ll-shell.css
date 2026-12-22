@@ -102,7 +102,7 @@ body.ll-shell-on .curr{display:none !important}
 body.ll-shell-on footer{display:none !important}
 
 /* Show Muse sections only when a tab explicitly hosts them */
-body.ll-shell-on.ll-tab-days #roadmap{display:block !important;max-width:980px;margin:0 auto;padding:0 8px 20px}
+body.ll-shell-on.ll-tab-days #roadmap{display:block !important;max-width:980px;margin:0 auto;padding:0 8px calc(var(--ll-tabbar-clear) + 120px)}
 body.ll-shell-on.ll-tab-learn.ll-overlay-open #panel-little,
 body.ll-shell-on.ll-tutor-open #panel-little,
 body.ll-shell-on.ll-tutor-open #panel-early,
@@ -670,23 +670,62 @@ body.ll-tab-grownups #panel-parent .switch[aria-checked="true"]::after{
    375); our old 14px roadmap padding made it narrower and worse.
    Body already scrolls vertically. Stop list, order and names are unchanged. */
 body.ll-tab-days #rm-scene{
-  /* Tightest same-column gap is 6%. 6% of 1800px = 108px, enough for a
-     62px circle + a two-line label + 2px tolerance. Override Muse's
-     10/15 aspect-ratio — with min-height, WebKit grew the width to
-     ~964px and the map overflowed the phone. */
   aspect-ratio:auto;
   width:100%;
   max-width:100%;
-  height:1800px;
-  min-height:1800px;
+  height:4200px;
+  min-height:1680px;
   box-sizing:border-box;
+  overflow:hidden;
 }
 body.ll-tab-days .rm-stop .rm-tag{
-  white-space:normal;
-  max-width:7.4em;
+  white-space:nowrap;
+  max-width:none;
   text-align:center;
   line-height:1.15;
   overflow:visible;
+  top:50%;
+  font-size:.92rem;
+  padding:4px 10px;
+  background:#fff;
+  color:#17263b;
+  border:2px solid #17263b;
+}
+body.ll-tab-days .rm-stop.tag-right .rm-tag{
+  left:calc(100% + 8px);
+  right:auto;
+  transform:translateY(-50%);
+}
+body.ll-tab-days .rm-stop.tag-left .rm-tag{
+  left:auto;
+  right:calc(100% + 8px);
+  transform:translateY(-50%);
+}
+body.ll-tab-days .rm-stop.castle .rm-tag{ top:50%; }
+.rm-daystrip{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+}
+.rm-daydot{
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;border:3px solid #17263b;
+  font-weight:800;color:#17263b;font-size:.9rem;
+}
+.rm-daydot.now{ background:#ffd93b; }
+.rm-daydot.done{ background:#ffe08a; }
+.rm-daynow{ font-size:1rem; color:#17263b; }
+body.ll-tab-days .rm-zone.rm-day{
+  left:50% !important;
+  max-width:min(78vw, 240px);
+  font-size:.95rem;
+  background:#fff8dc;
+  color:#17263b;
+  border-color:#17263b;
+  white-space:normal;
 }
 /* Centre the figures on the % point placeAvoid chooses. */
 body.ll-tab-days #rm-hootfig{
@@ -5104,6 +5143,18 @@ body.hw-quiet-mode{
   font-weight:900;
   color:#17324f;
   line-height:1.15;
+  white-space:normal;
+  overflow:visible;
+  max-width:100%;
+}
+.gl-hero-card:not(.is-center) .gl-hero-meta{
+  visibility:hidden;
+}
+.gl-shelf-card b,
+#gameGrid .gcard b{
+  white-space:normal;
+  overflow:visible;
+  line-height:1.15;
 }
 .gl-hero-meta small{
   font-size:13px;
@@ -5304,8 +5355,7 @@ body.ll-kidband #ll-app { padding-bottom: 96px; }
 }
 #ll-overlay.lfx-on #ll-obody .hl[data-hl^="letter-"] .hl-glyph,
 #ll-obody .hl[data-hl^="letter-"] .hl-glyph { font-size: 6.2rem !important; }
-.rm-kidpath { display: grid; gap: 12px; padding: 8px 4px 140px; }
-body.ll-kidband.ll-tab-days { padding-bottom: calc(var(--ll-tabbar-h) + 28px); }
+body.ll-kidband.ll-tab-days { padding-bottom: calc(var(--ll-tabbar-clear) + 24px); }
 .rm-kidstop {
   display: flex; align-items: center; gap: 14px; width: 100%;
   min-height: 84px; padding: 10px 16px; border: 4px solid #17263b; border-radius: 24px;

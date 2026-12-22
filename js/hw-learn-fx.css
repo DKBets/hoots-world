@@ -530,16 +530,37 @@
   box-shadow:0 10px 0 #17263b,0 20px 38px rgba(20,30,80,.26);
   animation:lfxCardIn .5s cubic-bezier(.2,1.4,.4,1) both;
 }
-#ll-overlay.lfx-on #ll-obody .hl-sticker{
-  position:relative;display:inline-block;font-size:5.6rem !important;line-height:1.1;
-  animation:lfxSticker .9s cubic-bezier(.2,1.5,.4,1) both !important;
-  filter:drop-shadow(0 8px 12px rgba(25,35,90,.28));
+#ll-overlay.lfx-on #ll-obody .hl-end:not([hidden]){
+  display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;
 }
+#ll-overlay.lfx-on #ll-obody .hl-end .hl-endbtns{width:100%;flex-direction:column;}
+#ll-overlay.lfx-on #ll-obody .hl-end .hl-endbtns button{width:100%;flex:none;}
+#ll-overlay.lfx-on #ll-obody .hl-end .we1-toast{position:relative;z-index:3;margin-top:12px;width:100%;}
+#ll-overlay.lfx-on #ll-obody .hl{overflow:visible;height:auto;}
+#ll-overlay.lfx-on #ll-obody .hl-endhero{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  position:relative;z-index:1;margin:0;
+}
+#ll-overlay.lfx-on #ll-obody .hl-endletter{font-size:3.2rem;font-weight:900;line-height:1;color:#17263b}
+#ll-overlay.lfx-on #ll-obody .hl-endpic{font-size:4.6rem;line-height:1}
+#ll-overlay.lfx-on #ll-obody .hl-endword{font-size:1.15rem;font-weight:800;color:#17263b;text-transform:capitalize}
+#ll-overlay.lfx-on #ll-obody .hl-sticker{
+  position:relative;display:inline-block;font-size:4.2rem !important;line-height:1;
+  margin:0;animation:lfxSticker .9s cubic-bezier(.2,1.5,.4,1) both !important;
+  filter:drop-shadow(0 8px 12px rgba(25,35,90,.28));
+  z-index:1;
+}
+#ll-overlay.lfx-on #ll-obody .hl-sticker[hidden]{display:none !important}
 #ll-overlay.lfx-on #ll-obody .hl-sticker::before{
-  content:"";position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;z-index:-1;border-radius:50%;
+  content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:-1;border-radius:50%;
   background:repeating-conic-gradient(from 0deg,rgba(255,210,50,.65) 0 12deg,transparent 12deg 30deg);
   -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);
-  animation:lfxSpin 9s linear infinite;
+  animation:lfxSpin 9s linear infinite;pointer-events:none;
+}
+#ll-overlay.lfx-on #ll-obody .hl-endrecap{
+  position:relative;z-index:2;margin:4px 12px 0;padding:8px 10px;
+  background:rgba(255,255,255,.94);border-radius:16px;
+  font-weight:800;font-size:1.15rem;line-height:1.35;color:#17263b;
 }
 #ll-overlay.lfx-on #ll-obody .hl-endbtns .hl-next:not(:disabled),
 #ll-overlay.lfx-on #panel-little .lsn-end-btn.lsn-next:not(:disabled){

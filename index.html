@@ -2554,9 +2554,9 @@
         <div class="hub-head">
           <h2>🗺️ My Adventure Map</h2>
           <p id="rm-head-sub">One winding path through everything — every lesson you finish and every game you play moves you along it.</p>
-          <span class="hub-count" id="rm-count">⭐ 0 OF 31 STOPS DONE</span>
+          <span class="hub-count" id="rm-count">⭐ No stars yet</span>
+          <div class="rm-daystrip" id="rm-daystrip" aria-hidden="true"></div>
         </div>
-        <div class="rm-kidpath" id="rm-kidpath" hidden></div>
         <div class="rm-scene" id="rm-scene">
           <div class="rm-decor" aria-hidden="true">
             <span class="rm-sun"></span>
@@ -11345,6 +11345,30 @@
           { t:"game", k:"shapes", name:"Shapes", icon:"🔺", x:18, y:24 },
           { t:"castle", name:"Castle", icon:"🏰", x:50, y:12, zone:"Star Castle" }
         ];
+        var DAYS_A = [
+          { from:0, name:"Day 1 · Sunny Start" },
+          { from:5, name:"Day 2 · Letter Pond" },
+          { from:9, name:"Day 3 · Counting" },
+          { from:14, name:"Day 4 · Mountain" },
+          { from:18, name:"Day 5 · Music Grove" },
+          { from:22, name:"Day 6 · Meadow" },
+          { from:26, name:"Day 7 · Star Castle" }
+        ];
+        var DAYS_B = [
+          { from:0, name:"Day 1 · Look and listen" },
+          { from:5, name:"Day 2 · Star Castle" }
+        ];
+        function daysOf(id){ return id === "kidb" ? DAYS_B : DAYS_A; }
+        function spaceStops(stops){
+          var n = stops.length;
+          var xs = [26, 52, 74, 48];
+          stops.forEach(function(s, i){
+            s.x = xs[i % 4];
+            s.y = n < 2 ? 50 : (90 - (i / (n - 1)) * 80);
+          });
+        }
+        spaceStops(STOPS_A);
+        spaceStops(STOPS_B);
         var STOPS = STOPS_A;
         var TOTAL = STOPS.length;
         var stopsBuiltFor = "";
@@ -11673,24 +11697,32 @@
           stopsBuiltFor = key;
           STOPS = stopsOf(id);
           TOTAL = STOPS.length;
+          if(scene){
+            var tall = Math.max(id === "kidb" ? 1680 : 4200, TOTAL * 132);
+            scene.style.height = tall + "px";
+            scene.style.minHeight = tall + "px";
+          }
           if(stopsBox) stopsBox.innerHTML = "";
           if(zonesBox) zonesBox.innerHTML = "";
           stopEls = [];
           var d = STOPS.map(function(s, i){ return (i ? "L" : "M") + s.x + " " + s.y; }).join(" ");
           var p1 = document.getElementById("rm-path"); if(p1) p1.setAttribute("d", d);
           var p2 = document.getElementById("rm-path-dash"); if(p2) p2.setAttribute("d", d);
+          var days = daysOf(id);
           STOPS.forEach(function(stop, idx){
-            if(stop.zone && zonesBox){
+            var day = null;
+            for(var di = 0; di < days.length; di++){ if(days[di].from === idx) day = days[di]; }
+            if(day && zonesBox){
               var z = document.createElement("span");
-              z.className = "rm-zone";
-              z.textContent = stop.zone;
-              z.style.left = (stop.x < 40 ? 8 : 70) + "%";
-              z.style.top = Math.max(2, stop.y - 6) + "%";
+              z.className = "rm-zone rm-day";
+              z.textContent = day.name;
+              z.style.left = "50%";
+              z.style.top = Math.max(4, stop.y - 3.6) + "%";
               zonesBox.appendChild(z);
             }
             var b = document.createElement("button");
             b.type = "button";
-            b.className = "rm-stop" + (stop.t === "castle" ? " castle" : "");
+            b.className = "rm-stop" + (stop.t === "castle" ? " castle" : "") + (stop.x < 50 ? " tag-right" : " tag-left");
             b.style.left = stop.x + "%";
             b.style.top = stop.y + "%";
             b.innerHTML = '<span class="rm-ic" aria-hidden="true">' + stop.icon + '</span><span class="rm-tag"></span><span class="rm-badge" aria-hidden="true">⭐</span>';
@@ -11699,28 +11731,11 @@
             stopEls.push(b);
           });
         }
-        function paintKidPath(id){
-          var box = document.getElementById("rm-kidpath");
-          var kid = id === "kida" || id === "kidb";
-          if(scene) scene.hidden = kid;
-          if(!box) return;
-          box.hidden = !kid;
-          if(!kid){ box.innerHTML = ""; return; }
-          var stops = stopsOf(id), j = journey(id);
-          box.innerHTML = stops.map(function(stop, idx){
-            var label = stop.t === "castle" ? "Star Castle" : (stop.name || stopLabel(stop));
-            var pic = stop.t === "castle" ? "🏰" : stop.icon;
-            return '<button type="button" class="rm-kidstop' + (j.dones[idx] ? " done" : "") + (j.next === idx ? " next" : "") + '" data-kid-stop="' + idx + '"><span class="rm-kidpic" aria-hidden="true">' + pic + '</span><b>' + label + "</b></button>";
-          }).join("");
-          Array.prototype.forEach.call(box.querySelectorAll("[data-kid-stop]"), function(btn){
-            btn.addEventListener("click", function(){ pop(); openStop(+btn.getAttribute("data-kid-stop")); });
-          });
-        }
         function render(){
           if(!scene) return;
           var id = curProf();
           rebuildStops(id);
-          paintKidPath(id);
+          if(scene) scene.hidden = false;
           var P = id ? PROFILES[id] : null;
           var j = journey(id);
           /* stops */
@@ -11744,16 +11759,35 @@
           if(marker && id){
             marker.style.left = atStop.x + "%";
             marker.style.top = atStop.y + "%";
-            placeAvoid(marker, atStop.x, atStop.y);
+            placeAvoid(marker, Math.min(88, atStop.x + 16), atStop.y);
           }
           if(hootFig){
-            hootFig.style.left = focus.x + "%";
-            hootFig.style.top = focus.y + "%";
-            placeAvoid(hootFig, focus.x, focus.y);
+            if(document.body.classList.contains("ll-kidband")) hootFig.style.display = "none";
+            else {
+              hootFig.style.display = "";
+              hootFig.style.left = focus.x + "%";
+              hootFig.style.top = focus.y + "%";
+              placeAvoid(hootFig, focus.x, focus.y);
+            }
           }
           /* banner + guide */
           var count = document.getElementById("rm-count");
-          if(count) count.textContent = "⭐ " + j.doneCount + " OF " + TOTAL + " STOPS DONE";
+          var days = daysOf(id);
+          var dayNow = 0;
+          for(var ddi = 0; ddi < days.length; ddi++){ if(j.next === -1 || j.next >= days[ddi].from) dayNow = ddi; }
+          if(count){
+            var starWord = j.doneCount === 1 ? "star" : "stars";
+            count.textContent = j.doneCount ? ("⭐ " + j.doneCount + " " + starWord + " so far") : "⭐ No stars yet";
+          }
+          var strip = document.getElementById("rm-daystrip");
+          if(strip){
+            strip.innerHTML = days.map(function(day, di){
+              var end = di + 1 < days.length ? days[di + 1].from : TOTAL;
+              var done = true;
+              for(var si = day.from; si < end; si++){ if(!j.dones[si]) done = false; }
+              return '<span class="rm-daydot' + (done ? " done" : "") + (di === dayNow ? " now" : "") + '" title="' + day.name + '">' + (di + 1) + "</span>";
+            }).join("") + '<b class="rm-daynow">' + days[dayNow].name + "</b>";
+          }
           var sub = document.getElementById("rm-head-sub");
           if(sub) sub.textContent = P
             ? "Tap a picture to play. Follow the path to the Star Castle."
@@ -11765,12 +11799,12 @@
             if(gsub) gsub.textContent = "Profile A and Profile B each have their own path, their own token and their own stars.";
             if(playBtn) playBtn.textContent = "👇 First — pick who's playing!";
           } else if(j.next === -1){
-            if(say) say.textContent = "🎉 " + P.name + ", you did it — EVERY stop is gold and the Star Castle is yours!";
+            if(say) say.textContent = "🎉 You did it — every stop is gold and the Star Castle is yours!";
             if(gsub) gsub.textContent = "The whole adventure, finished! Tap any gold stop to play it again, any time.";
             if(playBtn) playBtn.textContent = "🏰 Visit the Star Castle!";
           } else {
             var ns = STOPS[j.next];
-            if(say) say.textContent = "Next stop, " + P.name + ": " + stopFullName(ns) + "!";
+            if(say) say.textContent = "Next stop: " + stopLabel(ns) + "!";
             if(gsub) gsub.textContent = ns.zone
               ? "Hoot is waiting for you at " + ns.zone + " — the glowing stop on the path. Tap it, or press Play!"
               : "It's the glowing stop on the path — tap it, or press Play and Hoot will take you straight there!";
