@@ -687,7 +687,7 @@
         if(boostCtx && !voiceA.__boosted){
           var voiceSrc = boostCtx.createMediaElementSource(voiceA);
           var voiceGain = boostCtx.createGain();
-          voiceGain.gain.value = 1.55;
+          voiceGain.gain.value = 1.2;
           voiceSrc.connect(voiceGain);
           voiceGain.connect(boostCtx.destination);
           voiceA.__boosted = true;
