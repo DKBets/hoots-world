@@ -11,6 +11,7 @@ window.__HOOT_SELF_COACH__=true;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>Safari Jeep Photo Adventure</title>
+<link rel="icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -84,6 +85,15 @@ window.__HOOT_SELF_COACH__=true;
   #starPill.pop{ animation:pillPop .46s cubic-bezier(.34,1.85,.5,1); }
   @keyframes pillPop{ 0%{ transform:scale(1); } 50%{ transform:scale(1.22) rotate(-4deg); } 100%{ transform:scale(1); } }
 
+  #playHomeBtn{
+    width:66px; height:66px; min-width:64px; min-height:64px;
+    border-radius:50%; border:4px solid #fffdf5;
+    background:linear-gradient(180deg,#fffef8,#fef0c0);
+    font-size:28px; cursor:pointer;
+    box-shadow:0 6px 0 var(--outline);
+  }
+  .win-message{ margin:0 0 12px; font-size:26px; font-weight:800; color:var(--ink); }
+  .want-lab{ font-size:22px; }
   #soundBtn{
     width:66px; height:66px; min-width:64px; min-height:64px;
     border-radius:50%;
@@ -318,6 +328,70 @@ window.__HOOT_SELF_COACH__=true;
     display:inline-flex; align-items:center; justify-content:center; gap:10px;
   }
   .big-play:active{ transform:translateY(3px) scale(.96); box-shadow:0 3px 0 var(--outline); }
+  #winHomeBtn{
+    min-height:68px; min-width:150px; border:4.5px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg,#7ec8ff,#2563eb); color:#fff;
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:22px; padding:12px 24px; cursor:pointer;
+    box-shadow:0 7px 0 var(--outline);
+  }
+  #startOverlay{
+    position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+    background:rgba(46,24,6,.5); padding:16px;
+  }
+  #startOverlay[hidden]{ display:none !important; }
+  #startCard{
+    width:min(92vw,460px); background:linear-gradient(180deg,#fffdf4,#fef1d0);
+    border:6px solid var(--outline); border-radius:34px; padding:20px 16px 18px; text-align:center;
+    box-shadow:0 14px 0 var(--outline);
+  }
+  #playBtn{
+    min-width:230px; min-height:84px; margin-top:8px; border-radius:999px; border:4.5px solid var(--outline);
+    background:linear-gradient(180deg,#4ade80,#16a34a); color:#fff;
+    font-family:"Fredoka",sans-serif; font-size:30px; font-weight:800; cursor:pointer;
+    box-shadow:0 7px 0 var(--outline);
+  }
+  .stage-row{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .stage-btn{
+    min-width:74px; min-height:74px; border-radius:20px; border:4px solid var(--outline); background:#fff7d6;
+    font-family:"Fredoka",sans-serif; font-size:13px; font-weight:800; color:var(--ink); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .stage-btn.on{ background:linear-gradient(180deg,#ffe473,#ffc93c); }
+  #wantedSafari{
+    position:absolute; left:50%; top:max(78px, calc(env(safe-area-inset-top) + 72px));
+    transform:translateX(-50%); z-index:12; min-height:64px; min-width:88px;
+    display:none; align-items:center; justify-content:center;
+    background:#fffdf6; border:4px solid #fff; border-radius:22px; padding:4px 10px;
+    box-shadow:0 5px 0 var(--outline);
+  }
+  #wantedSafari.show{ display:flex; }
+  #wantedSafari svg{ width:56px; height:56px; }
+  .album-card{ max-width:560px; }
+  .album-stars{ font-size:46px; }
+  @media (orientation: landscape) and (max-height: 430px){
+    #winOverlay{ padding:6px; align-items:center; }
+    .album-card{
+      width:min(96vw, 760px); max-width:760px;
+      max-height:calc(100dvh - 12px);
+      overflow:hidden;
+      padding:8px 12px 10px;
+      border-radius:22px;
+      display:flex; flex-direction:column;
+    }
+    .album-header{ margin-bottom:2px; }
+    .album-stars{ font-size:22px; }
+    .win-message{ font-size:18px; margin:0 0 6px; }
+    .album-grid, .album-grid.four-grid{
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:6px; margin:0 auto 8px; max-width:520px; width:100%;
+    }
+    .album-grid.four-grid{ grid-template-columns:repeat(4, minmax(0, 1fr)); max-width:560px; }
+    .win-polaroid{ padding:4px 4px 6px; border-radius:12px; }
+    .win-polaroid .pic-box{ aspect-ratio:auto; height:58px; }
+    .win-polaroid .spk-badge{ width:18px; height:18px; font-size:10px; right:6px; bottom:4px; }
+    .win-btns{ margin-top:auto; gap:10px; }
+    .big-play, #winHomeBtn{ min-height:64px !important; height:64px; min-width:148px; font-size:20px; padding:8px 16px; }
+  }
 
   /* ================= RESPONSIVE PORTRAIT (iPhone 390x844) ================= */
   @media (max-width: 720px){
@@ -379,6 +453,7 @@ window.__HOOT_SELF_COACH__=true;
     <div class="hud-right">
       <div id="starPill" aria-label="Photos earned">⭐ <span id="starCount">0</span></div>
       <button id="soundBtn" type="button" aria-label="Toggle sound">🔊</button>
+      <button id="playHomeBtn" type="button" aria-label="Home">🏠</button>
     </div>
   </div>
 
@@ -395,10 +470,21 @@ window.__HOOT_SELF_COACH__=true;
       <div class="album-header">
         <span class="album-stars" aria-hidden="true">⭐📸🦁⭐</span>
       </div>
+      <p id="winMessage" class="win-message">Your safari album is full!</p>
       <div id="winAlbumGrid" class="album-grid"></div>
       <div class="win-btns">
-        <button id="againBtn" class="big-play" type="button">▶ 🚙</button>
+        <button id="againBtn" class="big-play" type="button">▶ Play Again</button>
+        <button id="winHomeBtn" type="button">🏠 Home</button>
       </div>
+    </div>
+  </div>
+
+  <div id="wantedSafari" aria-label="Animal to photograph"></div>
+
+  <div id="startOverlay">
+    <div id="startCard">
+      <div style="font-size:64px;line-height:1">🦉</div>
+      <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
 </div>
@@ -413,7 +499,18 @@ window.__HOOT_SELF_COACH__=true;
         - Zane (default):    6 photos to fill the Safari Album
      ========================================================================= */
   var isKidB = /(^|[?&])kid=kidb(&|$)/.test(location.search);
-  var TARGET_PHOTOS = isKidB ? 4 : 6;
+  var STAGE = 2;
+  try{
+    var stageQ = parseInt(new URLSearchParams(location.search).get("stage") || "", 10);
+    if(stageQ >= 1 && stageQ <= 4) STAGE = stageQ;
+    else if(isKidB) STAGE = 1;
+    else STAGE = 2;
+  }catch(e){ if(isKidB) STAGE = 1; }
+  var TARGET_PHOTOS = STAGE === 1 ? 3 : (STAGE === 2 ? 4 : 6);
+  var FIND_NAMED = STAGE >= 3;
+  var started = false;
+  var pendingSnap = false;
+  var decoys = [];
 
   var ANIMALS = [
     {
@@ -623,9 +720,17 @@ window.__HOOT_SELF_COACH__=true;
     pumpVoice();
   });
 
+  var lastVoiceClip = "";
+  var lastVoiceAt = 0;
   function enqueueVoice(clip, interrupt){
     if(dead || !soundOn || !clip) return;
     if(clip.indexOf(".mp3") < 0) clip = clip + ".mp3";
+    var now = Date.now();
+    if(clip === lastVoiceClip && now - lastVoiceAt < 1800) return;
+    lastVoiceClip = clip;
+    lastVoiceAt = now;
+    if(interrupt && !voicePlaying) clearVoice(true);
+    else if(interrupt && voicePlaying) interrupt = false;
     if(interrupt) clearVoice(true);
     voiceQueue.push(clip);
     pumpVoice();
@@ -708,7 +813,7 @@ window.__HOOT_SELF_COACH__=true;
         filt.frequency.value = idx === 0 ? 2200 : 1550;
         filt.Q.value = 1.6;
         var g = c.createGain();
-        g.gain.setValueAtTime(idx === 0 ? 0.34 : 0.24, t + off);
+        g.gain.setValueAtTime(idx === 0 ? 0.055 : 0.04, t + off);
         g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.045);
         src.connect(filt); filt.connect(g); g.connect(c.destination);
         src.start(t + off);
@@ -719,7 +824,7 @@ window.__HOOT_SELF_COACH__=true;
         var g = c.createGain();
         o.type = "triangle";
         o.frequency.setValueAtTime(freq, t + 0.09 + i * 0.045);
-        g.gain.setValueAtTime(0.11, t + 0.09 + i * 0.045);
+        g.gain.setValueAtTime(0.035, t + 0.09 + i * 0.045);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.36 + i * 0.045);
         o.connect(g); g.connect(c.destination);
         o.start(t + 0.09 + i * 0.045); o.stop(t + 0.40 + i * 0.045);
@@ -1087,7 +1192,7 @@ window.__HOOT_SELF_COACH__=true;
     activeAnimal = {
       id: nextMeta.id,
       meta: nextMeta,
-      x: W + 160,
+      x: Math.min(W - 36, W * 0.82),
       y: L.spotY,
       stage: "entering", /* "entering" | "spotlight" | "celebrating" | "exiting" */
       enterT: 0,
@@ -1098,6 +1203,34 @@ window.__HOOT_SELF_COACH__=true;
     };
     state.phase = "driving";
     state.targetSpeed = L.portrait ? 155 : 210;
+    decoys = [];
+    if(FIND_NAMED){
+      var others = ANIMALS.filter(function(a){ return a.id !== nextMeta.id; });
+      var decoyMeta = others[Math.floor(Math.random() * others.length)];
+      decoys.push({
+        id: decoyMeta.id,
+        meta: decoyMeta,
+        x: L.spotX - (STAGE >= 4 ? 150 : 130),
+        y: L.spotY,
+        stage: "spotlight",
+        hopT: 0,
+        blinkT: 2,
+        celebrateT: 0
+      });
+      if(STAGE >= 4 && others.length > 1){
+        var decoyMeta2 = others.filter(function(a){ return a.id !== decoyMeta.id; })[0];
+        decoys.push({
+          id: decoyMeta2.id, meta: decoyMeta2,
+          x: L.spotX + 140, y: L.spotY, stage: "spotlight",
+          hopT: 0, blinkT: 2.4, celebrateT: 0
+        });
+      }
+    }
+    var want = document.getElementById("wantedSafari");
+    if(want){
+      want.classList.add("show");
+      want.innerHTML = (ANIMAL_SVGS[nextMeta.id] || "") + '<span class="want-lab">📷</span>';
+    }
     syncHud();
   }
 
@@ -1126,7 +1259,7 @@ window.__HOOT_SELF_COACH__=true;
     activeAnimal.hopT = 1.0;
 
     state.flashAlpha = 0.94;
-    state.stars++;
+    state.stars = state.photos.length + 1;
     jeep.cheerT = 1.5;
     jeep.bounceT = 1.0;
 
@@ -1257,15 +1390,21 @@ window.__HOOT_SELF_COACH__=true;
     state.won = false;
     state.phase = "driving";
     state.photos = [];
+    state.stars = 0;
     state.queue = buildSafariOrder();
-    state.driveCooldown = isBoot ? 0.55 : 0.45;
+    state.driveCooldown = 0;
     state.idleTimer = 0;
     state.idleSpokenCount = 0;
     activeAnimal = null;
     flyingPolaroid = null;
+    pendingSnap = false;
+    decoys = [];
+    var wantClear = document.getElementById("wantedSafari");
+    if(wantClear){ wantClear.classList.remove("show"); wantClear.innerHTML = ""; }
     confetti.length = 0;
     winOverlay.hidden = true;
     buildAlbumBar();
+    spawnNextAnimal();
     syncHud();
     if(isBoot){
       speakSafariGuide("hoot-saf-welcome", "hoot-welcome", true);
@@ -1291,8 +1430,20 @@ window.__HOOT_SELF_COACH__=true;
     var L = getLayout();
 
     /* 1. Super-forgiving animal tap hitbox (>= 135px radius!) -> Snap Photo! */
+    if(FIND_NAMED && decoys.length){
+      for(var di = 0; di < decoys.length; di++){
+        if(Math.hypot(px - decoys[di].x, py - decoys[di].y) <= 90){
+          spawnSparkles(decoys[di].x, decoys[di].y, 10, "#fde047");
+          sfxCameraShutter();
+          speakSafariGuide("hoot-saf-look", "hoot-look-closely", false);
+          state.nudgePulse = 1.6;
+          return;
+        }
+      }
+    }
+
     if(activeAnimal && (activeAnimal.stage === "spotlight" || (activeAnimal.stage === "entering" && activeAnimal.x < W - 30))){
-      var hitR = Math.max(135, 155 * L.scale);
+      var hitR = Math.max(STAGE === 1 ? 170 : 135, 155 * L.scale);
       if(Math.hypot(px - activeAnimal.x, py - activeAnimal.y) <= hitR){
         snapCurrentAnimal(false);
         return;
@@ -1306,7 +1457,7 @@ window.__HOOT_SELF_COACH__=true;
     }
 
     /* 3. Riley age-2 generosity: tapping anywhere on the right half while animal is in spotlight snaps! */
-    if(activeAnimal && activeAnimal.stage === "spotlight" && px > W * 0.44){
+    if(!FIND_NAMED && activeAnimal && activeAnimal.stage === "spotlight" && px > W * 0.44){
       snapCurrentAnimal(false);
       return;
     }
@@ -1322,7 +1473,8 @@ window.__HOOT_SELF_COACH__=true;
     if(activeAnimal && (activeAnimal.stage === "spotlight" || activeAnimal.stage === "entering")){
       snapCurrentAnimal(false);
     } else {
-      /* Even while driving between animals, shutter gives playful flash & speeds up arrival! */
+      /* Queue the photo so a tap while driving still counts when the animal arrives. */
+      pendingSnap = true;
       state.flashAlpha = 0.55;
       sfxCameraShutter();
       state.driveCooldown = Math.min(state.driveCooldown, 0.15);
@@ -1359,6 +1511,45 @@ window.__HOOT_SELF_COACH__=true;
   againBtn.addEventListener("click", function(){
     unlockAudioOnce();
     startNewSafari(false);
+  });
+  document.getElementById("playHomeBtn").addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
+  });
+  document.getElementById("winHomeBtn").addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
+  });
+  function syncStageButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".stage-btn"), function(b){
+      b.classList.toggle("on", Number(b.getAttribute("data-stage")) === STAGE);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".stage-btn"), function(b){
+    b.addEventListener("click", function(){
+      STAGE = Number(b.getAttribute("data-stage")) || 2;
+      TARGET_PHOTOS = STAGE === 1 ? 3 : (STAGE === 2 ? 4 : 6);
+      FIND_NAMED = STAGE >= 3;
+      syncStageButtons();
+      sfxCameraShutter();
+    });
+  });
+  document.getElementById("playBtn").addEventListener("click", function(){
+    unlockAudioOnce();
+    started = true;
+    document.getElementById("startOverlay").hidden = true;
+    startNewSafari(true);
+    requestAnimationFrame(render);
   });
 
   window.addEventListener("keydown", function(e){
@@ -1555,7 +1746,7 @@ window.__HOOT_SELF_COACH__=true;
      8. ADORABLE ANIMATED SAVANNA ANIMALS + GOLDEN VIEWFINDER BRACKET
      ========================================================================= */
   function drawAnimalHabitat(a, L){
-    var s = L.scale;
+    var s = L.scale * (L.portrait ? 1.28 : 1.12);
     ctx.save();
     ctx.translate(a.x, a.y);
     ctx.scale(s, s);
@@ -1617,7 +1808,7 @@ window.__HOOT_SELF_COACH__=true;
   }
 
   function drawCuteAnimal(a, L){
-    var s = L.scale * 1.06;
+    var s = L.scale * (L.portrait ? 1.32 : 1.16);
     var hop = a.hopT > 0 ? Math.abs(Math.sin(a.hopT * Math.PI * 2)) * 28 : 0;
     var breathe = Math.sin(tAcc * 3.1) * 3.2;
     var blink = a.blinkT < 0.14;
@@ -2149,6 +2340,17 @@ window.__HOOT_SELF_COACH__=true;
     });
   }
 
+  var animalPhotoImages = {};
+  function animalPhotoImage(id){
+    if(animalPhotoImages[id]) return animalPhotoImages[id];
+    var svg = ANIMAL_SVGS[id];
+    if(!svg) return null;
+    if(svg.indexOf("xmlns=") < 0) svg = svg.replace("<svg ", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" ");
+    var img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    animalPhotoImages[id] = img;
+    return img;
+  }
   function drawFlyingPolaroid(){
     if(!flyingPolaroid) return;
     var fp = flyingPolaroid;
@@ -2182,9 +2384,10 @@ window.__HOOT_SELF_COACH__=true;
     ctx.fillStyle = picG;
     rrect(ctx, -44, -52, 88, 88, 6); ctx.fill();
 
-    /* Crisp mini star shimmer badge inside flying polaroid */
-    drawStar5(0, -8, 24, "#ffffff");
-    drawStar5(0, -8, 15, fp.animal.accent);
+    var photoImg = animalPhotoImage(fp.animal.id);
+    if(photoImg && photoImg.complete && photoImg.naturalWidth){
+      ctx.drawImage(photoImg, -40, -48, 80, 80);
+    }
     ctx.restore();
   }
 
@@ -2194,7 +2397,20 @@ window.__HOOT_SELF_COACH__=true;
   var lastTime = performance.now();
 
   function update(dt){
+    if(!started){ tAcc += dt; return; }
     tAcc += dt;
+    if(!state.won){
+      if(voicePlaying && voiceEl.paused){ voicePlaying = false; pumpVoice(); }
+      if(!voicePlaying && !voiceQueue.length){
+        state.quietT = (state.quietT || 0) + dt;
+        if(state.quietT > 1.3){
+          state.quietT = 0;
+          speakSafariGuide("hoot-saf-look", "hoot-tap-big-btn", false);
+        }
+      } else {
+        state.quietT = 0;
+      }
+    }
     var L = getLayout();
 
     /* Smooth speed transitions (cruising -> gentle stop at animal -> cruising) */
@@ -2233,6 +2449,9 @@ window.__HOOT_SELF_COACH__=true;
       state.driveCooldown -= dt;
       if(state.driveCooldown <= 0){
         spawnNextAnimal();
+        if(activeAnimal && !voicePlaying){
+          speakSafariGuide("hoot-saf-look", "hoot-tap-big-btn", false);
+        }
       }
     }
 
@@ -2253,6 +2472,10 @@ window.__HOOT_SELF_COACH__=true;
           state.targetSpeed = 0; /* Gently pause jeep so Riley age 2 never misses a shot! */
           state.idleTimer = 0;
           syncHud();
+          if(pendingSnap){
+            pendingSnap = false;
+            snapCurrentAnimal(false);
+          }
           if(!activeAnimal.spotlightSpoken){
             activeAnimal.spotlightSpoken = true;
             if(state.photos.length === 0){
@@ -2263,7 +2486,7 @@ window.__HOOT_SELF_COACH__=true;
                 }
               }, 900);
             } else {
-              sfxAnimal(activeAnimal.id);
+              speakSafariGuide(activeAnimal.meta.clip, activeAnimal.meta.fallback, false);
             }
           }
         } else {
@@ -2280,8 +2503,8 @@ window.__HOOT_SELF_COACH__=true;
 
         /* Gentle Idle Reminder so a toddler is never stuck */
         state.idleTimer += dt;
-        var threshold = state.idleSpokenCount === 0 ? 8.5 : 14.0;
-        if(state.idleTimer >= threshold){
+        var threshold = state.idleSpokenCount === 0 ? 3.2 : 7.0;
+        if(state.idleSpokenCount < 2 && state.idleTimer >= threshold){
           state.idleTimer = 0;
           state.idleSpokenCount++;
           state.nudgePulse = 1.6;
@@ -2307,7 +2530,7 @@ window.__HOOT_SELF_COACH__=true;
         activeAnimal.x -= Math.max(state.speed, 160) * 1.15 * dt;
         if(activeAnimal.x < -170){
           activeAnimal = null;
-          state.driveCooldown = 0.65;
+          state.driveCooldown = 0.15;
         }
       }
     }
@@ -2387,6 +2610,7 @@ window.__HOOT_SELF_COACH__=true;
     /* 4. Active Savanna Animal Habitat + Cute Animated Animal + Golden Viewfinder */
     if(activeAnimal){
       drawAnimalHabitat(activeAnimal, L);
+      decoys.forEach(function(d){ drawCuteAnimal(d, L); });
       drawCuteAnimal(activeAnimal, L);
       drawGoldenViewfinder(activeAnimal, L);
     }
@@ -2479,7 +2703,10 @@ window.__HOOT_SELF_COACH__=true;
       scrollX: Math.round(state.scrollX * 10) / 10,
       stars: state.stars,
       honks: state.honks,
-      won: state.won
+      won: state.won,
+      winShown: !winOverlay.hidden,
+      stage: STAGE,
+      started: started
     };
   }
 
@@ -2498,7 +2725,8 @@ window.__HOOT_SELF_COACH__=true;
     }
   };
 
-  startNewSafari(true);
+  syncStageButtons();
+  resize();
   requestAnimationFrame(render);
 })();
 </script>

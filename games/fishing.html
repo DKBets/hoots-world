@@ -12,6 +12,7 @@ window.__HOOT_SELF_COACH__=true;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>Letter Fishing</title>
+<link rel="icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -138,8 +139,8 @@ window.__HOOT_SELF_COACH__=true;
   .cloud-btn svg{ width:100%; height:100%; display:block; transition:transform .24s cubic-bezier(.34,1.8,.5,1); }
   .cloud-btn.puff svg{ transform:scale(1.24,1.34); }
   @keyframes cloudFloat{
-    from{ transform:translateX(-140px); }
-    to{ transform:translateX(112vw); }
+    from{ transform:translateX(8px); }
+    to{ transform:translateX(calc(100vw - 140px)); }
   }
 
   /* ================= TOP HUD (ZERO TEXT CLUTTER, >=64px) ================= */
@@ -847,6 +848,39 @@ window.__HOOT_SELF_COACH__=true;
     transition:transform .12s;
   }
   #againBtn:active, .win-btn:active{ transform:translateY(4px) scale(.96); }
+  .win-message{ margin:6px 8px 8px; font-size:26px; font-weight:800; color:var(--ink); }
+  #winHomeBtn{
+    min-width:150px; min-height:74px; padding:0 22px; border-radius:999px; border:4px solid #fff;
+    background:linear-gradient(180deg,#7ec8ff,#3b82f6); color:#fff;
+    font-family:"Fredoka",sans-serif; font-size:24px; font-weight:800; cursor:pointer;
+    box-shadow:0 7px 0 #1d4ed8;
+  }
+  .hud-lab{ display:block; font-size:11px; font-weight:800; line-height:1; }
+  .hud-pill{ flex-direction:column; height:auto; min-height:64px; }
+  #startOverlay{
+    position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
+    background:rgba(8,40,70,.46); padding:16px;
+  }
+  #startOverlay[hidden]{ display:none !important; }
+  #startCard{
+    width:min(92vw,460px); background:var(--cream); border:6px solid #fff; border-radius:36px;
+    padding:20px 16px 18px; text-align:center; box-shadow:0 14px 0 rgba(16,64,104,.24);
+  }
+  #playBtn{
+    min-width:230px; min-height:84px; margin-top:8px; border-radius:999px; border:4px solid #fff;
+    background:linear-gradient(180deg,#6ce078,#40b84f); color:#fff;
+    font-family:"Fredoka",sans-serif; font-size:30px; font-weight:800; cursor:pointer;
+    box-shadow:0 7px 0 #268432;
+  }
+  .stage-row{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .stage-btn{
+    min-width:74px; min-height:74px; border-radius:20px; border:4px solid #fff; background:#fff7d6;
+    font-family:"Fredoka",sans-serif; font-size:13px; font-weight:800; color:var(--ink); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .stage-btn.on{ background:linear-gradient(180deg,#ffe473,#ffc93c); }
+  .reed-btn{ left:4px !important; }
+  .reed-btn[style*="right"]{ right:4px !important; left:auto !important; }
 
   /* ================= PARTICLES, RIPPLES, FLYING FISH ================= */
   .ripple{
@@ -986,6 +1020,7 @@ window.__HOOT_SELF_COACH__=true;
       <button class="hud-pill mode-btn active" id="modeQuestBtn" type="button" aria-label="Letter Quest Mode" aria-pressed="true">🎣</button>
       <button class="hud-pill mode-btn" id="modeFreeBtn" type="button" aria-label="Free Fishing Mode" aria-pressed="false">🐠</button>
       <button class="hud-pill hud-round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="hud-lab">Home</span></button>
     </div>
     <div id="starBank" aria-label="Stars collected">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -1204,8 +1239,8 @@ window.__HOOT_SELF_COACH__=true;
         </div>
       </div>
       <div id="catchBtns">
-        <button class="catch-act" id="catchHearBtn" type="button" aria-label="Hear letter again">🔊</button>
-        <button class="catch-act" id="catchNextBtn" type="button" aria-label="Next fish">▶</button>
+        <button class="catch-act" id="catchHearBtn" type="button" aria-label="Hear letter again">🔊 Hear</button>
+        <button class="catch-act" id="catchNextBtn" type="button" aria-label="Next fish">▶ Next</button>
       </div>
     </div>
   </div>
@@ -1215,10 +1250,19 @@ window.__HOOT_SELF_COACH__=true;
     <div id="winCard" role="dialog" aria-modal="true" aria-label="You caught all 5 letter fish!">
       <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
       <div id="winTrophy" aria-hidden="true">🎣🌟</div>
+      <p id="winMessage" class="win-message">You caught every letter fish!</p>
       <div id="winChips"></div>
       <div class="win-btns">
-        <button id="againBtn" type="button" aria-label="Play Again">↻ ▶</button>
+        <button id="againBtn" type="button" aria-label="Play Again">▶ Play Again</button>
+        <button id="winHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       </div>
+    </div>
+  </div>
+
+  <div id="startOverlay">
+    <div id="startCard">
+      <div style="font-size:64px;line-height:1">🦉</div>
+      <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
 </div>
@@ -1274,10 +1318,10 @@ window.__HOOT_SELF_COACH__=true;
         .filter(function(x){return x!==W && all.indexOf(x)>-1;})).slice(0,2);
       var rest=shuffle(all.filter(function(x){return x!==W && ln.indexOf(x)<0;}));
       var out=(all.indexOf(W)>-1?[W]:[]).concat(ln);
-      while(out.length<5) out.push(rest.shift());
+      while(out.length<Math.max(5, GOAL)) out.push(rest.shift());
       return out;
     }catch(e){
-      return shuffle(all.slice()).slice(0,5);
+      return shuffle(all.slice()).slice(0, Math.max(5, GOAL));
     }
   }
 
@@ -1290,9 +1334,25 @@ window.__HOOT_SELF_COACH__=true;
       return !!(window.parent && window.parent.__llNameKey && window.parent.__llNameKey()==="kidb");
     }catch(e){ return urlKid==="kidb"; }
   }
-  var RILEY_MODE=isKidB();
-  var GOAL=RILEY_MODE?3:5;
-  var REEL_CLICKS=RILEY_MODE?2:3;
+  var STAGE=2;
+  try{
+    var stageQ=parseInt(new URLSearchParams(window.location.search).get("stage")||"",10);
+    if(stageQ>=1 && stageQ<=4) STAGE=stageQ;
+    else if(isKidB()) STAGE=1;
+    else STAGE=2;
+  }catch(e){ if(isKidB()) STAGE=1; }
+  var RILEY_MODE=STAGE===1 || isKidB();
+  function applyFishStage(){
+    RILEY_MODE = STAGE===1;
+    GOAL = STAGE===1 ? 3 : (STAGE===2 ? 4 : (STAGE===3 ? 5 : 6));
+    REEL_CLICKS = STAGE===1 ? 1 : (STAGE===2 ? 2 : 3);
+  }
+  var GOAL=4;
+  var REEL_CLICKS=2;
+  applyFishStage();
+  var started=false;
+  var winsAtStage=0;
+  var freeGoal=5;
   var PRAISE_CLIPS=["hoot-great-job.mp3","hoot-amazing.mp3","hoot-star.mp3","hoot-great-thinking.mp3","hoot-yay-2.mp3","hoot-super.mp3"];
   var WRONG_CLIPS=["hoot-try-again.mp3","hoot-look-closely.mp3","hoot-almost.mp3"];
 
@@ -1502,6 +1562,10 @@ window.__HOOT_SELF_COACH__=true;
   function speakCatchPhonics(L,golden){
     var low=L.toLowerCase();
     var teachFile=pickClip("hoot-fish-says-"+low, ("ABCDE".indexOf(L)>-1?"fish-teach-"+low+".mp3":"call-letter-"+low+".mp3"));
+    if(STAGE>=3){
+      var soundClip="phonics-"+low;
+      if(hasClip(soundClip)) teachFile=soundClip+".mp3";
+    }
     var praiseFile=golden?"hoot-amazing.mp3":PRAISE_CLIPS[praiseIdx%PRAISE_CLIPS.length];
     praiseIdx++;
     if(!hasClip(praiseFile.replace(".mp3",""))) praiseFile="hoot-great-job.mp3";
@@ -1615,20 +1679,45 @@ window.__HOOT_SELF_COACH__=true;
   /* ================= FISH SPAWNING & LANES ================= */
   function getSwimSlots(){
     var portrait=window.innerWidth<620;
+    var short=window.innerHeight<500;
+    if(short){
+      return [
+        {x:28, y:34, flip:false},
+        {x:52, y:30, flip:true},
+        {x:74, y:36, flip:false},
+        {x:40, y:52, flip:true},
+        {x:66, y:54, flip:false}
+      ];
+    }
     if(portrait){
       return [
-        {x:26, y:36, flip:false},
-        {x:74, y:38, flip:true},
-        {x:52, y:52, flip:false},
-        {x:76, y:64, flip:true}
+        {x:26, y:34, flip:false},
+        {x:72, y:32, flip:true},
+        {x:48, y:48, flip:false},
+        {x:74, y:58, flip:true},
+        {x:28, y:60, flip:false}
       ];
     }
     return [
-      {x:32, y:37, flip:false},
-      {x:64, y:35, flip:true},
-      {x:49, y:56, flip:false},
-      {x:79, y:53, flip:true}
+      {x:30, y:34, flip:false},
+      {x:58, y:32, flip:true},
+      {x:78, y:38, flip:false},
+      {x:42, y:54, flip:true},
+      {x:70, y:56, flip:false}
     ];
+  }
+  function slotTaken(slot){
+    var fish=fishLayer.querySelectorAll(".fish-btn");
+    for(var i=0;i<fish.length;i++){
+      var x=parseFloat(fish[i].style.left), y=parseFloat(fish[i].style.top);
+      if(Math.hypot(x-slot.x, y-slot.y)<16) return true;
+    }
+    return false;
+  }
+  function freeSlot(){
+    var slots=shuffle(getSwimSlots().slice());
+    for(var i=0;i<slots.length;i++){ if(!slotTaken(slots[i])) return slots[i]; }
+    return slots[0];
   }
 
   function createFishBtn(L,golden,slot){
@@ -1834,7 +1923,7 @@ window.__HOOT_SELF_COACH__=true;
       pool=pool.concat(extra);
     }
     shuffle(pool);
-    var distractCount=RILEY_MODE?1:2;
+    var distractCount=STAGE===1?1:(STAGE>=4?3:2);
     var wave=shuffle([targetLetter].concat(pool.slice(0,distractCount)));
     var goldenLetter=(Math.random()<0.34) ? targetLetter : null;
     renderFishWave(wave, goldenLetter);
@@ -1850,7 +1939,7 @@ window.__HOOT_SELF_COACH__=true;
     targetEmoji.textContent="✨";
     wantedBuoy.style.display="none";
     var pool=shuffle(Object.keys(DATA));
-    var wave=pool.slice(0, RILEY_MODE?3:4);
+    var wave=pool.slice(0, STAGE===1?2:(STAGE>=4?5:3));
     var goldenLetter=Math.random()<0.35 ? wave[0] : null;
     renderFishWave(wave, goldenLetter);
     updateHUD();
@@ -1924,8 +2013,7 @@ window.__HOOT_SELF_COACH__=true;
         if(!pool.length) return;
         var nextL=pool[Math.floor(Math.random()*pool.length)];
         presentLetters.push(nextL);
-        var slots=getSwimSlots();
-        var pick=slots[Math.floor(Math.random()*slots.length)];
+        var pick=freeSlot();
         fishLayer.appendChild(createFishBtn(nextL,false,pick));
       }, 540);
       armIdle();
@@ -2088,6 +2176,10 @@ window.__HOOT_SELF_COACH__=true;
     teachGen++;
     catchModal.hidden=true;
     if(mode==="free"){
+      if(caught.length>=freeGoal){
+        showWin();
+        return;
+      }
       state="aim";
       presentFreeWave();
       return;
@@ -2135,12 +2227,14 @@ window.__HOOT_SELF_COACH__=true;
     });
     var st=winStars.children;
     for(var i=0;i<st.length;i++){
-      st[i].classList.remove("lit");
-      (function(el,ms){ setTimeout(function(){ el.classList.add("lit"); },ms); })(st[i], 180+i*150);
+      st[i].classList.add("lit");
     }
+    var fishMsg=document.getElementById("winMessage");
+    if(fishMsg) fishMsg.textContent = mode==="free" ? "You filled the bucket with 5 fish!" : "You caught every letter fish!";
     clearVoice(true);
     enqueue(pickClip("hoot-fish-win", "hoot-win-yay.mp3"),"win","",null);
     winOverlay.hidden=false;
+    winsAtStage++;
     spawnConfetti(42);
     goldenSfx();
   }
@@ -2218,6 +2312,47 @@ window.__HOOT_SELF_COACH__=true;
     audio(); starSfx();
     startNewRound(false);
   });
+  $("playHomeBtn").addEventListener("click",function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href="index.html";
+  });
+  $("winHomeBtn").addEventListener("click",function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href="index.html";
+  });
+  function syncStageButtons(){
+    document.querySelectorAll(".stage-btn").forEach(function(b){
+      b.classList.toggle("on", Number(b.getAttribute("data-stage"))===STAGE);
+    });
+  }
+  document.querySelectorAll(".stage-btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      STAGE=Number(b.getAttribute("data-stage"))||2;
+      applyFishStage();
+      progressDotsEl.innerHTML=Array(GOAL+1).join("<i></i>");
+      dots=progressDotsEl.children;
+      reelStepsEl.innerHTML=Array(REEL_CLICKS+1).join("<i></i>");
+      reelDots=reelStepsEl.children;
+      syncStageButtons();
+      plipSfx();
+    });
+  });
+  $("playBtn").addEventListener("click",function(){
+    unlockAudioOnce(); audio(); plipSfx();
+    started=true;
+    $("startOverlay").hidden=true;
+    startNewRound(false, true);
+  });
 
   /* Living pond critters */
   $("sunBtn").addEventListener("click",function(){
@@ -2262,15 +2397,17 @@ window.__HOOT_SELF_COACH__=true;
   window.addEventListener("pagehide",function(){ dead=true; clearIdle(); clearVoice(true); });
   document.addEventListener("visibilitychange",function(){ if(document.hidden) clearVoice(false); });
 
-  /* ================= BOOT RIGHT INTO THE POND ================= */
-  startNewRound(false, true);
+  syncStageButtons();
 
   /* Snapshot API for automated verification */
   window.__fishingGame={
     snapshot:function(){
+      var pos=[].map.call(fishLayer.querySelectorAll(".fish-btn"), function(b){
+        return {letter:b.dataset.letter, x:parseFloat(b.style.left), y:parseFloat(b.style.top)};
+      });
       return {
-        state:state, mode:mode, target:targetLetter, stars:stars, bonus:bonusStars,
-        caught:caught.slice(), presented:presentLetters.slice(), reelStep:reelStep,
+        state:state, mode:mode, target:targetLetter, stars:stars, bonus:bonusStars, stage:STAGE, started:started,
+        caught:caught.slice(), presented:presentLetters.slice(), reelStep:reelStep, fish:pos,
         winShown:!winOverlay.hidden, catchShown:!catchModal.hidden,
         voicePlaying:vPlaying, voiceQueue:vQueue.map(function(q){ return q.file; })
       };

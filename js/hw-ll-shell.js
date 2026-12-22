@@ -67,7 +67,6 @@ var HW_THUMBS = {
     { key: "splash", title: "Thunder Weather Machine", cat: "Weather", emo: "⛈️", color: "#0096C7" },
     { key: "shapes", title: "Fireworks Night", cat: "Fireworks", emo: "🎆", color: "#7209B7" },
     { key: "feed", title: "Feed Hoot", cat: "Play", emo: "😋", color: "#E0457B" },
-    { key: "peek", title: "Peekaboo Forest", cat: "Play", emo: "🌳", color: "#3A56D4" },
     { key: "find", title: "Find It!", cat: "Looking", emo: "🔎", color: "#0B8A5F" },
     { key: "friends", title: "Animal Friends", cat: "Animals", emo: "🐾", color: "#F5A623" },
     { key: "memory", title: "Memory Match Meadow", cat: "Memory", emo: "🌸", color: "#E0457B" },
@@ -1513,7 +1512,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     { id:"worlds",  emo:"🌟", label:"Big Worlds",        keys:["construction","carwash","safari","treehouse","sub","icecream","dino","train","pizza","rocket","twinkle","real","splash","shapes"] },
     { id:"learn",   emo:"🔤", label:"ABC, 123 & Puzzles",keys:["balloon","fishing","bubblepop","memory","find"] },
     { id:"create",  emo:"🎨", label:"Music, Art & Magic",keys:["paint","piano","band","dance","dress","magic"] },
-    { id:"animals", emo:"🐾", label:"Animals & Friends", keys:["feed","animals","peek","friends"] }
+    { id:"animals", emo:"🐾", label:"Animals & Friends", keys:["feed","animals","friends"] }
   ];
   var gameLibCat = "all";
   var gameLibView = "flick"; /* "flick" | "grid" */
@@ -2953,6 +2952,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
   }
 
   function openGame(key) {
+    if (key === "peek") key = "find";
     var g = GAMES.filter(function (x) { return x.key === key; })[0];
     state.gameOpen = { title: g ? g.title : key, t0: Date.now() };
     var keepToday = !!window.__hwFromTodayPath;
@@ -4445,7 +4445,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       game("paint", "Quiet drawing — no timers, no rushing");
       game("splash", "Gentle colours at your own pace");
       game("memory", "Slow looking and remembering");
-      game("peek", "A soft, gentle hide-and-seek");
+      game("find", "A soft, gentle hide-and-seek in Find It");
       lessonsMatching(/sort|colour|color|pattern|feelings|shape/i, "Quiet and focused", 2);
       actsWhere(function (g) { return g.place !== "outdoor"; }, "A calm hands-on activity", 2);
       pad("A gentle pick from the path");
@@ -4454,8 +4454,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       var shortPool = isTeenBand(band) ? pool.filter(function (l) { return l.path === "creator"; }).concat(pool.filter(function (l) { return l.path !== "creator"; })) : pool;
       var freshShort = shortPool.filter(function (l) { return !lessonDone(l.title); });
       (freshShort.length ? freshShort : shortPool).slice(0, 2).forEach(function (l) { lesson(l, isTeenBand(band) ? "A short lesson — just a few minutes" : "One short lesson — just a few minutes"); });
-      game("find", "One quick looking round");
-      game("peek", "A quick round of hide-and-seek");
+      game("find", "One quick looking round, including Peekaboo");
       game("feed", "A quick, silly round");
       game("piano", "One quick tune");
       game("band", "One quick rhythm round");
