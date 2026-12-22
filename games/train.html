@@ -913,9 +913,12 @@
     flex-direction:column;
     gap:1px;
   }
-  .ctrl-lbl{
-    font-size:12px; font-weight:700; line-height:1; color:inherit;
+  .ctrl-lbl, .mode-txt, .done-lbl, .preset-pill span:not(.p-ico), .t-lbl, .cab-txt{
+    position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
   }
+  .mode-ico{ font-size:32px; line-height:1; }
+  .ctrl-btn svg, .speed-btn svg, #whistleBtn svg{ width:40px; height:40px; }
+  body.stage-1 #btnModeBuild{ display:none; }
   #whistleBtn .ctrl-lbl{ color:#4d2c03; }
   #homeBtn{
     min-width:170px; min-height:68px;
@@ -927,7 +930,7 @@
     z-index:12; pointer-events:none;
     background:#fffaf0; border:4px solid #6b3e18; border-radius:22px;
     padding:8px 16px; font-weight:700; font-size:18px; color:#2c1d11;
-    box-shadow:0 5px 0 #6b3e18; white-space:nowrap;
+    box-shadow:0 5px 0 #6b3e18; white-space:normal; max-width:min(86vw, 560px); text-align:center; line-height:1.2;
   }
   body.stage-1 #btnCabView{ display:none !important; }
   @media (max-height:500px){
@@ -953,7 +956,7 @@
 </div>
 <div id="stage">
   <canvas id="worldCanvas" aria-label="Wooden Train Track Builder and Railway Meadow"></canvas>
-  <div id="trainPrompt" aria-live="polite"><span aria-hidden="true">🚂</span> Drive the train!</div>
+  <div id="trainPrompt" aria-live="polite"><span aria-hidden="true">🚂</span> All aboard. Blow the whistle, change speed, or tap cab view to ride inside.</div>
 
   <!-- Top Tactile Wooden HUD -->
   <div id="hud">
@@ -1320,6 +1323,17 @@
     }catch(e){}
   }
 
+  var trainBedOn = false;
+  function startTrainBed(){
+    if(trainBedOn || !actx || state.muted) return;
+    trainBedOn = true;
+    try{
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = 174;
+      g.gain.value = 0.05;
+      o.connect(g); g.connect(actx.destination); o.start();
+    }catch(e){}
+  }
   function ensureAudio(){
     if(state.muted) return null;
     if(!actx){
@@ -1330,6 +1344,7 @@
     if(actx.state === "suspended"){
       try{ actx.resume(); }catch(e){}
     }
+    startTrainBed();
     if(!noiseBuf && actx){
       var len = Math.floor(actx.sampleRate * 0.6);
       noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
@@ -2716,7 +2731,7 @@
         y: y + (Math.random() - 0.5) * (big ? 12 : 4),
         vx: (Math.random() - 0.5) * (big ? 44 : 18),
         vy: -(big ? 38 + Math.random() * 42 : 18 + Math.random() * 20),
-        r: (big ? 11 + Math.random() * 10 : 6 + Math.random() * 5) * play.scale,
+        r: (big ? 7 + Math.random() * 5 : 3.5 + Math.random() * 2.5) * play.scale,
         life: 0,
         maxLife: big ? 1.15 + Math.random() * 0.45 : 0.8 + Math.random() * 0.35
       });
@@ -3957,10 +3972,11 @@
   }
 
   function drawSteamAndParticles(){
+    steamPuffs.length = 0;
     steamPuffs.forEach(function(p){
       var f = p.life / p.maxLife;
-      var alpha = Math.max(0, (1 - f) * 0.92);
-      var rad = p.r * (0.75 + f * 1.15);
+      var alpha = Math.max(0, (1 - f) * 0.38);
+      var rad = p.r * (0.45 + f * 0.55);
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.fillStyle = "#ffffff";
@@ -5163,7 +5179,7 @@
     spawnSparkles(play.cx, play.cy, ["#ffd43b", "#69db7c", "#74c0fc", "#ffffff"], 18, "star");
     playTrainGuide("hoot-trn-drive", "hoot-yay-2", false);
     var drivePrompt = document.getElementById("trainPrompt");
-    if(drivePrompt) drivePrompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> Drive the train!";
+    if(drivePrompt) drivePrompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> All aboard. Blow the whistle, change speed, or tap cab view to ride inside.";
     idleReminded = false;
     armIdle();
   }
@@ -5178,7 +5194,7 @@
     playMarimbaNote(783.99, 0.06, 0.12);
     playTrainGuide("hoot-trn-build", "hoot-tap-big-btn", false);
     var buildPrompt = document.getElementById("trainPrompt");
-    if(buildPrompt) buildPrompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Build a track, then drive!";
+    if(buildPrompt) buildPrompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Tap the glowing spots to snap wooden tracks together, then tap drive.";
     idleReminded = false;
     armIdle();
   }
@@ -5689,7 +5705,7 @@
         steamAcc -= 1;
         spawnSteam(
           engineSample.x + Math.cos(engineSample.angle) * 17 * play.scale,
-          engineSample.y + Math.sin(engineSample.angle) * 17 * play.scale,
+          engineSample.y + Math.sin(engineSample.angle) * 17 * play.scale - 22 * play.scale,
           false
         );
       }
@@ -5881,10 +5897,10 @@
     var prompt = document.getElementById("trainPrompt");
     if(STAGE <= 1){
       enterDriveMode();
-      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> Drive the train!";
+      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> All aboard. Blow the whistle, change speed, or tap cab view to ride inside.";
     } else {
       speakCurrentModeGuide(true);
-      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Build a track, then drive!";
+      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Tap the glowing spots to snap wooden tracks together, then tap drive.";
     }
     armIdle();
   }

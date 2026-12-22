@@ -128,7 +128,8 @@ window.__HOOT_SELF_COACH__=true;
     position:absolute; left:50%; top:10px; transform:translateX(-50%);
     z-index:4; pointer-events:none; background:rgba(255,253,246,.92);
     border:3px solid #1b2c47; border-radius:16px; padding:4px 12px;
-    font-weight:700; font-size:18px; color:#1b2c47;
+    font-weight:700; font-size:16px; color:#1b2c47;
+    max-width:min(78%, 420px); text-align:center; line-height:1.2;
   }
   .studio-btn.round{ width:64px; padding:0; border-radius:50%; }
   .studio-btn.mode-btn.on{
@@ -682,38 +683,40 @@ window.__HOOT_SELF_COACH__=true;
     .sz-btn{ width:64px; height:64px; min-width:64px; min-height:64px; }
   }
 
-  /* Compact phone landscape: every colour and tool stays on screen in two full-width rows */
+  /* Compact phone landscape: canvas takes most of the screen, tools sit in a side dock */
   @media (orientation:landscape) and (max-height:519px){
     #stage{
-      display:flex;
-      flex-direction:column;
-      grid-template-columns:none;
-      padding:2px 6px 2px;
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) 348px;
+      grid-template-rows:auto auto minmax(0, 1fr);
+      padding:2px 4px 2px;
+      column-gap:6px;
     }
-    #topbar{ padding:2px 4px; gap:6px; }
-    #workspace{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; gap:4px; padding:0; }
-    #easelFrame{ min-height:0; flex:1 1 auto; padding:6px; border-radius:18px; }
+    #topbar{ grid-column:1; grid-row:1; padding:2px 4px; gap:4px; }
+    #subStrip{ grid-column:1; grid-row:2; padding:0 4px 2px; }
+    #workspace{ display:contents; }
+    #easelFrame{ grid-column:1; grid-row:3; min-height:0; height:100%; padding:4px; border-radius:16px; }
     #palette{
-      width:100%; height:auto; max-height:none;
-      overflow:visible; flex:0 0 auto;
-      padding:2px 4px; gap:2px; border-radius:16px;
+      grid-column:2; grid-row:1 / 4;
+      width:348px; height:100%; max-height:100%;
+      overflow:hidden; flex:0 0 348px;
+      padding:3px; gap:3px; border-radius:16px;
+      justify-content:flex-start;
     }
     #potsRow, #toolsRow{
-      display:flex; flex-wrap:nowrap; justify-content:center;
-      overflow:visible; gap:3px; padding:1px;
+      display:grid; grid-template-columns:repeat(5, 64px); justify-content:center;
+      overflow:visible; gap:2px; padding:0;
     }
     .pot, .tool-btn, .sz-btn,
     body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn{
       width:64px; height:64px; min-width:64px; min-height:64px;
     }
+    #sizeGroup{ display:none; }
     .pot.on{ transform:none; }
     #buntingSvg{ display:none; }
-    #starBank{ display:inline-flex; min-height:64px; padding:0 10px; }
+    #starBank{ display:inline-flex; min-height:64px; padding:0 8px; }
     .studio-btn{ min-width:64px; height:64px; }
-    #sizeGroup{ padding:2px 4px; gap:3px; }
     .sz-btn.on, .tool-btn.on, .pot.on{ transform:none; }
-    #subStrip{ padding:0 4px 2px; }
-    #easelFrame{ padding:4px; }
   }
 
   /* Compact Phone Portrait (390x844: ALL TARGETS >=64px, ZERO OVERLAP!) */
@@ -745,12 +748,22 @@ window.__HOOT_SELF_COACH__=true;
     .tool-btn{ min-width:64px; min-height:64px; height:64px; font-size:26px; border-radius:16px; }
     .sz-btn{ width:64px; height:64px; min-width:64px; min-height:64px; }
     #potsRow, #toolsRow{ flex-wrap:wrap; overflow:visible; justify-content:center; }
-    #workspace{ min-height:250px; }
-    #easelFrame{ min-height:250px; }
-    #palette{ gap:3px; padding:4px 6px; }
-    #potsRow, #toolsRow{ gap:4px; }
+    #buntingSvg{ display:none; }
+    #workspace{ flex:1 1 auto; min-height:0; padding:2px 6px 4px; gap:4px; }
+    #easelFrame{ flex:1 1 auto; min-height:0; padding:6px; }
+    #palette{ gap:3px; padding:3px 0; }
+    #potsRow{
+      display:grid; grid-template-columns:repeat(6, 64px);
+      justify-content:center; gap:1px; padding:0;
+    }
+    #toolsRow{ flex-wrap:wrap; justify-content:center; gap:4px; }
+    .pot, .tool-btn, body.stage-1 .pot, body.stage-1 .tool-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+    #sizeGroup{ display:none; }
     #paintDoneBtn{ min-width:72px; padding:0 8px; }
-    #paintPrompt{ left:8px; right:auto; transform:none; max-width:58%; font-size:15px; }
+    #paintPrompt{ left:8px; right:78px; transform:none; max-width:none; font-size:14px; }
+    #easelCorner{ top:auto; bottom:8px; right:8px; }
     #hootBuddy{ width:64px; height:64px; min-width:64px; min-height:64px; right:8px; bottom:8px; }
     .corner-pill{ width:64px; height:64px; min-width:64px; min-height:64px; font-size:26px; }
   }
@@ -786,7 +799,8 @@ window.__HOOT_SELF_COACH__=true;
     background:linear-gradient(180deg,#6ce078,#40b84f); color:#fff;
   }
   #paintHomeBtn{ background:linear-gradient(180deg,#38bdf8,#0284c7); }
-  .mode-word{ font-size:14px; }
+  .mode-word, .tool-lbl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .mode-btn, .tool-btn{ font-size:32px; }
   .studio-btn.mode-btn{ min-width:72px; padding:0 8px; flex-direction:column; gap:0; font-size:22px; }
   body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn{ width:72px; height:72px; min-width:72px; min-height:72px; }
   @media (orientation:landscape) and (max-height:519px){
@@ -800,6 +814,12 @@ window.__HOOT_SELF_COACH__=true;
   body.stage-1 [data-tool="glitter"],
   body.stage-1 [data-tool="spray"],
   body.stage-1 #mirrorBtn{ display:none; }
+  @media (max-width:540px){
+    body.stage-1 .pot, body.stage-1 .tool-btn, body.stage-1 .sz-btn,
+    .pot, .tool-btn{
+      width:64px; height:64px; min-width:64px; min-height:64px;
+    }
+  }
   #workspace{ min-height:96px; }
   #easelFrame{ min-height:96px; }
 </style>
@@ -867,7 +887,7 @@ window.__HOOT_SELF_COACH__=true;
         <canvas id="paintCanvas"></canvas>
         <canvas id="guideCanvas"></canvas>
         <canvas id="fxCanvas"></canvas>
-        <div id="paintPrompt" aria-live="polite">🎨 Paint with your finger!</div>
+        <div id="paintPrompt" aria-live="polite">🎨 Pick a bright color and paint with your finger.</div>
 
         <!-- Paper Day/Night + Gallery Peek -->
         <div id="easelCorner">
@@ -1069,7 +1089,19 @@ window.__HOOT_SELF_COACH__=true;
     if(!soundOn) return null;
     if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } }
     if(AC&&AC.state==="suspended") try{ AC.resume(); }catch(e){}
+    startPaintBed();
     return AC;
+  }
+  var paintBedOn=false;
+  function startPaintBed(){
+    if(paintBedOn || !AC || !soundOn) return;
+    paintBedOn=true;
+    try{
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type="sine"; o.frequency.value=220;
+      g.gain.value=0.05;
+      o.connect(g); g.connect(AC.destination); o.start();
+    }catch(e){}
   }
   function tone(f0,f1,dur,type,vol,delay){
     if(!soundOn) return;
@@ -1193,9 +1225,9 @@ window.__HOOT_SELF_COACH__=true;
   function setPaintPrompt(){
     var el=document.getElementById("paintPrompt");
     if(!el) return;
-    if(mode==="colour") el.textContent="🖍️ Fill the picture!";
-    else if(mode==="trace") el.textContent="✏️ Trace the " + (TRACE_SETS[traceKind][traceIdx] || "shape") + "!";
-    else el.textContent="🎨 Paint with your finger!";
+    if(mode==="colour") el.textContent="🖍️ Coloring Booktime. Tap inside the picture to fill it.";
+    else if(mode==="trace") el.textContent="✏️ Trace along the dotted line with your finger.";
+    else el.textContent="🎨 Pick a bright color and paint with your finger.";
   }
   function speakModeGuide(isBoot){
     setPaintPrompt();
@@ -1347,7 +1379,7 @@ window.__HOOT_SELF_COACH__=true;
 
   /* ================= BOLD STORYBOOK COLORING PAGES (CLEAN NON-OVERLAPPING LINES!) ================= */
   function drawColoringBook(id){
-    var cx=W/2, cy=H/2, u=Math.min(W/120, H/150);
+    var cx=W/2, cy=H/2, u=Math.min(W/86, H/112);
     gctx.save();
     gctx.strokeStyle=nightPaper?"#e2eeff":"#1b2c47";
     gctx.lineWidth=Math.max(4, u*1.45);
@@ -1511,7 +1543,12 @@ window.__HOOT_SELF_COACH__=true;
       gctx.lineWidth=6;
       gctx.setLineDash([14,12]);
       gctx.beginPath();
-      gctx.arc(W/2, H/2, Math.min(W,H)*0.22, 0, Math.PI*2);
+      if(STAGE===2){
+        var side=Math.min(W,H)*0.36;
+        gctx.rect(W/2-side/2, H/2-side/2, side, side);
+      } else {
+        gctx.arc(W/2, H/2, Math.min(W,H)*0.22, 0, Math.PI*2);
+      }
       gctx.stroke();
       gctx.restore();
     } else if(mode==="colour"){
@@ -2170,7 +2207,11 @@ window.__HOOT_SELF_COACH__=true;
     var gate=document.getElementById("tapGate");
     if(gate) gate.hidden=true;
     audio();
+    if(STAGE===3){ mode="trace"; traceKind="letters"; traceIdx=0; }
+    if(STAGE===4){ mode="trace"; traceKind="numbers"; traceIdx=0; }
+    document.querySelectorAll(".mode-btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mode")===mode); });
     speakModeGuide(true);
+    drawGuide();
     armIdle();
   }
   var tapGateBtn=document.getElementById("tapGateBtn");
