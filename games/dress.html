@@ -606,7 +606,7 @@
     flex:0 0 auto;
     width:min(100%, 460px);
     display:grid;
-    grid-template-columns:1fr 1.35fr 1fr;
+    grid-template-columns:repeat(4, minmax(64px, 1fr));
     gap:10px;
   }
   .act-btn{
@@ -949,6 +949,35 @@
     .char-chip svg{ width:48px; height:48px; }
   }
 
+  .toy-lab{ display:block; font:700 13px/1 "Fredoka",sans-serif; color:#2b2342; }
+  .act-btn{ flex-direction:column; gap:2px; min-height:68px; }
+  #tapGate, #winOverlay{ position:fixed; inset:0; z-index:70; background:rgba(43,35,66,.5); display:flex; align-items:center; justify-content:center; padding:16px; }
+  #tapGate[hidden], #winOverlay[hidden], #questCue[hidden]{ display:none !important; }
+  .dress-card{ background:#fffdf7; color:#2b2342; border:5px solid #fff; border-radius:28px; padding:20px; text-align:center; width:min(420px,100%); }
+  #playBtn, #againBtn, #homeBtn{ min-width:180px; min-height:72px; margin:8px; border-radius:999px; border:4px solid #fff; color:#fff; font:700 22px Fredoka,sans-serif; }
+  #playBtn, #againBtn{ background:linear-gradient(180deg,#ff8fab,#e11d48); }
+  #homeBtn{ background:linear-gradient(180deg,#38bdf8,#0284c7); }
+  #questCue{ position:fixed; left:50%; top:86px; transform:translateX(-50%); z-index:25; background:#fffdf7; border:3px solid #fff; border-radius:999px; padding:8px 14px; font-size:28px; }
+  .tile.hint-glow, #paradeBtn.hint-ready{ box-shadow:0 0 0 5px #ffe066, 0 0 18px #f59e0b; }
+  @media (orientation:landscape) and (max-height:500px){
+    #stage{ gap:4px; padding:4px 8px; }
+    #topHeader{ min-height:0; }
+    #studioMain{ flex-direction:row; min-height:0; }
+    #mirrorCol{ min-height:0; }
+    #mirrorStage{ max-height:210px; padding-top:4px; }
+    #figureBtn{ max-height:180px; }
+    #toyBar{ width:100%; max-width:none; gap:6px; }
+    .act-btn{ height:56px; min-height:56px; }
+    .toy-ic{ font-size:22px; }
+    .toy-lab{ font-size:11px; }
+    #wardrobePanel{ max-height:100%; }
+    #catRow{ max-height:56px; }
+    .cat-btn{ height:52px; min-height:52px; }
+    #tiles{ grid-template-columns:repeat(4, minmax(0,1fr)); grid-template-rows:repeat(2, minmax(64px, 1fr)); gap:6px; max-height:150px; }
+    .tile{ min-height:64px; height:68px; }
+    .tile svg{ width:48px; height:42px; }
+    #questCue{ top:58px; }
+  }
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{ animation-duration:.01s !important; transition-duration:.01s !important; }
   }
@@ -1041,9 +1070,10 @@
       </section>
 
       <div id="toyBar" role="group" aria-label="Dressing toys">
-        <button class="act-btn" id="shuffleBtn" type="button" aria-label="Surprise shuffle"><span class="toy-ic" aria-hidden="true">&#127922;</span></button>
-        <button class="act-btn" id="paradeBtn" type="button" aria-label="Spotlight parade"><span class="toy-ic" aria-hidden="true">&#127775;</span></button>
-        <button class="act-btn" id="resetBtn" type="button" aria-label="Reset outfit"><span class="toy-ic" aria-hidden="true">&#129529;</span></button>
+        <button class="act-btn" id="shuffleBtn" type="button" aria-label="Surprise"><span class="toy-ic" aria-hidden="true">&#127922;</span><span class="toy-lab">Surprise</span></button>
+        <button class="act-btn" id="paradeBtn" type="button" aria-label="Parade"><span class="toy-ic" aria-hidden="true">&#127775;</span><span class="toy-lab">Parade</span></button>
+        <button class="act-btn" id="resetBtn" type="button" aria-label="Clear"><span class="toy-ic" aria-hidden="true">&#129529;</span><span class="toy-lab">Clear</span></button>
+        <button class="act-btn" id="questBtn" type="button" aria-label="Dress up challenge"><span class="toy-ic" aria-hidden="true">🎯</span><span class="toy-lab">Try</span></button>
       </div>
     </div>
 
@@ -1055,6 +1085,20 @@
 
   <div id="dragGhost" hidden aria-hidden="true"></div>
   <div id="confettiLayer" aria-hidden="true"></div>
+  <div id="questCue" hidden></div>
+  <div id="tapGate">
+    <div class="dress-card">
+      <div style="font-size:56px">🦉👗</div>
+      <button id="playBtn" type="button">▶ Tap to Play</button>
+    </div>
+  </div>
+  <div id="winOverlay" hidden>
+    <div class="dress-card">
+      <div style="font-size:42px">⭐ 🦉 🎉</div>
+      <button id="againBtn" type="button">🔁 Play Again</button>
+      <button id="homeBtn" type="button">🏠 Home</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1240,10 +1284,10 @@ var ITEMS = [
   /* Outfits */
   { id:"dino",    cat:"outfits", slot:"outfit", name:"Dino Costume", clip:"word-dino-costume.mp3",
     tile:'<ellipse cx="28" cy="26" rx="17" ry="16" fill="#57cc62"/><ellipse cx="28" cy="30" rx="10" ry="10" fill="#d9f7c9"/><path d="M24 11 l4 -7 4 7Z M42 32 L54 38 L42 42Z" fill="#3da347"/>',
-    svg:'<path d="M112 160 L208 160 L214 268 Q160 284 106 268Z" fill="#57cc62"/><ellipse cx="160" cy="226" rx="34" ry="38" fill="#d9f7c9"/><path d="M160 158 l-9 -16 18 0Z M138 162 l-8 -13 15 2Z M182 162 l8 -13 -15 2Z" fill="#3da347"/><path d="M212 250 Q262 262 258 218 Q276 258 236 282 Q218 290 208 276Z" fill="#57cc62"/>' },
+    svg:'<path d="M112 160 L208 160 L214 268 Q160 284 106 268Z" fill="#57cc62"/><ellipse cx="160" cy="226" rx="34" ry="38" fill="#d9f7c9"/><path d="M160 158 l-9 -16 18 0Z M138 162 l-8 -13 15 2Z M182 162 l8 -13 -15 2Z" fill="#3da347"/><path d="M212 250 Q262 262 258 218 Q276 258 236 282 Q218 290 208 276Z" fill="#57cc62"/><circle cx="148" cy="214" r="4" fill="#3da347"/><circle cx="172" cy="214" r="4" fill="#3da347"/><path d="M146 246 Q160 256 174 246" stroke="#2f7a38" stroke-width="3" fill="none"/>' },
   { id:"super",   cat:"outfits", slot:"outfit", name:"Super Suit",   clip:"word-super-suit.mp3",
     tile:'<path d="M10 10 L50 10 L52 42 L8 42Z" fill="#e14e2e" opacity=".9"/><path d="M14 10 L46 10 L46 39 Q30 46 14 39Z" fill="#3b5bdb"/><path d="M30 15 l3.4 7 7.6 1 -5.5 5.4 1.3 7.6 L30 32.4 23.2 36 24.5 28.4 19 23 26.6 22Z" fill="#ffd93b"/>',
-    svg:'<path d="M110 158 Q96 240 104 300 L128 300 Q122 220 126 168Z" fill="#e14e2e"/><path d="M210 158 Q224 240 216 300 L192 300 Q198 220 194 168Z" fill="#e14e2e"/><path d="M114 158 L206 158 L212 264 Q160 280 108 264Z" fill="#3b5bdb"/><path d="M160 178 l8.5 17.4 19.2 2.8 -13.9 13.5 3.3 19.1 L160 221.6 142.9 230.8 146.2 211.7 132.3 198.2 151.5 195.4Z" fill="#ffd93b" stroke="#e8a90c" stroke-width="2"/>' },
+    svg:'<path d="M110 158 Q96 240 104 300 L128 300 Q122 220 126 168Z" fill="#e14e2e"/><path d="M210 158 Q224 240 216 300 L192 300 Q198 220 194 168Z" fill="#e14e2e"/><path d="M114 158 L206 158 L212 264 Q160 280 108 264Z" fill="#3b5bdb"/><path d="M160 178 l8.5 17.4 19.2 2.8 -13.9 13.5 3.3 19.1 L160 221.6 142.9 230.8 146.2 211.7 132.3 198.2 151.5 195.4Z" fill="#ffd93b" stroke="#e8a90c" stroke-width="2"/><rect x="118" y="248" width="84" height="10" rx="4" fill="#ffd93b"/>' },
   { id:"chef",    cat:"outfits", slot:"outfit", name:"Chef Outfit",  clip:"word-chef-outfit.mp3",
     tile:'<rect x="13" y="10" width="34" height="32" rx="6" fill="#fff" stroke="#cfd8e3" stroke-width="2.5"/><path d="M21 10 Q30 19 39 10 L36 21 Q30 25 24 21Z" fill="#ff6b5e"/><circle cx="30" cy="28" r="2.6" fill="#8ea4be"/><circle cx="30" cy="36" r="2.6" fill="#8ea4be"/>',
     svg:'<path d="M114 158 L206 158 L212 264 Q160 280 108 264Z" fill="#ffffff" stroke="#d9dee6" stroke-width="2"/><path d="M138 160 Q160 178 182 160 L176 190 Q160 200 144 190Z" fill="#ff6b5e"/><circle cx="160" cy="216" r="4.4" fill="#9fb2c8"/><circle cx="160" cy="240" r="4.4" fill="#9fb2c8"/>' },
@@ -1367,6 +1411,20 @@ var starCountEl  = $("starCount");
 var shuffleBtn   = $("shuffleBtn");
 var paradeBtn    = $("paradeBtn");
 var resetBtn     = $("resetBtn");
+var questBtn     = $("questBtn");
+var started      = false;
+var quest        = null;
+var STAGE        = 1;
+try{
+  var spStage = new URLSearchParams(location.search || "");
+  var qStage = parseInt(spStage.get("stage") || "", 10);
+  if(qStage >= 1 && qStage <= 4) STAGE = qStage;
+  else {
+    var savedStage = parseInt(localStorage.getItem("hw.stage.dress") || "", 10);
+    if(savedStage >= 1 && savedStage <= 4) STAGE = savedStage;
+    else STAGE = IS_RILEY ? 1 : 2;
+  }
+}catch(e){}
 var soundBtn     = $("soundBtn");
 var soundOnIc    = $("soundOnIc");
 var soundOffIc   = $("soundOffIc");
@@ -1825,6 +1883,10 @@ function renderCats(){
 function renderTiles(){
   tilesEl.innerHTML = "";
   var list = activePool().filter(function(it){ return it.cat === category; });
+  if(!isTruck()){
+    var keep = STAGE === 1 ? 2 : STAGE === 2 ? 3 : list.length;
+    list = list.slice(0, keep);
+  }
   list.forEach(function(it){
     var on = isEquipped(it);
     var b = document.createElement("button");
@@ -1861,8 +1923,7 @@ function renderTiles(){
       if(dragState.moved){
         dragGhost.style.left = e.clientX + "px";
         dragGhost.style.top = e.clientY + "px";
-        var mr = mirrorFrame.getBoundingClientRect();
-        var over = e.clientX >= mr.left - 24 && e.clientX <= mr.right + 24 && e.clientY >= mr.top - 24 && e.clientY <= mr.bottom + 24;
+        var over = dropOverFriend(e.clientX, e.clientY);
         mirrorFrame.classList.toggle("drop-hot", over);
       }
     });
@@ -1875,9 +1936,7 @@ function renderTiles(){
       try{ b.releasePointerCapture(ds.pid); }catch(err){}
       if(ds.moved){
         suppressNextClick = Date.now();
-        var mr = mirrorFrame.getBoundingClientRect();
-        var over = e.clientX >= mr.left - 36 && e.clientX <= mr.right + 36 && e.clientY >= mr.top - 36 && e.clientY <= mr.bottom + 36;
-        if(over) onItemTap(ds.item, true);
+        if(dropOverFriend(e.clientX, e.clientY)) onItemTap(ds.item, true);
       }
     }
     b.addEventListener("pointerup", finishDrag);
@@ -1934,7 +1993,29 @@ function onItemTap(it, forceEquip){
     return;
   }
 
+  if(quest && quest.slot === it.slot && quest.id !== it.id){
+    unequipSound();
+    pulseFigure("equip-pop", 280);
+    playDressGuide("hoot-drs-idle", "hoot-try-again", false);
+    setTimeout(function(){
+      var right = tilesEl.querySelector('.tile[aria-label="' + quest.name + '"]');
+      if(!right){
+        category = quest.cat;
+        renderCats();
+        renderTiles();
+        right = tilesEl.querySelector('.tile[aria-label="' + quest.name + '"]');
+      }
+      if(right) right.classList.add("hint-glow");
+    }, 700);
+    noteInteraction();
+    return;
+  }
   equipped[it.slot] = it.id;
+  if(quest && quest.id === it.id){
+    quest = null;
+    var cue = $("questCue");
+    if(cue) cue.hidden = true;
+  }
   equipCount++;
   equipSound();
   renderFigure();
@@ -2045,6 +2126,14 @@ paradeBtn.addEventListener("click", function(){
   if(paradeActive) return;
   unlockAudioOnce();
   audio();
+  if(!isTruck() && dressedCount() < 1){
+    playDressGuide("hoot-drs-idle", "hoot-tap-big-btn", false);
+    var first = tilesEl.querySelector(".tile");
+    if(first) first.classList.add("hint-glow");
+    pulseFigure("equip-pop", 280);
+    popSound();
+    return;
+  }
   clearIdleHints();
   idleVoiceReminded = false;
   paradeActive = true;
@@ -2066,6 +2155,8 @@ paradeBtn.addEventListener("click", function(){
   paradeTimer = setTimeout(function(){
     sparkleBurst(14);
     endParade();
+    var win = $("winOverlay");
+    if(win) win.hidden = false;
   }, 3000);
 });
 
@@ -2118,9 +2209,86 @@ document.addEventListener("visibilitychange", function(){
 });
 
 /* Initial instant live render (zero start screen) + spoken Hoot boot guide */
+function dropOverFriend(x, y){
+  var nodes = [mirrorFrame, figureBtn, $("mirrorStage"), mirrorGlass];
+  for(var i = 0; i < nodes.length; i++){
+    if(!nodes[i]) continue;
+    var r = nodes[i].getBoundingClientRect();
+    if(x >= r.left - 48 && x <= r.right + 48 && y >= r.top - 48 && y <= r.bottom + 48) return true;
+  }
+  return false;
+}
+window.addEventListener("pointerup", function(e){
+  if(!dragState) return;
+  var ds = dragState;
+  dragState = null;
+  dragGhost.hidden = true;
+  mirrorFrame.classList.remove("drop-hot");
+  if(ds.moved && dropOverFriend(e.clientX, e.clientY)){
+    suppressNextClick = Date.now();
+    onItemTap(ds.item, true);
+  }
+});
+
 renderAll();
-speakCurrentGuide(true);
-armIdle(true);
+var playBtn = $("playBtn");
+var tapGate = $("tapGate");
+if(playBtn){
+  playBtn.addEventListener("click", function(){
+    unlockAudioOnce();
+    audio();
+    started = true;
+    if(tapGate) tapGate.hidden = true;
+    speakCurrentGuide(true);
+    armIdle(true);
+  });
+}
+if(questBtn){
+  questBtn.addEventListener("click", function(){
+    unlockAudioOnce();
+    var pool = [
+      { id:"boots", slot:"shoes", cat:"shoes", name:"Red Boots", pic:"👢" },
+      { id:"party", slot:"hat", cat:"hats", name:"Party Hat", pic:"🎉" },
+      { id:"super", slot:"outfit", cat:"outfits", name:"Super Suit", pic:"🦸" },
+      { id:"sunhat", slot:"hat", cat:"hats", name:"Sun Hat", pic:"☀️" }
+    ];
+    quest = pool[Math.floor(Math.random() * pool.length)];
+    category = quest.cat;
+    renderCats();
+    renderTiles();
+    var cue = $("questCue");
+    if(cue){ cue.hidden = false; cue.textContent = quest.pic + " 👆"; }
+    playDressGuide("hoot-drs-welcome", "hoot-welcome", false);
+    popSound();
+  });
+}
+var againBtn = $("againBtn");
+if(againBtn){
+  againBtn.addEventListener("click", function(){
+    equipped = { hat:null, outfit:null, face:null, shoes:null, treasure:null };
+    stars = 0;
+    starCountEl.textContent = "0";
+    quest = null;
+    var win = $("winOverlay");
+    if(win) win.hidden = true;
+    var cue = $("questCue");
+    if(cue) cue.hidden = true;
+    renderAll();
+    speakCurrentGuide(false);
+  });
+}
+var homeBtn = $("homeBtn");
+if(homeBtn){
+  homeBtn.addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent !== window){
+        var close = window.parent.document.getElementById("game-close");
+        if(close){ close.click(); return; }
+      }
+    }catch(e){}
+    location.href = "../index.html";
+  });
+}
 
 /* Verification handle */
 window.__dressGame = {
