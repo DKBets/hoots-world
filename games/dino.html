@@ -220,6 +220,12 @@ window.__HOOT_SELF_COACH__=true;
     gap:10px;
     pointer-events:auto;
   }
+  #homeHud{
+    min-width:72px;min-height:64px;height:64px;padding:4px 10px;border-radius:18px;
+    border:4px solid #fffdf5;background:linear-gradient(180deg,#fff,#dbeafe);
+    box-shadow:0 5px 0 #1e3a5f;font-family:inherit;font-weight:900;font-size:.82rem;color:#1e293b;cursor:pointer;
+  }
+  .hoot-belly-hit{min-width:64px !important;min-height:64px !important;width:64px !important;height:64px !important}
   #starPill{
     min-height:64px;
     height:64px;
@@ -1248,7 +1254,8 @@ window.__HOOT_SELF_COACH__=true;
     #bottomDock{ height:calc(76px + env(safe-area-inset-bottom)); padding-top:4px; padding-bottom:4px; }
     body.stage-1 .bone-tile, body.kid-riley .bone-tile,
     .bone-tile, .trophy-cup{ width:64px; height:64px; min-width:64px; min-height:64px; }
-    .dino-pill, #soundBtn{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    .dino-pill, #soundBtn, #homeHud{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    #homeHud{ font-size:.68rem; padding:2px 4px; }
     #stage[data-phase="revived"] #hud,
     #stage[data-phase="assemble"] #hud{ position:relative; z-index:20; }
     #livingDinoBtn{ max-height:38dvh; width:auto; }
@@ -1313,6 +1320,7 @@ window.__HOOT_SELF_COACH__=true;
         </span>
       </div>
       <button id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button id="homeHud" type="button" aria-label="Home">🏠 Home</button>
     </div>
   </header>
 
@@ -2015,7 +2023,8 @@ window.__HOOT_SELF_COACH__=true;
 
 
   function resolveDinoClip(customId, fallbackId){
-    var chosen = (customId && hasHootClip(customId)) ? customId : fallbackId;
+    var chosen = customId || fallbackId;
+    if(customId && window.hasHootClip && !window.hasHootClip(customId) && window.parent !== window) chosen = fallbackId || customId;
     return chosen ? (chosen.indexOf(".mp3") >= 0 ? chosen : chosen + ".mp3") : null;
   }
 
@@ -3384,6 +3393,8 @@ window.__HOOT_SELF_COACH__=true;
     startDino("trex", false);
   });
   if(homeBtn) homeBtn.addEventListener("click", goHome);
+  var homeHud = document.getElementById("homeHud");
+  if(homeHud) homeHud.addEventListener("click", goHome);
   dustRaf = requestAnimationFrame(tickDust);
 
   function snapshot(){

@@ -68,17 +68,29 @@
   .mode-btn.active{background:linear-gradient(180deg,#fde047,#f59e0b)}
   #playArea{
     position:relative;z-index:5;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:8px 10px max(12px,env(safe-area-inset-bottom));
+    align-items:center;justify-content:flex-start;padding:8px 10px max(12px,env(safe-area-inset-bottom));
     gap:18px;
   }
   #boardCard{
-    width:min(94vw,760px);
-    background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(254,243,199,.78));
-    border:5px solid #1e293b;border-radius:36px;
-    box-shadow:0 10px 0 #1e293b, inset 0 4px 0 rgba(255,255,255,.8);
-    padding:18px 12px 20px;
+    width:min(94vw,780px);
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.7), transparent 28%),
+      linear-gradient(180deg,#fff7d6 0%,#fde68a 42%,#f6c453 100%);
+    border:6px solid #7c4a12;border-radius:40px;
+    box-shadow:0 12px 0 #5b3410, inset 0 6px 0 rgba(255,255,255,.75), inset 0 -10px 0 rgba(180,83,9,.18);
+    padding:22px 14px 24px;
     display:flex;flex-direction:column;align-items:center;gap:16px;
+    position:relative;
   }
+  #boardCard::before{
+    content:"";position:absolute;left:18px;right:18px;top:10px;height:14px;border-radius:999px;
+    background:linear-gradient(90deg,#86efac,#4ade80,#86efac);opacity:.9;
+  }
+  #gardenProps{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .pot{position:absolute;width:78px;height:92px}
+  .pot.left{left:4%;bottom:8%}
+  .pot.right{right:4%;bottom:10%}
+  .hoot-belly-hit{min-width:64px !important;min-height:64px !important;width:64px !important;height:64px !important}
   #holesRow,#piecesRow,#choiceRow,#patternRow{
     display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(10px,2.4vw,22px);
     width:min(96vw,920px);
@@ -145,8 +157,8 @@
   }
   .win-btn.home{background:linear-gradient(180deg,#fff,#dbeafe)}
   @media (max-height:430px){
-    #promptCard{min-height:56px}
-    #hootBtn,#homeHud,.mode-btn{min-height:56px;height:56px}
+    #promptCard{min-height:64px}
+    #hootBtn,#homeHud,.mode-btn{min-height:64px;height:64px;min-width:64px}
     .hole,.piece,.choice{width:72px;height:72px}
     body.stage-1 .hole,body.stage-1 .piece,body.stage-1 .choice{width:84px;height:84px}
     #playArea{gap:4px}
@@ -175,17 +187,40 @@
 <body>
 <div id="stage">
   <svg id="skyDecor" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="1040" cy="90" r="54" fill="#fde047"/>
-    <ellipse cx="180" cy="110" rx="70" ry="28" fill="#fff"/>
-    <ellipse cx="230" cy="100" rx="48" ry="24" fill="#fff"/>
-    <ellipse cx="860" cy="140" rx="64" ry="24" fill="#fff"/>
-    <path d="M0 620 Q300 560 600 620 T1200 610 L1200 800 L0 800 Z" fill="#4ade80"/>
-    <path d="M0 680 Q280 640 620 690 T1200 670 L1200 800 L0 800 Z" fill="#22c55e"/>
-    <circle cx="90" cy="700" r="18" fill="#f472b6"/><circle cx="130" cy="712" r="14" fill="#facc15"/>
-    <circle cx="1080" cy="705" r="16" fill="#fb7185"/><circle cx="1120" cy="718" r="12" fill="#a78bfa"/>
-    <rect x="40" y="640" width="18" height="70" rx="8" fill="#16a34a"/>
-    <rect x="1140" y="636" width="18" height="74" rx="8" fill="#16a34a"/>
+    <circle cx="1040" cy="92" r="62" fill="#fde047"/>
+    <circle cx="1040" cy="92" r="78" fill="none" stroke="#fef08a" stroke-width="8" opacity=".7"/>
+    <ellipse cx="170" cy="108" rx="78" ry="30" fill="#fff"/>
+    <ellipse cx="230" cy="96" rx="52" ry="26" fill="#fff"/>
+    <ellipse cx="860" cy="132" rx="70" ry="26" fill="#fff"/>
+    <ellipse cx="520" cy="78" rx="46" ry="18" fill="#fff" opacity=".9"/>
+    <path d="M300 150 q18 -16 36 0" fill="none" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M336 150 q18 -16 36 0" fill="none" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M700 120 q16 -14 32 0" fill="none" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M732 120 q16 -14 32 0" fill="none" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 560 Q300 500 600 560 T1200 548 L1200 800 L0 800 Z" fill="#4ade80"/>
+    <path d="M0 640 Q280 590 620 650 T1200 630 L1200 800 L0 800 Z" fill="#22c55e"/>
+    <path d="M0 720 Q320 680 640 730 T1200 710 L1200 800 L0 800 Z" fill="#16a34a"/>
+    <rect x="70" y="500" width="16" height="150" rx="6" fill="#b45309"/>
+    <rect x="150" y="500" width="16" height="150" rx="6" fill="#b45309"/>
+    <rect x="230" y="500" width="16" height="150" rx="6" fill="#b45309"/>
+    <rect x="54" y="528" width="210" height="12" rx="6" fill="#d97706"/>
+    <rect x="54" y="575" width="210" height="12" rx="6" fill="#d97706"/>
+    <rect x="940" y="500" width="16" height="150" rx="6" fill="#b45309"/>
+    <rect x="1020" y="500" width="16" height="150" rx="6" fill="#b45309"/>
+    <rect x="1100" y="500" width="16" height="150" rx="6" fill="#b45309"/>
+    <rect x="924" y="528" width="210" height="12" rx="6" fill="#d97706"/>
+    <rect x="924" y="575" width="210" height="12" rx="6" fill="#d97706"/>
+    <circle cx="120" cy="690" r="22" fill="#fb7185"/><circle cx="120" cy="690" r="8" fill="#fde047"/>
+    <circle cx="168" cy="708" r="18" fill="#f472b6"/><circle cx="168" cy="708" r="7" fill="#fde047"/>
+    <circle cx="1040" cy="688" r="22" fill="#a78bfa"/><circle cx="1040" cy="688" r="8" fill="#fde047"/>
+    <circle cx="1090" cy="710" r="16" fill="#fb923c"/><circle cx="1090" cy="710" r="6" fill="#fde047"/>
+    <ellipse cx="300" cy="700" rx="28" ry="16" fill="#f9a8d4"/>
+    <ellipse cx="900" cy="690" rx="26" ry="15" fill="#93c5fd"/>
   </svg>
+  <div id="gardenProps" aria-hidden="true">
+    <svg class="pot left" viewBox="0 0 80 96"><ellipse cx="40" cy="88" rx="26" ry="6" fill="rgba(22,101,52,.25)"/><path d="M16 52 h48 l-6 36 h-36 z" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/><ellipse cx="40" cy="52" rx="26" ry="8" fill="#fb923c" stroke="#7c2d12" stroke-width="3"/><circle cx="40" cy="30" r="16" fill="#f472b6"/><circle cx="28" cy="38" r="10" fill="#fb7185"/><circle cx="52" cy="38" r="10" fill="#f9a8d4"/><circle cx="40" cy="30" r="6" fill="#fde047"/></svg>
+    <svg class="pot right" viewBox="0 0 80 96"><ellipse cx="40" cy="88" rx="26" ry="6" fill="rgba(22,101,52,.25)"/><path d="M16 52 h48 l-6 36 h-36 z" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/><ellipse cx="40" cy="52" rx="26" ry="8" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/><circle cx="40" cy="28" r="15" fill="#facc15"/><circle cx="27" cy="36" r="10" fill="#fde047"/><circle cx="53" cy="36" r="10" fill="#fbbf24"/><circle cx="40" cy="28" r="6" fill="#fff7ed"/></svg>
+  </div>
   <canvas id="fwCanvas"></canvas>
 
   <div id="hud">
@@ -250,15 +285,17 @@
     diamond:{name:"diamond", fill:"#34d399", call:"call-shape-diamond", nameClip:"name-shape-diamond"},
     oval:{name:"oval", fill:"#60a5fa", call:"call-shape-oval", nameClip:"name-shape-oval"}
   };
-  function shapeSvg(id){
-    if(id==="circle") return '<svg class="shape-svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#fff" stroke="#1e293b" stroke-width="8"/></svg>';
-    if(id==="square") return '<svg class="shape-svg" viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" rx="10" fill="#fff" stroke="#1e293b" stroke-width="8"/></svg>';
-    if(id==="triangle") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,16 106,100 14,100" fill="#fff" stroke="#1e293b" stroke-width="8" stroke-linejoin="round"/></svg>';
-    if(id==="star") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,10 73,44 110,46 82,70 92,106 60,86 28,106 38,70 10,46 47,44" fill="#fff" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/></svg>';
-    if(id==="heart") return '<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 102 C20 74 12 48 30 32 C44 20 58 28 60 40 C62 28 76 20 90 32 C108 48 100 74 60 102 Z" fill="#fff" stroke="#1e293b" stroke-width="7"/></svg>';
-    if(id==="rectangle") return '<svg class="shape-svg" viewBox="0 0 120 120"><rect x="14" y="34" width="92" height="52" rx="10" fill="#fff" stroke="#1e293b" stroke-width="8"/></svg>';
-    if(id==="diamond") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,12 108,60 60,108 12,60" fill="#fff" stroke="#1e293b" stroke-width="8" stroke-linejoin="round"/></svg>';
-    return '<svg class="shape-svg" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="46" ry="30" fill="#fff" stroke="#1e293b" stroke-width="8"/></svg>';
+  function shapeSvg(id, hole){
+    var fill = hole ? "#fffdf6" : ((SHAPES[id] && SHAPES[id].fill) || "#38bdf8");
+    var shine = hole ? "" : '<ellipse cx="46" cy="42" rx="14" ry="8" fill="#fff" opacity=".55"/>';
+    if(id==="circle") return '<svg class="shape-svg" viewBox="0 0 120 120"><circle cx="60" cy="62" r="42" fill="#0f172a" opacity=".18"/><circle cx="60" cy="58" r="42" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
+    if(id==="square") return '<svg class="shape-svg" viewBox="0 0 120 120"><rect x="24" y="26" width="76" height="76" rx="12" fill="#0f172a" opacity=".18"/><rect x="22" y="22" width="76" height="76" rx="12" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
+    if(id==="triangle") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,20 108,104 12,104" fill="#0f172a" opacity=".18"/><polygon points="60,14 106,98 14,98" fill="'+fill+'" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>'+shine+'</svg>';
+    if(id==="star") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,14 74,46 112,48 84,72 94,108 60,88 26,108 36,72 8,48 46,46" fill="#0f172a" opacity=".18"/><polygon points="60,8 73,42 110,44 82,68 92,104 60,84 28,104 38,68 10,44 47,42" fill="'+fill+'" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>'+shine+'</svg>';
+    if(id==="heart") return '<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 106 C18 76 12 50 30 34 C44 22 58 30 60 42 C62 30 76 22 90 34 C108 50 102 76 60 106 Z" fill="#0f172a" opacity=".18"/><path d="M60 100 C20 72 12 46 30 30 C44 18 58 26 60 38 C62 26 76 18 90 30 C108 46 100 72 60 100 Z" fill="'+fill+'" stroke="#1e293b" stroke-width="6"/>'+shine+'</svg>';
+    if(id==="rectangle") return '<svg class="shape-svg" viewBox="0 0 120 120"><rect x="16" y="38" width="92" height="52" rx="12" fill="#0f172a" opacity=".18"/><rect x="14" y="34" width="92" height="52" rx="12" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
+    if(id==="diamond") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,16 110,62 60,110 10,62" fill="#0f172a" opacity=".18"/><polygon points="60,10 108,58 60,106 12,58" fill="'+fill+'" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>'+shine+'</svg>';
+    return '<svg class="shape-svg" viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="46" ry="30" fill="#0f172a" opacity=".18"/><ellipse cx="60" cy="58" rx="46" ry="30" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
   }
 
   var stageNum = 2;
@@ -319,12 +356,12 @@
       var ac=ensureAudio(); if(!ac) return; var t=ac.currentTime;
       var o=ac.createOscillator(), g=ac.createGain();
       o.type=type||"sine"; o.frequency.value=freq;
-      g.gain.setValueAtTime(vol||0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t+(dur||0.18));
+      g.gain.setValueAtTime(vol||0.045, t); g.gain.exponentialRampToValueAtTime(0.001, t+(dur||0.18));
       o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+(dur||0.18));
     }catch(e){}
   }
   function boom(){
-    beep(180,0.28,"triangle",0.12); beep(520,0.22,"sine",0.08); beep(880,0.18,"sine",0.06);
+    beep(180,0.22,"triangle",0.05); beep(520,0.16,"sine",0.035); beep(880,0.14,"sine",0.025);
   }
   function playVoice(clips){
     if(!clips || !clips.length) return;
@@ -437,7 +474,7 @@
       hole.type="button"; hole.className="hole"+(placed[id]?" filled":"");
       hole.dataset.shape=id; hole.style.setProperty("--fill", SHAPES[id].fill);
       hole.setAttribute("aria-label", SHAPES[id].name+" hole");
-      hole.innerHTML='<span class="hole-face">'+shapeSvg(id)+'</span>';
+      hole.innerHTML='<span class="hole-face">'+shapeSvg(id, true)+'</span>';
       hole.addEventListener("click", function(){ onHole(id, hole); });
       holesRow.appendChild(hole);
     });
@@ -571,6 +608,8 @@
     if(won) return;
     won=true; clearHints();
     winOverlay.hidden=false;
+    document.getElementById("promptCard").style.visibility="hidden";
+    document.getElementById("promptText").textContent="";
     var box=document.getElementById("winShapes"); box.innerHTML="";
     POOL.slice(0,4).forEach(function(id){ var d=document.createElement("div"); d.className="mini"; d.innerHTML=shapeSvg(id); box.appendChild(d); });
     firework(W*0.5, H*0.28, "#fde047"); firework(W*0.3, H*0.34, "#f472b6"); firework(W*0.7, H*0.32, "#38bdf8");
@@ -593,6 +632,7 @@
   function startGame(){
     started=true; won=false; stars=0; selected=null; placed={};
     winOverlay.hidden=true; document.getElementById("tapGate").hidden=true;
+    document.getElementById("promptCard").style.visibility="visible";
     buildStars(); paintStars();
     if(stageNum<3) document.getElementById("patternModeBtn").hidden=true;
     if(mode==="sort") startSortBoard();

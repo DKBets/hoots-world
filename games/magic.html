@@ -47,12 +47,28 @@ window.__HOOT_SELF_COACH__=true;
     border:none;background:none;padding:0;cursor:pointer;position:relative;
   }
   #hootBtn{width:clamp(168px,24vw,280px);height:clamp(186px,26vw,310px)}
-  #hatBtn{width:clamp(210px,30vw,340px);height:clamp(164px,24vw,260px)}
+  #hatBtn{width:clamp(220px,32vw,360px);height:clamp(230px,34vw,340px)}
   #wandBtn{width:clamp(118px,17vw,160px);height:clamp(118px,17vw,160px);border-radius:28px;border:4px solid var(--gold);background:radial-gradient(circle at 35% 30%,#fff8b0,#7c3aed);box-shadow:0 6px 0 #1a0a3a}
   #hootBtn svg,#hatBtn svg,#wandBtn svg,#revealBtn svg{width:100%;height:100%;display:block}
   #hootBtn.talking,#hatBtn.glow,#wandBtn.glow,.choice.glow{filter:drop-shadow(0 0 16px #fde047)}
   #revealBtn{position:absolute;left:50%;bottom:58%;transform:translateX(-50%);width:clamp(120px,18vw,180px);height:clamp(120px,18vw,180px);z-index:7}
-  #tableProp{width:clamp(200px,32vw,320px);height:78px;pointer-events:none;z-index:4;margin-top:-18px}
+  #tableProp{display:none}
+  #stageDress{position:absolute;inset:0;pointer-events:none;z-index:2}
+  #bunting{position:absolute;left:8%;right:8%;top:11%;width:84%;height:64px}
+  .prop-star{position:absolute;top:28%;font-size:54px;color:#fde047;text-shadow:0 0 16px #f59e0b}
+  .prop-star.left{left:16%}
+  .prop-star.right{right:16%}
+  .lantern{position:absolute;font-size:42px;filter:drop-shadow(0 0 10px #fde047)}
+  .lantern.l1{left:22%;top:22%}
+  .lantern.l2{left:46%;top:20%;font-size:52px}
+  .lantern.l3{right:22%;top:22%}
+  @media (max-width:640px){
+    #cast{background:linear-gradient(180deg, transparent 58%, rgba(91,33,182,.34) 58%, rgba(76,29,149,.5) 100%); border-radius:28px}
+    .prop-star{top:34%;font-size:64px}
+  }
+  .footlight{position:absolute;bottom:16%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff7c2,#f59e0b);box-shadow:0 0 16px #fde047}
+  #banner[hidden]{display:none !important}
+  .hoot-belly-hit{min-width:64px !important;min-height:64px !important;width:64px !important;height:64px !important}
   #audience{position:relative;z-index:5;display:flex;justify-content:center;gap:12px;padding:0 12px 6px}
   .fan{width:68px;height:68px;border-radius:50%;border:3px solid #ffd84d;background:#3b1d78;display:grid;place-items:center;font-size:34px}
   #guessRow,#cardRow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;min-height:96px}
@@ -89,10 +105,22 @@ window.__HOOT_SELF_COACH__=true;
   #homeHud{min-width:64px}
   @media (max-width:640px){
     #cast{align-items:center;flex-wrap:nowrap;gap:8px}
-    #hootBtn{width:128px;height:176px}
-    #hatBtn{width:168px;height:156px}
+    #hootBtn{width:118px;height:150px}
+    #hatBtn{width:176px;height:210px}
     #wandBtn{width:92px;height:92px}
     #cast{align-items:center;padding-bottom:0}
+    #arena{justify-content:center;padding-bottom:4px}
+    #stageDress::before{
+      content:"";position:absolute;left:12%;right:12%;top:18%;height:46%;
+      background:
+        radial-gradient(circle at 20% 30%, #fde047 0 7px, transparent 8px),
+        radial-gradient(circle at 78% 22%, #f9a8d4 0 6px, transparent 7px),
+        radial-gradient(circle at 50% 12%, #fff 0 5px, transparent 6px),
+        radial-gradient(circle at 32% 70%, #93c5fd 0 6px, transparent 7px),
+        radial-gradient(circle at 68% 64%, #fde047 0 5px, transparent 6px);
+      opacity:.95;
+    }
+    .fan{width:56px;height:56px;font-size:28px}
     .fan{width:52px;height:52px;font-size:26px}
     .mode-btn,.hud-pill{min-width:64px;min-height:64px;padding:4px 8px;font-size:.82rem}
     #starPill{min-height:64px}
@@ -100,7 +128,7 @@ window.__HOOT_SELF_COACH__=true;
   @media (max-height:430px){
     #cast{flex-wrap:nowrap}
     #hootBtn{width:108px;height:118px}
-    #hatBtn{width:150px;height:112px}
+    #hatBtn{width:150px;height:168px}
     #wandBtn{width:80px;height:80px}
     #audience{display:flex}
     .fan{width:40px;height:40px;font-size:20px}
@@ -117,6 +145,28 @@ window.__HOOT_SELF_COACH__=true;
   <div id="worldBg" aria-hidden="true"></div>
   <div id="curtainL" aria-hidden="true"></div>
   <div id="curtainR" aria-hidden="true"></div>
+  <div id="stageDress" aria-hidden="true">
+    <svg id="bunting" viewBox="0 0 390 70" preserveAspectRatio="none">
+      <path d="M0 8 Q98 42 195 10 T390 8" fill="none" stroke="#ffd84d" stroke-width="4"/>
+      <polygon points="28,14 48,14 38,40" fill="#f472b6"/>
+      <polygon points="78,18 98,16 88,44" fill="#fde047"/>
+      <polygon points="128,16 148,18 138,46" fill="#38bdf8"/>
+      <polygon points="178,12 198,12 188,42" fill="#fb923c"/>
+      <polygon points="228,16 248,18 238,46" fill="#a78bfa"/>
+      <polygon points="278,18 298,16 288,44" fill="#4ade80"/>
+      <polygon points="328,14 348,14 338,40" fill="#f472b6"/>
+    </svg>
+    <div class="prop-star left">★</div>
+    <div class="prop-star right">★</div>
+    <div class="lantern l1">🏮</div>
+    <div class="lantern l2">🌙</div>
+    <div class="lantern l3">🏮</div>
+    <span class="footlight" style="left:18%"></span>
+    <span class="footlight" style="left:32%"></span>
+    <span class="footlight" style="left:50%"></span>
+    <span class="footlight" style="left:68%"></span>
+    <span class="footlight" style="left:82%"></span>
+  </div>
   <header id="hud">
     <div class="hud-group">
       <button class="mode-btn active" data-mode="pop" type="button">🪄 Pop</button>
@@ -151,20 +201,20 @@ window.__HOOT_SELF_COACH__=true;
       <div style="position:relative;display:flex;flex-direction:column;align-items:center">
         <button id="revealBtn" type="button" hidden aria-label="Magic surprise"></button>
         <button id="hatBtn" type="button" aria-label="Magic hat">
-          <svg viewBox="0 0 280 196" aria-hidden="true">
-            <ellipse cx="140" cy="182" rx="116" ry="12" fill="rgba(10,2,28,.55)"/>
-            <ellipse cx="140" cy="36" rx="76" ry="20" fill="#13062e" stroke="#ffd84d" stroke-width="3.5"/>
-            <ellipse cx="140" cy="36" rx="64" ry="13" fill="#08021a"/>
-            <path d="M64,38 L78,160 Q140,176 202,160 L216,38 Q140,56 64,38 Z" fill="#3c2287" stroke="#ffd84d" stroke-width="3.5"/>
-            <path d="M90,52 L98,154 Q112,157 118,155 L112,55 Z" fill="rgba(255,255,255,.13)"/>
-            <path d="M74,126 Q140,144 206,126 L203,154 Q140,172 77,154 Z" fill="#e8295c"/>
-            <path d="M22,158 Q140,192 258,158 Q266,172 246,180 Q140,204 34,180 Q14,172 22,158 Z" fill="#3d238a" stroke="#ffd84d" stroke-width="3.8"/>
-            <path d="M140,70 l6.2,12.6 13.9,2 -10,9.8 2.4,13.8 -12.5-6.6 -12.5,6.6 2.4-13.8 -10-9.8 13.9-2 Z" fill="#ffd84d"/>
+          <svg viewBox="0 0 280 280" aria-hidden="true">
+            <ellipse cx="140" cy="268" rx="108" ry="10" fill="rgba(10,2,28,.5)"/>
+            <path d="M48,196 Q140,214 232,196 L220,258 Q140,276 60,258 Z" fill="#5b21b6" stroke="#ffd84d" stroke-width="4"/>
+            <ellipse cx="140" cy="196" rx="96" ry="18" fill="#7c3aed" stroke="#ffd84d" stroke-width="4"/>
+            <ellipse cx="140" cy="188" rx="78" ry="12" fill="#4c1d95"/>
+            <ellipse cx="140" cy="42" rx="72" ry="18" fill="#13062e" stroke="#ffd84d" stroke-width="3.5"/>
+            <ellipse cx="140" cy="42" rx="60" ry="12" fill="#08021a"/>
+            <path d="M68,44 L80,176 Q140,192 200,176 L212,44 Q140,62 68,44 Z" fill="#3c2287" stroke="#ffd84d" stroke-width="3.5"/>
+            <path d="M92,58 L100,168 Q114,172 120,170 L114,60 Z" fill="rgba(255,255,255,.13)"/>
+            <path d="M78,142 Q140,160 202,142 L198,172 Q140,188 82,172 Z" fill="#e8295c"/>
+            <path d="M28,176 Q140,208 252,176 Q260,190 240,198 Q140,220 40,198 Q20,190 28,176 Z" fill="#3d238a" stroke="#ffd84d" stroke-width="3.8"/>
+            <path d="M140,78 l6.2,12.6 13.9,2 -10,9.8 2.4,13.8 -12.5-6.6 -12.5,6.6 2.4-13.8 -10-9.8 13.9-2 Z" fill="#ffd84d"/>
           </svg>
         </button>
-        <div id="tableProp" aria-hidden="true">
-          <svg viewBox="0 0 320 80"><ellipse cx="160" cy="18" rx="146" ry="16" fill="#7d38cc" stroke="#ffd84d" stroke-width="4"/><path d="M22,22 Q160,40 298,22 L288,70 Q160,86 32,70 Z" fill="#481787" stroke="#ffd84d" stroke-width="3"/></svg>
-        </div>
       </div>
       <button id="wandBtn" type="button" aria-label="Magic wand">
         <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -241,7 +291,7 @@ window.__HOOT_SELF_COACH__=true;
   var handHint=document.getElementById("handHint");
 
   function ensureAudio(){ if(!actx){ var A=window.AudioContext||window.webkitAudioContext; if(A) actx=new A(); } if(actx&&actx.state==="suspended") actx.resume(); return actx; }
-  function beep(f,d){ try{ var ac=ensureAudio(); if(!ac) return; var t=ac.currentTime; var o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; g.gain.setValueAtTime(0.08,t); g.gain.exponentialRampToValueAtTime(0.001,t+(d||0.16)); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+(d||0.16)); }catch(e){} }
+  function beep(f,d){ try{ var ac=ensureAudio(); if(!ac) return; var t=ac.currentTime; var o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; g.gain.setValueAtTime(0.04,t); g.gain.exponentialRampToValueAtTime(0.001,t+(d||0.16)); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+(d||0.16)); }catch(e){} }
   function sparkle(x,y){ var fx=document.getElementById("fx"); for(var i=0;i<8;i++){ var s=document.createElement("div"); s.className="spark"; s.textContent=["✨","⭐","🌟"][i%3]; s.style.left=(x+(Math.random()*40-20))+"px"; s.style.top=(y+(Math.random()*30-15))+"px"; fx.appendChild(s); setTimeout(function(el){ el.remove(); }.bind(null,s), 800);} }
   function playVoice(clips){
     if(!clips||!clips.length) return;
@@ -285,7 +335,8 @@ window.__HOOT_SELF_COACH__=true;
     mode="pop"; charged = stageNum===1; revealed=false; nextItem();
     revealBtn.hidden=true; guessRow.hidden=true; cardRow.hidden=true; wandBtn.style.visibility = "visible";
     banner.textContent = stageNum===1 ? "Tap the magic hat!" : "Tap the wand, then the hat!";
-    playVoice([stageNum===1 ? "hoot-mag-tap-hat" : "hoot-mag-welcome"]);
+    var intro = stars===0 ? (stageNum===1 ? "hoot-mag-tap-hat" : "hoot-mag-welcome") : "hoot-mag-idle";
+    if(intro !== lastIdle){ playVoice([intro]); lastIdle=intro; }
     armIdle();
   }
   function popSurprise(){
@@ -349,6 +400,7 @@ window.__HOOT_SELF_COACH__=true;
   }
   function showWin(){
     if(won) return; won=true; clearHints(); winOverlay.hidden=false;
+    banner.hidden=true; banner.textContent="";
     var box=document.getElementById("winTrophies"); box.innerHTML="";
     collected.slice(-GOAL).forEach(function(it){ var d=document.createElement("div"); d.className="tok"; d.innerHTML=it.svg; box.appendChild(d); });
     playVoice(["hoot-mag-win"]); beep(523,0.2); beep(659,0.2); beep(784,0.25);
@@ -356,7 +408,7 @@ window.__HOOT_SELF_COACH__=true;
   function startShow(){
     started=true; won=false; stars=0; collected=[]; deck=shuffle(ITEMS);
     document.getElementById("starNum").textContent="0";
-    document.getElementById("tapGate").hidden=true; winOverlay.hidden=true; renderShelf();
+    document.getElementById("tapGate").hidden=true; winOverlay.hidden=true; banner.hidden=false; renderShelf();
     prepareCurrentMode();
   }
 
