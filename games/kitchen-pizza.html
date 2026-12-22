@@ -21,6 +21,7 @@
   }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
   [hidden]{ display:none !important; }
+  #hwWinExitBtn{ display:none !important; }
   html,body{
     margin:0; width:100%; height:100%; overflow:hidden;
     font-family:"Nunito",system-ui,sans-serif;
@@ -231,7 +232,7 @@
     padding:24px 24px; text-align:center; max-width:460px; width:100%;
     box-shadow:0 14px 0 var(--outline), 0 24px 48px rgba(0,0,0,.5);
   }
-  .win-card img{ width:100%; max-height:190px; object-fit:cover; border-radius:20px; border:4px solid var(--outline); margin-bottom:10px; }
+  .win-card img, .win-card canvas{ width:100%; max-height:190px; object-fit:cover; border-radius:20px; border:4px solid var(--outline); margin-bottom:10px; background:#F6C27A; }
   .win-card h2{ margin:0 0 8px; font-family:"Fredoka",sans-serif; font-size:32px; color:var(--ink); }
   .win-card p{ margin:0 0 18px; font-weight:800; font-size:17px; color:#5C3018; }
   .big-play{
@@ -325,6 +326,13 @@
     70%{ transform:translateX(10px) rotate(6deg); }
   }
   .win-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  #winKitchenBtn{
+    min-height:64px; min-width:140px;
+    border:4px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
+    color:var(--ink); font-family:"Fredoka",sans-serif; font-weight:800; font-size:21px;
+    padding:12px 22px; cursor:pointer; box-shadow:0 6px 0 var(--outline);
+  }
   #homeBtn{
     min-height:64px; min-width:140px;
     border:4px solid var(--outline); border-radius:999px;
@@ -336,6 +344,13 @@
     #modeRow{ margin-top:0; }
     #orderCard{ top:78px; }
     .mode-chip{ min-height:64px; }
+    #winOverlay{ padding:8px; align-items:center; }
+    .win-card{ padding:10px 14px; max-width:520px; }
+    .win-card canvas{ max-height:92px; margin-bottom:4px; }
+    .win-card h2{ font-size:24px; margin-bottom:2px; }
+    .win-card p{ font-size:14px; margin-bottom:8px; }
+    .win-btns{ gap:8px; }
+    .big-play, #homeBtn, #winKitchenBtn{ min-height:64px; font-size:18px; padding:8px 16px; }
   }
 </style>
 </head>
@@ -395,7 +410,7 @@
   <div id="actionStage">
     <button id="bakeBtn" class="hero-action-btn spring-btn" type="button" hidden>🔥 BAKE PIZZA!</button>
     <button id="serveBtn" class="hero-action-btn spring-btn" type="button" hidden>🔔 RING BELL!</button>
-    <button id="nextPizzaBtn" class="hero-action-btn spring-btn" type="button" hidden>🍕 Make Another Pizza!</button>
+    <button id="nextPizzaBtn" class="hero-action-btn spring-btn" type="button" hidden>↻ Play Again</button>
   </div>
 
   <!-- Bottom 8-Topping Tray & Step Dock -->
@@ -406,12 +421,13 @@
   <!-- Win Overlay -->
   <div id="winOverlay" hidden>
     <div class="win-card">
-      <img src="assets/pizza_cartoon/scene_celebration.jpg?v=llprev3e118" alt="Chef Hoot in Golden Crown celebrating with Bunny">
+      <canvas id="winPizza" width="420" height="220" aria-label="The pizza you made"></canvas>
       <h2>Master Pizza Chef!</h2>
       <p id="winSummary">You made delicious pizzas for Bunny!</p>
       <div class="win-btns">
         <button id="againBtn" class="big-play spring-btn" type="button">↻ Play Again</button>
         <button id="homeBtn" type="button">🏠 Home</button>
+        <button id="winKitchenBtn" type="button">🦉 Kitchen</button>
       </div>
     </div>
   </div>
@@ -1466,6 +1482,7 @@
     if(phase !== "serve") return;
     var myGen = roundGen;
     phase = "serving";
+    document.getElementById("modeRow").hidden = true;
     serveBtn.hidden = true;
     bellRingT = 1.0;
     sceneFade = 0;
@@ -1488,28 +1505,23 @@
     /* After Bunny enjoys the Serving Scene with hearts -> show either Next Pizza OR 3rd-Pizza Golden Crown Celebration Scene! */
     setTimeout(function(){
       if(myGen !== roundGen || won) return;
-      if(grandCrownCelebration){
-        phase = "celebration";
-        sceneFade = 0;
-        sfxCheer();
-        spawnConfetti(100);
-        spawnSparkles(W * 0.5, H * 0.35, 36);
-        nextPizzaBtn.hidden = false;
-        renderTray();
-        bubble.innerHTML = "👑 You made " + pizzasServed + " pizzas!";
-        setStepClip("hoot-piz-master-chef", true);
-        winOverlay.hidden = false;
-        document.getElementById("winSummary").textContent = "You served " + pizzasServed + " pizza" + (pizzasServed === 1 ? "" : "s") + " with the toppings you chose.";
-        won = true;
-      } else {
-        sfxCheer();
-        spawnHearts(W * 0.60, H * 0.38, 12);
-        spawnConfetti(36);
-        nextPizzaBtn.hidden = false;
-        var left = pizzasToWin() - pizzasServed;
-        bubble.innerHTML = "🎉 Yummy! " + left + " more pizza" + (left === 1 ? "" : "s") + "!";
-        renderTray();
-      }
+      phase = "celebration";
+      sceneFade = 0;
+      sfxCheer();
+      spawnConfetti(100);
+      spawnSparkles(W * 0.5, H * 0.35, 36);
+      nextPizzaBtn.hidden = true;
+      renderTray();
+      bubble.innerHTML = "👑 Your pizza is ready!";
+      setStepClip("hoot-piz-master-chef", true);
+      winOverlay.hidden = false;
+      document.getElementById("modeRow").hidden = true;
+      document.getElementById("doneBtn").hidden = true;
+      document.getElementById("kitchenBtn").hidden = true;
+      paintWinPizza();
+      document.getElementById("winSummary").textContent = "You served the pizza with the toppings you added.";
+      won = true;
+      try{ window.parent.postMessage({ hootKitchenDone: "pizza" }, "*"); }catch(e){}
     }, 2200);
   }
 
@@ -1679,16 +1691,26 @@
     roundGen++; won = true; clearIdleHelp();
     document.getElementById("winSummary").textContent = "Awesome cooking! You baked " + pizzasServed + " delicious pizza" + (pizzasServed === 1 ? "" : "s") + " for Bunny and earned " + totalStars + " stars!";
     winOverlay.hidden = false;
+    document.getElementById("doneBtn").hidden = true;
+    document.getElementById("kitchenBtn").hidden = true;
+    paintWinPizza();
     playClip("hoot-piz-master-chef");
   });
   document.getElementById("againBtn").addEventListener("click", function(){
     won = false; winOverlay.hidden = true;
+    document.getElementById("doneBtn").hidden = false;
+    document.getElementById("kitchenBtn").hidden = false;
     pizzasServed = 0; totalStars = 0; lastOrderSig = "";
     starCountEl.textContent = "0";
     updateServedHUD();
+    document.getElementById("modeRow").hidden = false;
     startNewPizza("hoot-piz-welcome");
   });
   document.getElementById("homeBtn").addEventListener("click", goHome);
+  document.getElementById("winKitchenBtn").addEventListener("click", function(){
+    if(window.parent && window.parent !== window) window.parent.postMessage({ hootKitchenHub: 1 }, "*");
+    else window.location.href = "kitchen.html";
+  });
   document.getElementById("kitchenBtn").addEventListener("click", function(){
     if(window.parent && window.parent !== window) window.parent.postMessage({ hootKitchenHub: 1 }, "*");
     else window.location.href = "games/kitchen.html";
@@ -1772,6 +1794,19 @@
   }
 
   /* Draws the child's EXACT custom pizza SQUASHED FLAT (55–60% ellipse) onto the board! */
+  function paintWinPizza(){
+    var dest = document.getElementById("winPizza");
+    if(!dest || !cv) return;
+    var dctx = dest.getContext("2d");
+    dctx.fillStyle = "#F6C27A";
+    dctx.fillRect(0, 0, dest.width, dest.height);
+    var sw = cv.width * 0.62;
+    var sh = cv.height * 0.46;
+    var sx = (cv.width - sw) / 2;
+    var sy = Math.max(0, cv.height * 0.30);
+    dctx.drawImage(cv, sx, sy, sw, sh, 0, 0, dest.width, dest.height);
+  }
+
   function drawCustomPizza(cx, cy, r, squash, scaleAll, rotSpin){
     ctx.save();
     ctx.translate(cx, cy);
@@ -2124,18 +2159,20 @@
     ctx.clearRect(0, 0, W, H);
 
     if(phase === "serving" || phase === "celebration"){
-      /* Full illustrated Serving Scene OR 3rd-Pizza Crown Celebration Scene! */
+      /* Show only the pizza the child made, on the kitchen stage. */
       drawSceneCover(IMG.stageMain, true);
-      ctx.save();
-      ctx.globalAlpha = sceneFade;
-      drawSceneCover(phase === "celebration" ? IMG.celebration : IMG.serving, false);
-      ctx.restore();
-      if(phase === "serving"){
+      var bnServe = bunnyGeom();
+      if(IMG.bunny.complete && IMG.bunny.naturalWidth){
         ctx.save();
-        ctx.globalAlpha = Math.max(0.92, sceneFade);
-        drawCustomPizza(W * 0.50, H * 0.64, Math.min(W, H) * 0.17, 0.78, 1.0, 0);
+        if(bnServe.sillY !== null){ ctx.beginPath(); ctx.rect(0, 0, W, bnServe.sillY); ctx.clip(); }
+        ctx.translate(bnServe.x, bnServe.y);
+        var bScaleS = bnServe.h / IMG.bunny.naturalHeight;
+        ctx.drawImage(IMG.bunny, -IMG.bunny.naturalWidth * bScaleS * 0.5, -bnServe.h * 0.5, IMG.bunny.naturalWidth * bScaleS, bnServe.h);
         ctx.restore();
       }
+      var serveY = H < 520 ? H * 0.66 : H * 0.58;
+      var serveR = H < 520 ? Math.min(W, H) * 0.26 : Math.min(W, H) * 0.30;
+      drawCustomPizza(W * 0.50, serveY, serveR, 0.82, 1.0, 0);
     } else {
       /* 1. Main Illustrated Kitchen Stage (Hoot at left, glowing brick oven, warm wood counter!) */
       var crMain = coverRect(IMG.stageMain);

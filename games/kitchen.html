@@ -11,10 +11,11 @@
   :root{ --ink:#3B1D0E; --outline:#4A2511; --cream:#FFFBF2; }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; width:100%; height:100%; overflow:hidden; font-family:"Fredoka","Nunito",sans-serif; background:#3B1D0E; }
-  #stage{ position:fixed; inset:0; background:
-    linear-gradient(180deg, rgba(246,194,122,.55), rgba(197,106,40,.72)),
-    url("../assets/pizza_cartoon/stage_main.jpg") center/cover no-repeat,
-    linear-gradient(180deg, #F6C27A 0%, #E89A4A 42%, #C56A28 100%); }
+  #stage{ position:fixed; inset:0; background-color:#C56A28;
+    background-image:
+      linear-gradient(180deg, rgba(246,194,122,.42), rgba(197,106,40,.58)),
+      url("/assets/pizza_cartoon/stage_main.jpg");
+    background-size:cover; background-position:center; background-repeat:no-repeat; }
   #tapPlayVeil, #hub{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:18px; gap:16px;
@@ -38,6 +39,28 @@
     min-height:64px; min-width:120px; border:4px solid var(--outline); border-radius:999px;
     background:#FFFBF2; color:var(--ink); font:800 18px "Fredoka",sans-serif; box-shadow:0 5px 0 var(--outline); cursor:pointer;
   }
+  #hubHomeBtn{
+    position:absolute; top:max(12px, env(safe-area-inset-top)); left:12px; z-index:6;
+    min-height:64px; min-width:120px; border:4px solid var(--outline); border-radius:999px;
+    background:#FFFBF2; color:var(--ink); font:800 20px "Fredoka",sans-serif;
+    box-shadow:0 5px 0 var(--outline); cursor:pointer;
+  }
+  #kitchenWin{
+    position:absolute; inset:0; z-index:8; display:flex; align-items:center; justify-content:center;
+    background:rgba(59,29,14,.55); padding:18px;
+  }
+  .win-card{
+    width:min(92vw,440px); background:#FFFBF2; border:6px solid var(--outline); border-radius:32px;
+    padding:22px; text-align:center; box-shadow:0 12px 0 var(--outline);
+  }
+  .win-card h2{ margin:10px 0 6px; }
+  .win-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px; }
+  .win-btns button{
+    min-height:68px; min-width:150px; border:4px solid var(--outline); border-radius:999px;
+    font:800 20px "Fredoka",sans-serif; cursor:pointer; box-shadow:0 5px 0 var(--outline);
+  }
+  #kitchenAgainBtn{ background:#22C55E; color:#fff; }
+  #kitchenHomeBtn{ background:#2563EB; color:#fff; }
   [hidden]{ display:none !important; }
   @media (max-height:430px){
     .station{ min-height:140px; width:min(40vw,240px); }
@@ -53,21 +76,33 @@
       <span>Tap to Play</span>
     </button>
   </div>
+  <button id="hubHomeBtn" type="button" hidden>🏠 Home</button>
   <div id="hub" hidden>
     <div class="hoot-badge" aria-hidden="true">🦉</div>
     <h1>Hoot's Kitchen</h1>
     <div class="stations">
       <button class="station" type="button" data-station="pizza" aria-label="Pizza station">
-        <img src="../assets/pizza_cartoon/thumb_pizza.jpg" alt="" />
+        <img src="/assets/pizza_cartoon/thumb_pizza.jpg" alt="" />
         <span>Pizza</span>
       </button>
       <button class="station" type="button" data-station="icecream" aria-label="Ice cream station">
-        <img src="../assets/icecream_cartoon/thumb_icecream.jpg" alt="" />
+        <img src="/assets/icecream_cartoon/thumb_icecream.jpg" alt="" />
         <span>Ice Cream</span>
       </button>
     </div>
   </div>
   <iframe id="stationFrame" title="Kitchen station" hidden></iframe>
+  <div id="kitchenWin" hidden>
+    <div class="win-card">
+      <div class="hoot-badge" aria-hidden="true">🦉</div>
+      <h2>Kitchen Star!</h2>
+      <p>You made pizza and ice cream in Hoot's Kitchen.</p>
+      <div class="win-btns">
+        <button type="button" id="kitchenAgainBtn">↻ Play Again</button>
+        <button type="button" id="kitchenHomeBtn">🏠 Home</button>
+      </div>
+    </div>
+  </div>
 </div>
 <script>
 (function(){
@@ -76,6 +111,27 @@
   var veil = document.getElementById("tapPlayVeil");
   var hub = document.getElementById("hub");
   var frame = document.getElementById("stationFrame");
+  var hubHome = document.getElementById("hubHomeBtn");
+  var kitchenWin = document.getElementById("kitchenWin");
+  var doneStations = { pizza: false, icecream: false };
+  var pendingKitchenWin = false;
+
+  function goHome(){
+    try{
+      var host = window.top && window.top !== window ? window.top : window.parent;
+      if(host && host !== window){
+        host.postMessage({ hootGameNav: "homeschooling-app-mockup" }, "*");
+        return;
+      }
+    }catch(e){}
+    window.location.href = "/index.html";
+  }
+  function showKitchenWin(){
+    frame.hidden = true;
+    hub.hidden = true;
+    hubHome.hidden = true;
+    kitchenWin.hidden = false;
+  }
 
   function stationUrl(station){
     var q = new URLSearchParams(location.search);
@@ -88,25 +144,48 @@
     frame.hidden = true;
     frame.removeAttribute("src");
     hub.hidden = false;
+    hubHome.hidden = false;
+    kitchenWin.hidden = true;
   }
   function openStation(station){
     hub.hidden = true;
     veil.hidden = true;
+    hubHome.hidden = true;
+    kitchenWin.hidden = true;
     frame.hidden = false;
     frame.src = stationUrl(station);
   }
   document.getElementById("tapPlayBtn").addEventListener("click", function(){
     started = true;
+    try{
+      var voice = new Audio("/assets/voice/hoot-welcome.mp3");
+      voice.play().catch(function(){});
+    }catch(e){}
     veil.hidden = true;
     var wanted = params.get("station");
     if(wanted === "pizza" || wanted === "icecream") openStation(wanted);
-    else hub.hidden = false;
+    else { hub.hidden = false; hubHome.hidden = false; }
   });
+  hubHome.addEventListener("click", goHome);
+  document.getElementById("kitchenAgainBtn").addEventListener("click", function(){
+    doneStations.pizza = false;
+    doneStations.icecream = false;
+    pendingKitchenWin = false;
+    showHub();
+  });
+  document.getElementById("kitchenHomeBtn").addEventListener("click", goHome);
   document.querySelectorAll(".station").forEach(function(btn){
     btn.addEventListener("click", function(){ openStation(btn.getAttribute("data-station")); });
   });
   window.addEventListener("message", function(e){
-    if(e.data && e.data.hootKitchenHub) showHub();
+    if(e.data && e.data.hootKitchenHub){
+      if(pendingKitchenWin) showKitchenWin();
+      else showHub();
+    }
+    if(e.data && e.data.hootKitchenDone){
+      doneStations[e.data.hootKitchenDone] = true;
+      if(doneStations.pizza && doneStations.icecream) pendingKitchenWin = true;
+    }
   });
   window.__kitchenGame = {
     snapshot: function(){
