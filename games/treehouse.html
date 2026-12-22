@@ -1069,6 +1069,7 @@ window.__HOOT_SELF_COACH__=true;
         <span id="joyNum">0</span>
       </div>
       <button id="soundBtn" type="button" aria-label="Turn Sound Off">🔊</button>
+      <button id="playHomeBtn" type="button" aria-label="Home" style="min-width:64px;min-height:64px;border-radius:18px;border:3px solid #fff;background:#fffdf7;font-size:28px">🏠</button>
     </div>
   </header>
   <div id="questBar" hidden>
@@ -1459,7 +1460,8 @@ window.__HOOT_SELF_COACH__=true;
   </div>
   <div id="winOverlay" hidden>
     <div class="th-card">
-      <div style="font-size:42px">🏡 ⭐ ⭐ ⭐</div>
+      <div id="winMsg" style="font:700 26px Fredoka,sans-serif; margin-bottom:6px">You helped your friends!</div>
+      <div style="font-size:36px">🏡 ⭐ ⭐ ⭐</div>
       <button id="againBtn" type="button">🔁 Play Again</button>
       <button id="homeBtn" type="button">🏠 Home</button>
     </div>
@@ -2019,14 +2021,42 @@ window.__HOOT_SELF_COACH__=true;
   function zoneGlyph(z){
     return z === "bath" ? "🛁" : z === "bed" ? "🛏️" : z === "table" ? "🍎" : z === "door" ? "🚪" : z === "slide" ? "🌈" : z === "swing" ? "🌳" : "🌻";
   }
+  function stageFriends(){
+    if(STAGE === 1) return ["hoot", "pip"];
+    if(STAGE === 2) return ["hoot", "pip", "barnaby"];
+    return ["hoot", "pip", "barnaby", "ruby"];
+  }
+  function applyStageCast(){
+    var allowed = stageFriends();
+    friendTiles.forEach(function(tile){
+      tile.hidden = allowed.indexOf(tile.dataset.friend) < 0;
+    });
+    if(roomYardBtn) roomYardBtn.hidden = STAGE === 1;
+    if(allowed.indexOf(activeFriend) < 0) activeFriend = "hoot";
+  }
   function buildQuests(){
-    var pool = [
+    var pool = STAGE === 1 ? [
+      { friend:"hoot", zone:"bed" },
+      { friend:"pip", zone:"bath" },
+      { friend:"hoot", zone:"table" }
+    ] : STAGE === 2 ? [
       { friend:"hoot", zone:"bed" },
       { friend:"pip", zone:"bath" },
       { friend:"barnaby", zone:"table" },
+      { friend:"pip", zone:"door" }
+    ] : STAGE === 3 ? [
       { friend:"ruby", zone:"slide" },
+      { friend:"barnaby", zone:"swing" },
+      { friend:"pip", zone:"garden" },
+      { friend:"hoot", zone:"bed" },
+      { friend:"ruby", zone:"bath" }
+    ] : [
       { friend:"hoot", zone:"garden" },
-      { friend:"pip", zone:"swing" }
+      { friend:"pip", zone:"swing" },
+      { friend:"ruby", zone:"slide" },
+      { friend:"barnaby", zone:"table" },
+      { friend:"pip", zone:"bath" },
+      { friend:"hoot", zone:"door" }
     ];
     for(var i = pool.length - 1; i > 0; i--){
       var j = Math.floor(Math.random() * (i + 1));
@@ -2636,9 +2666,22 @@ window.__HOOT_SELF_COACH__=true;
   }
 
   /* Start with Hoot welcoming the child inside the cozy treehouse! */
+  applyStageCast();
   updateFriendDockUI();
   setRoom("inside", true);
   buildQuests();
+  var playHomeBtn = document.getElementById("playHomeBtn");
+  if(playHomeBtn){
+    playHomeBtn.addEventListener("click", function(){
+      try{
+        if(window.parent && window.parent !== window){
+          var close = window.parent.document.getElementById("game-close");
+          if(close){ close.click(); return; }
+        }
+      }catch(e){}
+      location.href = "../index.html";
+    });
+  }
 
   var playBtn = document.getElementById("playBtn");
   var tapGate = document.getElementById("tapGate");

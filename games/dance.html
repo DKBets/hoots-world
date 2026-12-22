@@ -50,7 +50,7 @@
   #danceStage{ position:relative; z-index:10; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:2px 12px; }
   #discoBall{ width:72px; height:78px; min-width:64px; min-height:64px; background:none; border:none; padding:0; cursor:pointer; }
   #discoBall svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 0 18px rgba(255,255,255,.65)); }
-  #hootDancer{ width:clamp(110px, 18vh, 168px); min-width:64px; min-height:64px; background:none; border:none; padding:0; cursor:pointer; filter:drop-shadow(0 12px 18px rgba(0,0,0,.46)); }
+  #hootDancer{ width:clamp(168px, 28vh, 240px); min-width:64px; min-height:64px; background:none; border:none; padding:0; cursor:pointer; filter:drop-shadow(0 12px 18px rgba(0,0,0,.46)); }
   #hootDancer svg{ width:100%; height:auto; display:block; overflow:visible; }
   #hootDancer.groove svg{ animation:grooveBob .5s ease-in-out infinite alternate; }
   @keyframes grooveBob{ from{transform:translateY(0) rotate(-3deg)} to{transform:translateY(-8px) rotate(3deg)} }
@@ -69,7 +69,7 @@
   @keyframes mvStomp{ 0%,100%{transform:translateY(0)} 30%{transform:translateY(10px) scale(1.12,.86)} 65%{transform:translateY(-14px)} }
   @keyframes mvWave{ 0%,100%{transform:rotate(0)} 25%{transform:rotate(14deg) translateY(-8px)} 70%{transform:rotate(-14deg) translateY(-8px)} }
   #stage.frozen #hootDancer svg{ animation-play-state:paused !important; filter:drop-shadow(0 0 18px #7dd3fc); }
-  #goalCue{ min-height:44px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:28px; }
+  #goalCue{ min-height:72px; min-width:72px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:52px; background:rgba(255,253,247,.92); color:#1b1640; border:4px solid #fff; border-radius:24px; padding:4px 14px; }
   #comboBar{ display:none; align-items:center; gap:8px; }
   #comboBar.show{ display:flex; }
   .combo-orb{ width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.2); display:grid; place-items:center; font-size:22px; border:3px solid #fff; }
@@ -80,7 +80,7 @@
   #danceFloor{ position:relative; z-index:15; flex:0 0 auto; padding:8px 10px max(10px, env(safe-area-inset-bottom)); }
   #tileGrid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
   #tileGrid.few{ grid-template-columns:repeat(3, minmax(0,1fr)); }
-  .dance-tile{ min-height:92px; border:4px solid #fff; border-radius:22px; color:#fff; font-size:40px; cursor:pointer;
+  .dance-tile{ min-height:108px; border:4px solid #fff; border-radius:22px; color:#fff; font-size:56px; cursor:pointer;
     box-shadow:0 6px 0 var(--shade); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; position:relative; }
   .dance-tile .lab{ font:700 14px/1 "Fredoka",sans-serif; }
   .dance-tile.hint{ outline:5px solid #fff36a; box-shadow:0 0 0 6px rgba(255,243,106,.45), 0 6px 0 var(--shade); }
@@ -111,7 +111,10 @@
     #stageRow{ display:flex; position:absolute; right:8px; top:64px; flex-direction:column; }
     #danceStage{ flex-direction:row; }
     #hootDancer{ width:96px; }
-    .dance-tile{ min-height:72px; }
+    .dance-tile{ min-height:64px; font-size:28px; }
+    .dance-tile .lab{ font-size:11px; }
+    #danceFloor{ padding:4px 8px 6px; }
+    #tileGrid{ gap:6px; }
     #danceFloor{ padding-bottom:6px; }
   }
   @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ animation-duration:.01s !important; } }
@@ -132,6 +135,7 @@
       <div class="star-bank" id="starBank" aria-label="Stars"><span class="ico">⭐</span><span id="starCount">0</span></div>
       <button class="hud-pill" id="musicBtn" type="button" aria-label="Music" aria-pressed="true"><span class="ico">🎵</span></button>
       <button class="hud-pill" id="soundBtn" type="button" aria-label="Sound"><span class="ico">🔊</span></button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home"><span class="ico">🏠</span><span class="lab">Home</span></button>
     </div>
   </div>
   <div id="stageRow" aria-label="Growth stage">
@@ -183,12 +187,18 @@
         <svg viewBox="0 0 220 225"><circle cx="110" cy="96" r="49" fill="#a26636"/><ellipse cx="110" cy="158" rx="38" ry="36" fill="#fdecd2"/><circle cx="110" cy="96" r="49" fill="#a26636"/><polygon points="88,72 95,85 109,87 99,96 101,110 88,103 75,110 77,96 67,87 81,85" fill="#fde047"/><polygon points="132,72 139,85 153,87 143,96 145,110 132,103 119,110 121,96 111,87 125,85" fill="#fde047"/><polygon points="110,104 101,118 119,118" fill="#fbbf24"/></svg>
       </div>
       <button id="playBtn" type="button">▶ Tap to Play</button>
+      <div id="gateStages" style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+        <button class="stage-chip" data-stage="1" type="button" aria-label="Little Explorer">🐣</button>
+        <button class="stage-chip" data-stage="2" type="button" aria-label="Young Player">🐥</button>
+        <button class="stage-chip" data-stage="3" type="button" aria-label="Growing Player">🦉</button>
+        <button class="stage-chip" data-stage="4" type="button" aria-label="Big Kid">🌟</button>
+      </div>
     </div>
   </div>
 
   <div id="winOverlay" hidden>
     <div class="win-card">
-      <div class="win-icons">🪩 🦉 🎶</div>
+      <div id="winMsg" style="font:700 26px Fredoka,sans-serif; margin-bottom:6px">You danced with Hoot!</div>
       <div class="win-icons">⭐ ⭐ ⭐</div>
       <button id="againBtn" type="button">🔁 Play Again</button>
       <button id="homeBtn" type="button">🏠 Home</button>
@@ -473,7 +483,7 @@
     combo = next;
     comboBar.classList.add("show");
     renderCombo(-1);
-    goalCue.textContent = "👀 🦉";
+    goalCue.textContent = "👀";
     if(speak) speakGuide();
     playSongBit();
     var stepMs = stageNum === 1 ? 900 : 740;
@@ -490,7 +500,7 @@
       if(dead || mode !== "follow") return;
       phase = "copy";
       renderCombo(-1);
-      goalCue.textContent = "👆 " + ((MOVES.filter(function(m){ return m.id === combo[0]; })[0] || {}).emo || "⭐");
+      goalCue.textContent = ((MOVES.filter(function(m){ return m.id === combo[0]; })[0] || {}).emo || "⭐");
       if(hasHootClip("say-your-turn")) say("say-your-turn", false);
       highlightMove(combo[0], true);
       armIdle();
@@ -542,7 +552,7 @@
           timers.push(setTimeout(function(){ if(!dead && mode === "follow") startFollowRound(false); }, 1100));
         }
       } else {
-        goalCue.textContent = "👆 " + ((MOVES.filter(function(m){ return m.id === combo[step]; })[0] || {}).emo || "⭐");
+        goalCue.textContent = ((MOVES.filter(function(m){ return m.id === combo[step]; })[0] || {}).emo || "⭐");
         if(stageNum <= 2) highlightMove(combo[step], true);
         armIdle();
       }
@@ -647,6 +657,7 @@
     unlockAudioOnce();
     started = true;
     tapGate.hidden = true;
+    document.getElementById("stageRow").hidden = true;
     startMusic();
     speakGuide();
     armIdle();
@@ -677,6 +688,7 @@
   });
   document.getElementById("againBtn").addEventListener("click", function(){ unlockAudioOnce(); resetRound(); });
   document.getElementById("homeBtn").addEventListener("click", goHome);
+  document.getElementById("playHomeBtn").addEventListener("click", goHome);
   document.querySelectorAll(".stage-chip").forEach(function(b){
     b.addEventListener("click", function(){
       stageNum = parseInt(b.dataset.stage, 10);
