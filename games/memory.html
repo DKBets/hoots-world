@@ -12,6 +12,7 @@ window.__HOOT_SELF_COACH__=true;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>Memory Match Meadow</title>
+<link rel="icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -480,6 +481,8 @@ window.__HOOT_SELF_COACH__=true;
     background:rgba(18,54,32,.46); padding:16px;
   }
   #startOverlay[hidden]{ display:none !important; }
+  #stage:not(.is-playing) #boardFrame{ visibility:hidden; }
+  .win-message{ margin:8px 8px 4px; font-size:26px; font-weight:800; color:var(--ink); }
   #startCard{
     width:min(92vw,460px); background:var(--cream); border:6px solid #fff; border-radius:36px;
     padding:20px 16px 18px; text-align:center; box-shadow:0 14px 0 rgba(18,74,35,.25);
@@ -572,6 +575,7 @@ window.__HOOT_SELF_COACH__=true;
       <button class="hud-pill size-btn" type="button" data-pairs="6" aria-label="Big 12 Cards">🌻<span class="hud-lab">12 Cards</span></button>
       <button class="hud-pill round" id="hintBtn" type="button" aria-label="Firefly Peek Hint">✨</button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="hud-lab">Home</span></button>
     </div>
     <div id="starBank" aria-label="Stars collected">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -622,10 +626,11 @@ window.__HOOT_SELF_COACH__=true;
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="You matched every friend!">
       <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+      <p id="winMessage" class="win-message">You matched every pair!</p>
       <div id="winRow"></div>
       <div class="win-btns">
         <button class="win-act" id="againBtn" type="button" aria-label="Play Again">▶ Play Again</button>
-        <button class="win-act" id="levelUpBtn" type="button" aria-label="More cards">🌻 More</button>
+        <button class="win-act" id="levelUpBtn" type="button" hidden aria-label="More cards">🌻 More</button>
         <button id="winHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       </div>
     </div>
@@ -634,12 +639,6 @@ window.__HOOT_SELF_COACH__=true;
   <div id="startOverlay">
     <div id="startCard">
       <div style="font-size:64px;line-height:1">🦉</div>
-      <div class="stage-row" role="group" aria-label="Growth stage">
-        <button class="stage-btn" type="button" data-stage="1">🐣<br>Little</button>
-        <button class="stage-btn" type="button" data-stage="2">🐥<br>Young</button>
-        <button class="stage-btn" type="button" data-stage="3">🦉<br>Growing</button>
-        <button class="stage-btn" type="button" data-stage="4">🦅<br>Big Kid</button>
-      </div>
       <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
@@ -678,7 +677,9 @@ window.__HOOT_SELF_COACH__=true;
     IS_RILEY = qs.get("kid") === "kidb";
     var stageQ = parseInt(qs.get("stage") || "", 10);
     if(stageQ >= 1 && stageQ <= 4) STAGE = stageQ;
-    else if(IS_RILEY) STAGE = 1;
+    else if(IS_RILEY || (function(){ try{ return window.parent && window.parent.__llNameKey && window.parent.__llNameKey()==="kidb"; }catch(e){ return false; } })()) STAGE = 1;
+    else if((function(){ try{ var k=(new URLSearchParams(location.search||"")).get("kid")|| (window.parent&&window.parent.__llNameKey&&window.parent.__llNameKey()) || ""; return k==="kidc"; }catch(e){ return false; } })()) STAGE = 4;
+    else STAGE = 2;
   }catch(e){}
   function pairsForStage(stage){
     if(stage === 1) return 2;
@@ -691,12 +692,12 @@ window.__HOOT_SELF_COACH__=true;
   var winsAtStage = 0;
   var started = false;
   var LETTERS = [
-    {id:"A", emo:"🍎", letter:"A", bg:"#ffe5d9", word:"word-apple"},
+    {id:"A", emo:"🍎", letter:"A", bg:"#ffe5d9", word:"teach-apple"},
     {id:"B", emo:"🎈", letter:"B", bg:"#fff0cc", word:"word-balloon"},
     {id:"C", emo:"🐱", letter:"C", bg:"#dcf7dc", word:"word-cat"},
     {id:"D", emo:"🐶", letter:"D", bg:"#fff6c7", word:"word-dog"},
     {id:"F", emo:"🐟", letter:"F", bg:"#e8eef7", word:"word-fish"},
-    {id:"S", emo:"☀️", letter:"S", bg:"#ffe0ee", word:"word-sun"}
+    {id:"S", emo:"☀️", letter:"S", bg:"#ffe0ee", word:"word-sunshine"}
   ];
   var COUNTS = [
     {id:"1", n:1, emo:"⭐", bg:"#fff6c7"},
@@ -868,10 +869,10 @@ window.__HOOT_SELF_COACH__=true;
     clearVoice(true);
     enqueue(an.word+".mp3");
   }
-  function speakMatch(an){
+  function speakMatch(an, alreadyNamed){
     clearVoice(true);
     if(an && an.snd && hasClip(an.snd)) enqueue(an.snd+".mp3");
-    else if(an && an.word && hasClip(an.word)) enqueue(an.word+".mp3");
+    else if(!alreadyNamed && an && an.word && hasClip(an.word)) enqueue(an.word+".mp3");
     var pr=PRAISE[praiseIdx%PRAISE.length]; praiseIdx++;
     if(!hasClip(pr.replace(".mp3",""))) pr="hoot-great-job.mp3";
     enqueue(pr);
@@ -1080,7 +1081,7 @@ window.__HOOT_SELF_COACH__=true;
       showSparkleArc(prev, btn);
       hootMeadow.classList.remove("celebrate"); void hootMeadow.offsetWidth; hootMeadow.classList.add("celebrate");
       renderPairTray();
-      speakMatch(an);
+      speakMatch(an, true);
 
       setTimeout(function(){
         if(dead) return;
@@ -1127,8 +1128,10 @@ window.__HOOT_SELF_COACH__=true;
       st[i].classList.remove("lit");
       (function(el,ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(st[i], 180+i*180);
     }
-    levelUpBtn.style.display=(pairGoal<6)?"inline-flex":"none";
-    levelUpBtn.innerHTML=(pairGoal===2)?"🌼 6 Cards":(pairGoal===3?"🌻 8 Cards":"🌻 12 Cards");
+    levelUpBtn.hidden = true;
+    levelUpBtn.style.display = "none";
+    var memMsg = document.getElementById("winMessage");
+    if(memMsg) memMsg.textContent = matchMode==="letter" ? "You matched every letter!" : (matchMode==="count" ? "You matched every number!" : "You matched every pair!");
     winsAtStage++;
     winOverlay.hidden=false;
     spawnConfetti(42);
@@ -1169,6 +1172,15 @@ window.__HOOT_SELF_COACH__=true;
     stars=0; starCount.textContent="0";
     startRound(false);
   });
+  $("playHomeBtn").addEventListener("click",function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href="index.html";
+  });
   $("winHomeBtn").addEventListener("click",function(){
     try{
       if(window.parent && window.parent!==window){
@@ -1199,6 +1211,7 @@ window.__HOOT_SELF_COACH__=true;
   $("playBtn").addEventListener("click",function(){
     unlockAudioOnce(); audio(); flipSfx();
     started=true;
+    $("stage").classList.add("is-playing");
     $("startOverlay").hidden=true;
     startRound(true);
   });

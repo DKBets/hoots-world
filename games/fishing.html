@@ -12,6 +12,7 @@ window.__HOOT_SELF_COACH__=true;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>Letter Fishing</title>
+<link rel="icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -847,6 +848,7 @@ window.__HOOT_SELF_COACH__=true;
     transition:transform .12s;
   }
   #againBtn:active, .win-btn:active{ transform:translateY(4px) scale(.96); }
+  .win-message{ margin:6px 8px 8px; font-size:26px; font-weight:800; color:var(--ink); }
   #winHomeBtn{
     min-width:150px; min-height:74px; padding:0 22px; border-radius:999px; border:4px solid #fff;
     background:linear-gradient(180deg,#7ec8ff,#3b82f6); color:#fff;
@@ -1018,6 +1020,7 @@ window.__HOOT_SELF_COACH__=true;
       <button class="hud-pill mode-btn active" id="modeQuestBtn" type="button" aria-label="Letter Quest Mode" aria-pressed="true">🎣<span class="hud-lab">Quest</span></button>
       <button class="hud-pill mode-btn" id="modeFreeBtn" type="button" aria-label="Free Fishing Mode" aria-pressed="false">🐠<span class="hud-lab">Free</span></button>
       <button class="hud-pill hud-round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="hud-lab">Home</span></button>
     </div>
     <div id="starBank" aria-label="Stars collected">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -1247,6 +1250,7 @@ window.__HOOT_SELF_COACH__=true;
     <div id="winCard" role="dialog" aria-modal="true" aria-label="You caught all 5 letter fish!">
       <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
       <div id="winTrophy" aria-hidden="true">🎣🌟</div>
+      <p id="winMessage" class="win-message">You caught every letter fish!</p>
       <div id="winChips"></div>
       <div class="win-btns">
         <button id="againBtn" type="button" aria-label="Play Again">▶ Play Again</button>
@@ -1258,12 +1262,6 @@ window.__HOOT_SELF_COACH__=true;
   <div id="startOverlay">
     <div id="startCard">
       <div style="font-size:64px;line-height:1">🦉</div>
-      <div class="stage-row" role="group" aria-label="Growth stage">
-        <button class="stage-btn" type="button" data-stage="1">🐣<br>Little</button>
-        <button class="stage-btn" type="button" data-stage="2">🐥<br>Young</button>
-        <button class="stage-btn" type="button" data-stage="3">🦉<br>Growing</button>
-        <button class="stage-btn" type="button" data-stage="4">🦅<br>Big Kid</button>
-      </div>
       <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
@@ -1341,6 +1339,7 @@ window.__HOOT_SELF_COACH__=true;
     var stageQ=parseInt(new URLSearchParams(window.location.search).get("stage")||"",10);
     if(stageQ>=1 && stageQ<=4) STAGE=stageQ;
     else if(isKidB()) STAGE=1;
+    else STAGE=2;
   }catch(e){ if(isKidB()) STAGE=1; }
   var RILEY_MODE=STAGE===1 || isKidB();
   function applyFishStage(){
@@ -2228,9 +2227,10 @@ window.__HOOT_SELF_COACH__=true;
     });
     var st=winStars.children;
     for(var i=0;i<st.length;i++){
-      st[i].classList.remove("lit");
-      (function(el,ms){ setTimeout(function(){ el.classList.add("lit"); },ms); })(st[i], 180+i*150);
+      st[i].classList.add("lit");
     }
+    var fishMsg=document.getElementById("winMessage");
+    if(fishMsg) fishMsg.textContent = mode==="free" ? "You filled the bucket with 5 fish!" : "You caught every letter fish!";
     clearVoice(true);
     enqueue(pickClip("hoot-fish-win", "hoot-win-yay.mp3"),"win","",null);
     winOverlay.hidden=false;
@@ -2311,6 +2311,15 @@ window.__HOOT_SELF_COACH__=true;
   $("againBtn").addEventListener("click",function(){
     audio(); starSfx();
     startNewRound(false);
+  });
+  $("playHomeBtn").addEventListener("click",function(){
+    try{
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href="index.html";
   });
   $("winHomeBtn").addEventListener("click",function(){
     try{

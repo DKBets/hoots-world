@@ -11,6 +11,7 @@ window.__HOOT_SELF_COACH__=true;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>Safari Jeep Photo Adventure</title>
+<link rel="icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -84,6 +85,15 @@ window.__HOOT_SELF_COACH__=true;
   #starPill.pop{ animation:pillPop .46s cubic-bezier(.34,1.85,.5,1); }
   @keyframes pillPop{ 0%{ transform:scale(1); } 50%{ transform:scale(1.22) rotate(-4deg); } 100%{ transform:scale(1); } }
 
+  #playHomeBtn{
+    width:66px; height:66px; min-width:64px; min-height:64px;
+    border-radius:50%; border:4px solid #fffdf5;
+    background:linear-gradient(180deg,#fffef8,#fef0c0);
+    font-size:28px; cursor:pointer;
+    box-shadow:0 6px 0 var(--outline);
+  }
+  .win-message{ margin:0 0 12px; font-size:26px; font-weight:800; color:var(--ink); }
+  .want-lab{ font-size:22px; }
   #soundBtn{
     width:66px; height:66px; min-width:64px; min-height:64px;
     border-radius:50%;
@@ -419,6 +429,7 @@ window.__HOOT_SELF_COACH__=true;
     <div class="hud-right">
       <div id="starPill" aria-label="Photos earned">⭐ <span id="starCount">0</span></div>
       <button id="soundBtn" type="button" aria-label="Toggle sound">🔊</button>
+      <button id="playHomeBtn" type="button" aria-label="Home">🏠</button>
     </div>
   </div>
 
@@ -435,6 +446,7 @@ window.__HOOT_SELF_COACH__=true;
       <div class="album-header">
         <span class="album-stars" aria-hidden="true">⭐📸🦁⭐</span>
       </div>
+      <p id="winMessage" class="win-message">Your safari album is full!</p>
       <div id="winAlbumGrid" class="album-grid"></div>
       <div class="win-btns">
         <button id="againBtn" class="big-play" type="button">▶ Play Again</button>
@@ -448,12 +460,6 @@ window.__HOOT_SELF_COACH__=true;
   <div id="startOverlay">
     <div id="startCard">
       <div style="font-size:64px;line-height:1">🦉</div>
-      <div class="stage-row" role="group" aria-label="Growth stage">
-        <button class="stage-btn" type="button" data-stage="1">🐣<br>Little</button>
-        <button class="stage-btn" type="button" data-stage="2">🐥<br>Young</button>
-        <button class="stage-btn" type="button" data-stage="3">🦉<br>Growing</button>
-        <button class="stage-btn" type="button" data-stage="4">🦅<br>Big Kid</button>
-      </div>
       <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
   </div>
@@ -474,6 +480,7 @@ window.__HOOT_SELF_COACH__=true;
     var stageQ = parseInt(new URLSearchParams(location.search).get("stage") || "", 10);
     if(stageQ >= 1 && stageQ <= 4) STAGE = stageQ;
     else if(isKidB) STAGE = 1;
+    else STAGE = 2;
   }catch(e){ if(isKidB) STAGE = 1; }
   var TARGET_PHOTOS = STAGE === 1 ? 3 : (STAGE === 2 ? 4 : 6);
   var FIND_NAMED = STAGE >= 3;
@@ -1153,7 +1160,7 @@ window.__HOOT_SELF_COACH__=true;
     activeAnimal = {
       id: nextMeta.id,
       meta: nextMeta,
-      x: W + 160,
+      x: Math.min(W - 36, W * 0.82),
       y: L.spotY,
       stage: "entering", /* "entering" | "spotlight" | "celebrating" | "exiting" */
       enterT: 0,
@@ -1189,8 +1196,8 @@ window.__HOOT_SELF_COACH__=true;
     }
     var want = document.getElementById("wantedSafari");
     if(want){
-      want.classList.toggle("show", FIND_NAMED);
-      want.innerHTML = FIND_NAMED ? (ANIMAL_SVGS[nextMeta.id] || "") : "";
+      want.classList.add("show");
+      want.innerHTML = (ANIMAL_SVGS[nextMeta.id] || "") + '<span class="want-lab">📷</span>';
     }
     syncHud();
   }
@@ -1353,7 +1360,7 @@ window.__HOOT_SELF_COACH__=true;
     state.photos = [];
     state.stars = 0;
     state.queue = buildSafariOrder();
-    state.driveCooldown = isBoot ? 0.55 : 0.45;
+    state.driveCooldown = 0;
     state.idleTimer = 0;
     state.idleSpokenCount = 0;
     activeAnimal = null;
@@ -1365,6 +1372,7 @@ window.__HOOT_SELF_COACH__=true;
     confetti.length = 0;
     winOverlay.hidden = true;
     buildAlbumBar();
+    spawnNextAnimal();
     syncHud();
     if(isBoot){
       speakSafariGuide("hoot-saf-welcome", "hoot-welcome", true);
@@ -1471,6 +1479,15 @@ window.__HOOT_SELF_COACH__=true;
   againBtn.addEventListener("click", function(){
     unlockAudioOnce();
     startNewSafari(false);
+  });
+  document.getElementById("playHomeBtn").addEventListener("click", function(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
   });
   document.getElementById("winHomeBtn").addEventListener("click", function(){
     try{
@@ -2336,6 +2353,7 @@ window.__HOOT_SELF_COACH__=true;
   var lastTime = performance.now();
 
   function update(dt){
+    if(!started){ tAcc += dt; return; }
     tAcc += dt;
     var L = getLayout();
 
@@ -2650,6 +2668,7 @@ window.__HOOT_SELF_COACH__=true;
 
   syncStageButtons();
   resize();
+  requestAnimationFrame(render);
 })();
 </script>
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">

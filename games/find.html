@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>Find It!</title>
+<link rel="icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
@@ -354,6 +355,7 @@
   .win-icons{ font-size:48px; letter-spacing:8px; margin-bottom:8px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; }
   .win-icons svg{ width:48px; height:48px; }
   .win-stars{ font-size:42px; margin-bottom:14px; }
+  .win-message{ margin:8px 12px 6px; font-size:26px; font-weight:800; color:#1b354b; }
   .win-btns{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; }
   #againBtn, .win-btn{
     min-width:140px;
@@ -516,6 +518,7 @@
       <button class="hud-pill" id="modeNightBtn" type="button" aria-label="Night Flashlight" aria-pressed="false">🔦<span class="hud-lab">Night</span></button>
       <button class="hud-pill" id="modeToyBtn" type="button" aria-label="Surprise Toybox" aria-pressed="false">🎁<span class="hud-lab">Toybox</span></button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="hud-lab">Home</span></button>
     </div>
 
     <button id="targetPill" type="button" aria-label="Hear what to find">
@@ -581,6 +584,7 @@
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="Treasures found">
       <div class="win-icons" id="winIcons">🦋 🦋 🦋</div>
+      <p id="winMessage" class="win-message">You found them all!</p>
       <div class="win-stars">⭐ ⭐ ⭐</div>
       <div class="win-btns">
         <button id="againBtn" class="win-btn" type="button" aria-label="Play Again">▶ Play Again</button>
@@ -604,12 +608,6 @@
           <ellipse cx="110" cy="54" rx="58" ry="13" fill="#22c55e" stroke="#14532d" stroke-width="4.5"/>
           <path d="M74 52 C78 24,142 24,146 52 Z" fill="#16a34a" stroke="#14532d" stroke-width="4.5"/>
         </svg>
-      </div>
-      <div class="stage-row" role="group" aria-label="Growth stage">
-        <button class="stage-btn" type="button" data-stage="1"><span class="emo">🐣</span>Little</button>
-        <button class="stage-btn" type="button" data-stage="2"><span class="emo">🐥</span>Young</button>
-        <button class="stage-btn" type="button" data-stage="3"><span class="emo">🦉</span>Growing</button>
-        <button class="stage-btn" type="button" data-stage="4"><span class="emo">🦅</span>Big Kid</button>
       </div>
       <button id="playBtn" type="button">▶ Tap to Play</button>
     </div>
@@ -636,13 +634,28 @@
 
   /* Four growth stages. kidb starts at Little; everyone else starts at Young unless ?stage= is set. */
   var IS_RILEY = false;
+  function profileStage(isLittle){
+    if(isLittle) return 1;
+    try{
+      var kid = (new URLSearchParams(location.search || "")).get("kid") || "";
+      if(!kid && window.parent && window.parent.__llNameKey) kid = window.parent.__llNameKey() || "";
+      if(kid === "kidb") return 1;
+      if(kid === "kidc") return 4;
+      var band = "";
+      if(window.parent && window.parent.__llShell && window.parent.__llShell.state && window.parent.__llShell.state.profile){
+        band = "";
+      }
+      if(window.parent && window.parent.__llIsLittleKid && !window.parent.__llIsLittleKid()) return 3;
+    }catch(e){}
+    return 2;
+  }
   var STAGE = 2;
   try{
     var qs = new URLSearchParams(window.location.search || "");
     IS_RILEY = qs.get("kid") === "kidb";
     var stageQ = parseInt(qs.get("stage") || "", 10);
     if(stageQ >= 1 && stageQ <= 4) STAGE = stageQ;
-    else if(IS_RILEY) STAGE = 1;
+    else STAGE = profileStage(IS_RILEY);
   }catch(e){}
   var STAGE_CFG = {
     1: { goal:2, distractors:2, easy:true, size:"clamp(92px, 18vw, 128px)" },
@@ -1039,6 +1052,8 @@
         var icons = [];
         for(var k = 0; k < goalCount; k++) icons.push(curTarget.emo);
         winIcons.textContent = icons.join(" ");
+        var winMsg = document.getElementById("winMessage");
+        if(winMsg) winMsg.textContent = "You found every " + curTarget.id + "!";
         var winClip = resolveClip("hoot-fnd-win", PRAISE[roundIdx % PRAISE.length]);
         sayClips([numClip, winClip], true);
         var tok = ++roundTok;
@@ -1155,6 +1170,19 @@
     winOverlay.hidden = true;
     roundIdx++;
     startCurrent(false);
+  });
+  function goHomeNow(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
+  }
+  document.getElementById("playHomeBtn").addEventListener("click", function(){
+    unlockAudioOnce();
+    goHomeNow();
   });
   document.getElementById("winHomeBtn").addEventListener("click", function(){
     try{
@@ -1371,6 +1399,8 @@
   function showPeekWin(){
     showerConfetti();
     winIcons.innerHTML = peekFound.map(function(f){ return f.svg; }).join("");
+    var peekMsg = document.getElementById("winMessage");
+    if(peekMsg) peekMsg.textContent = playMode === "surprise" ? "You found the toy-box surprises!" : "You found every hiding friend!";
     winOverlay.hidden = false;
     winsAtStage++;
     var nextBtn = document.getElementById("nextStageBtn");
