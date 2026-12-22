@@ -12,9 +12,42 @@ Format for every file: MP3, mono, 24,000 Hz, 64 kb/s, one spoken line per file.
 Do not use Hoot's voice, browser speech synthesis, or any other speaker.
 Do not say the tutor is Hoot. Do not use a child's personal name.
 
-`kidc-greet.mp3` is listed only as a voice reference. Its current words are "Hi, Caitlin. I'm Hoot, your tutor. Let's learn something new together." That line is no longer played. The replacement is `pc-greet.mp3`.
+`kidc-greet.mp3` is listed only as a voice reference. Its current words are "Hi Kaitlyn, I'm Hoot, your tutor. Let's learn something new together." That line is no longer played. Until `pc-greet.mp3` is recorded, Profile C plays the existing Lily clip `tut-owl-hello.mp3` ("Hello, let's get started.") when the profile is picked.
 
-Until a file below is recorded, the tutor still shows the same words on screen and stays silent for that line.
+Keep Kaitlyn's name out of every new recording below. Existing clips may already use her name; do not add it to new lines.
+
+## Existing Lily clips reused now
+
+These already-recorded clips play where the words fit. They are not new requests.
+
+| Clip | Words | Where it plays |
+| --- | --- | --- |
+| `tut-owl-hello.mp3` | Hello, let's get started. | Profile C is picked |
+| `std-watch.mp3` | Watch how this example works one step at a time. | Worked example |
+| `std-together.mp3` | Now let's try two together. The hints are there if you want them. | Guided practice |
+| `std-yourturn.mp3` | Your turn, five problems on your own. You've got this. | Quiz start |
+| `std-notyet.mp3` | Not yet, try again. Here's a hint. | A missed try |
+| `std-heres-how.mp3` | Here's how it works. | Worked solution, and homework help after a solved problem |
+| `std-correct.mp3` | Correct. You got it. | A right answer |
+| `std-correct-first.mp3` | Correct. First try. Well done. | A first-try right answer |
+| `kidc-reteach.mp3` | That's okay. Let me show you that a different way. | Reteach, and homework help when the question needs another look |
+| `kidc-recap.mp3` | So remember what you learned in this lesson. You did the hard part yourself. | Lesson recap |
+| `std-{lesson}-learn1.mp3`, `learn2`, `vocab` | The recorded lesson explanation | Lesson start, and Hear the lesson explanation |
+
+## On-screen tutor lines with no matching recording
+
+These stay silent. The words stay on screen. Do not fill them with Hoot's voice or browser speech.
+
+- Homework help intro: "Type your homework question. Your tutor will give you a hint first, then walk through the steps with you. Math, reading, science, and history all belong here."
+- Homework help note: "Type the question in words. Your tutor helps you think it through. A photo or a full essay is not something this tutor can take in."
+- Check yourself: "Try one short question before the worked example. A miss just means we look again."
+- Tutor notes: the longer written explanation on each Grade 7 lesson. The shorter recorded lesson explanation still plays.
+- Homework hints, steps, and check questions. These change with the problem she types.
+- Review card: "Miss a quiz question or bring a homework problem, and your tutor will remember it here."
+- Review card: "Your tutor remembers topics that were hard, so you can come back to them."
+- The new lines requested below, until Muse records them. The reused clips above cover the moments that already have matching words.
+
+Until a requested file below is recorded, that requested line stays silent.
 
 ## New lines
 

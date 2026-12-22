@@ -453,7 +453,12 @@
   }
   function stdSay(files, append) {
     if (!append) stdStop();
-    (files || []).forEach(function (f) { if (f) stdQueue.push(f); });
+    (files || []).forEach(function (f) {
+      if (!f) return;
+      if (/hoot-/i.test(f) || f === "kidc-greet.mp3" || f === "owl-hello.mp3") return;
+      try { (window.__pcVoiceLog = window.__pcVoiceLog || []).push(f); } catch (e) {}
+      stdQueue.push(f);
+    });
     stdNext();
   }
   function stdStop() {
@@ -594,7 +599,7 @@
       var teach = tutor && tutor.teachFor ? tutor.teachFor(lesson) : (lesson.teach || []);
       var teachHtml = teach.length
         ? '<div class="hs-teach"><p class="hs-sec-kicker"><span>TUTOR NOTES</span></p>' + teach.map(function (p) { return '<p class="hs-learn-p">' + esc(p) + "</p>"; }).join("") +
-          '<button type="button" class="hs-btn sm" data-hs-hear="' + esc((tutor && tutor.teachClip && tutor.teachClip(lesson)) || "") + '">Hear the tutor notes</button></div>'
+          '<button type="button" class="hs-btn sm" data-hs-hear="teach" data-lesson-id="' + esc(lesson.id || "") + '">Hear the lesson explanation</button></div>'
         : "";
       shell('<section class="hs-card hs-learn-card">' +
         '<div class="hs-sec-kicker"><span>💡 YOUR TUTOR EXPLAINS</span></div>' +
@@ -834,8 +839,6 @@
             stdSay(["std-heres-how.mp3"]);
           }
         };
-        if (window.HootTutorC) window.HootTutorC.playClip("pc-check.mp3");
-        else stdSay(["kidc-reteach.mp3"]);
         return;
       }
       if (what === "next") { if (S.step === 0) watch(); else if (S.step === 1) run(together, "together", function () { run(quiz, "quiz", recap); }); }
@@ -994,9 +997,8 @@
 
     var hear = e.target.closest("[data-hs-hear]");
     if (hear && hear.closest("#ll-obody .hs")) {
-      var clip = hear.getAttribute("data-hs-hear");
-      if (window.HootTutorC) window.HootTutorC.playClip(clip);
-      else if (clip) stdSay([clip]);
+      var id = hear.getAttribute("data-lesson-id") || (cur && cur.lesson && cur.lesson.id) || "";
+      if (id) stdSay(["std-" + id + "-learn1.mp3", "std-" + id + "-learn2.mp3", "std-" + id + "-vocab.mp3"]);
       return;
     }
     var t = e.target.closest("[data-hs],[data-hs-pick],[data-hs-hint]");
@@ -1058,7 +1060,7 @@
     playVault: playVault,
     getVault: getVault,
     isDark: isDarkPref, setDark: setDarkPref, syncDark: syncDarkForProfile,
-    current: function () { return cur && cur.p ? { type: cur.p.type, ans: cur.p.ans, choices: cur.p.choices } : null; }
+    current: function () { return cur && cur.p ? { type: cur.p.type, ans: cur.p.ans, choices: cur.p.choices, orderItems: cur.p.orderItems || null, q: cur.p.q || "" } : null; }
   };
   window.HootStudy = api;
 

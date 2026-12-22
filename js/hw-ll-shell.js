@@ -2818,7 +2818,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     if (!teen && window.HootStudyPro && window.HootStudyPro.stopAmbient) window.HootStudyPro.stopAmbient();
     if (!teen && window.HootTeenArcade && window.HootTeenArcade.stopSound) window.HootTeenArcade.stopSound();
     var h1 = $(".ll-shell-header h1");
-    if (h1) h1.textContent = teen ? "Hoot · Study" : "🌈 Hoot's World";
+    if (h1) h1.textContent = teen ? "Grade 7 tutor" : "🌈 Hoot's World";
     $$("#ll-tabs button").forEach(function (b) {
       var id = b.getAttribute("data-tab");
       var t = TABS.filter(function (x) { return x.id === id; })[0];

@@ -37,6 +37,7 @@
       voiceEl.onended = voiceEl.onerror = null;
       try { voiceEl.pause(); } catch (e) {}
       voiceEl.src = "assets/voice/" + file;
+      try { (window.__pcVoiceLog = window.__pcVoiceLog || []).push(file); } catch (e) {}
       var p = voiceEl.play();
       if (p && p.catch) p.catch(function () {});
     } catch (e) {}
@@ -388,7 +389,11 @@
     return TEACH[lesson.id] || [];
   }
   function teachClip(lesson) {
-    return lesson && lesson.id ? "pc-teach-" + lesson.id + ".mp3" : "";
+    return lesson && lesson.id ? "std-" + lesson.id + "-learn1.mp3" : "";
+  }
+  function teachClips(lesson) {
+    if (!lesson || !lesson.id) return [];
+    return ["std-" + lesson.id + "-learn1.mp3", "std-" + lesson.id + "-learn2.mp3", "std-" + lesson.id + "-vocab.mp3"];
   }
   function isNyDuplicate(title) { return !!NY_DUPES[title]; }
   function displayTag(tag) {
@@ -414,6 +419,9 @@
     var text = String(raw || "").trim();
     var low = text.toLowerCase();
     if (!text) return { ok: false, kind: "empty", title: "Type a problem", steps: ["Paste or type the homework problem, including the numbers."] };
+
+    var guidedFirst = guideHomework(text, low);
+    if (guidedFirst) return guidedFirst;
 
     var m = firstMatch(/(-?\d+(?:\.\d+)?)\s*%\s*of\s*(-?\d+(?:\.\d+)?)/i, text);
     if (m) {
@@ -556,38 +564,89 @@
       }
     }
 
+    var guided = guideHomework(text, low);
+    if (guided) return guided;
+
     var topic = matchTopic(low);
     if (topic) {
       return {
-        ok: false,
-        kind: "topic",
+        ok: true,
+        kind: "guided",
         title: topic.title,
         std: topic.std,
         lessonId: topic.id,
+        hints: [topic.method, "Say what the question is asking before you choose an answer.", "Open the matching lesson if you want the full explanation."],
         steps: [
-          "I matched this to " + topic.title + " (" + topic.std + ").",
+          "Read the question once and underline what it asks you to find.",
           topic.method,
-          "I can walk through a typed Grade 7 math problem with numbers. For this reading, science, or history question, open the lesson and I will teach it, then check your understanding."
+          "Try your answer, then check it against the lesson idea. I will not skip the thinking for you."
         ],
-        limit: "This helper solves typed Grade 7 math patterns. It does not write essays or invent facts for open-ended questions."
+        limit: ""
       };
     }
 
     return {
       ok: false,
       kind: "limit",
-      title: "I need a clearer Grade 7 problem",
+      title: "Let's make the question clearer",
+      hints: ["Write the numbers and what you need to find.", "If it is a reading question, paste the sentence with the hard word.", "If it is science or history, name the topic, such as cells or the Constitution."],
       steps: [
-        "I can solve typed problems about unit rates, percents, tax, tip, discount, percent change, integers, two-step equations, circles, scale drawings, and angle pairs.",
-        "Include the numbers and what you need to find, for example: \"6 tickets cost $42. What is the price of one ticket?\"",
-        "For a reading, science, or history question, name the topic and I will point you to the matching lesson."
+        "I can walk you through Grade 7 math, including word problems with more than one step.",
+        "I can also guide reading, science, and history questions with hints, then the steps.",
+        "I cannot read a photo or write a whole essay for you. Type the question and I will help you work it out."
       ],
-      limit: "This tutor works inside the app with no outside AI service. It cannot read a photo of homework or solve every possible problem."
+      limit: ""
     };
   }
 
+  function guideHomework(text, low) {
+    var bank = [
+      { re: /famished|extremely hungry|long trek/, title: "Context clues", std: "7L4a", lessonId: "e7-context", hints: ["Cover the hard word and read the rest of the sentence.", "They ate every crumb, so how did they feel?", "The clue is the result: they ate everything."], steps: ["Find the clue words around famished.", "They ate every crumb after a long trek.", "Famished means extremely hungry."], check: "What clue in the sentence tells you the meaning?" },
+      { re: /central idea|main idea|mostly about/, title: "Central idea", std: "7R2", lessonId: "e7-central-idea", hints: ["A detail covers one sentence. The central idea covers the whole passage.", "Ask: what is this mostly about, and why does it matter?", "Cross out choices that are true but too small."], steps: ["Read the whole passage, not just the first sentence.", "Name what every part supports.", "Choose the idea the details prove, not one detail."], check: "Does every sentence support your choice?" },
+      { re: /nucleus|organelle|holds the cell.?s dna|dna/, title: "Cells", std: "MS-LS1-1", lessonId: "s7-cells", hints: ["Think of the cell as a factory. Who holds the instructions?", "DNA is the cell's instructions.", "The nucleus holds DNA and controls the cell."], steps: ["Name the job in the question.", "Match that job to one organelle.", "The nucleus holds the cell's DNA."], check: "Which organelle holds DNA?" },
+      { re: /photosynth|chloroplast|plants make food/, title: "Photosynthesis", std: "MS-LS1-6", lessonId: "s7-photo", hints: ["Photosynthesis builds sugar. Respiration releases energy from sugar.", "Plants need light, water, and carbon dioxide.", "The products are sugar and oxygen."], steps: ["Decide whether the question is about making food or using food.", "Photosynthesis happens in chloroplasts.", "Plants take in carbon dioxide and water and make sugar and oxygen."], check: "What does photosynthesis produce?" },
+      { re: /new amsterdam|dutch colony|new netherland/, title: "Colonial New York", std: "7.2", lessonId: "ss7-colonies", hints: ["The Dutch colony was New Netherland.", "Its capital was on Manhattan.", "The English renamed it New York in 1664."], steps: ["Name the country that first built the colony.", "The Dutch capital on Manhattan was New Amsterdam.", "New Amsterdam later became New York City."], check: "What was New York City called under the Dutch?" },
+      { re: /three sisters|haudenosaunee|longhouse/, title: "Native Americans of New York", std: "7.1", lessonId: "ss7-native", hints: ["The Three Sisters were crops grown together.", "They were corn, beans, and squash.", "Haudenosaunee families lived in longhouses."], steps: ["Connect the clue to the people or the crop.", "Corn, beans, and squash were planted together.", "Those three crops are the Three Sisters."], check: "What were the Three Sisters?" },
+      { re: /stamp act|no taxation without representation/, title: "Road to revolution", std: "7.3", lessonId: "ss7-road-rev", hints: ["Britain taxed the colonies after the French and Indian War.", "Colonists had no representatives in Parliament.", "The Stamp Act taxed printed paper."], steps: ["Put the cause first: war debt led to new taxes.", "Colonists protested taxation without representation.", "The Stamp Act of 1765 taxed printed paper."], check: "What did the Stamp Act tax?" }
+    ];
+    for (var i = 0; i < bank.length; i++) {
+      if (bank[i].re.test(low)) {
+        return { ok: true, kind: "guided", title: bank[i].title, std: bank[i].std, lessonId: bank[i].lessonId, hints: bank[i].hints, steps: bank[i].steps, check: bank[i].check, limit: "" };
+      }
+    }
+    if (/off|discount/.test(low) && /tax/.test(low) && nlist(text).length >= 3) {
+      var nums = nlist(text);
+      var price = nums[0], offPct = nums[1], taxPct = nums[2];
+      if (price < offPct) { price = nums[2]; offPct = nums[0]; taxPct = nums[1]; }
+      var off = r2(price * offPct / 100), sale = r2(price - off), tax = r2(sale * taxPct / 100), total = r2(sale + tax);
+      return { ok: true, kind: "multistep", title: "Discount, then tax", std: "7.RP.3", lessonId: "m7-tax-tip-discount", ans: total,
+        hints: ["Do the discount first. Tax is charged on the sale price, not the original price.", "Find " + offPct + "% of " + money(price) + " and subtract it.", "Then find " + taxPct + "% of the sale price and add it."],
+        steps: [offPct + "% of " + money(price) + " = " + money(off), "Sale price = " + money(price) + " − " + money(off) + " = " + money(sale), taxPct + "% of " + money(sale) + " = " + money(tax), "Total = " + money(sale) + " + " + money(tax) + " = " + money(total)],
+        limit: "" };
+    }
+    if (/whole trip|both parts|altogether/.test(low) && /mile/.test(low) && nlist(text).length >= 4) {
+      var n = nlist(text);
+      var miles = n[0] + n[2], hours = n[1] + n[3];
+      if (hours) {
+        var rate = r2(miles / hours);
+        return { ok: true, kind: "multistep", title: "Unit rate for the whole trip", std: "7.RP.1", lessonId: "m7-unit-rate", ans: rate,
+          hints: ["Add the miles first, then add the hours.", "A unit rate is total miles divided by total hours.", "Do not average the two speeds unless the times are equal."],
+          steps: ["Total miles = " + n[0] + " + " + n[2] + " = " + miles, "Total hours = " + n[1] + " + " + n[3] + " = " + hours, "Unit rate = " + miles + " ÷ " + hours + " = " + rate + " miles per hour"],
+          limit: "" };
+      }
+    }
+    return null;
+  }
+
   function done(kind, title, std, lessonId, steps, ans) {
-    return { ok: true, kind: kind, title: title, std: std, lessonId: lessonId, steps: steps, ans: ans, limit: "" };
+    return {
+      ok: true, kind: kind, title: title, std: std, lessonId: lessonId, steps: steps, ans: ans, limit: "",
+      hints: [
+        "Read what the question asks you to find before you calculate.",
+        steps[0] || "Write the first step.",
+        "Check the answer by working backward."
+      ]
+    };
   }
 
   var TOPICS = [
@@ -624,15 +683,15 @@
     return '<section class="ll-card tc-hw" id="tc-hw">' +
       '<p class="tc-kicker">Homework help</p>' +
       "<h2>Stuck on a problem?</h2>" +
-      '<p class="hoot-line">Type the homework problem. Your tutor walks through the steps. This works inside the app, with no outside AI service. It solves typed Grade 7 math patterns and points reading, science, and history questions to the matching lesson.</p>' +
+      '<p class="hoot-line">Type your homework question. Your tutor will give you a hint first, then walk through the steps with you. Math, reading, science, and history all belong here.</p>' +
       '<form class="tc-hw-form" data-hw="1">' +
       '<label class="cb-lab" for="tc-hw-in">Your problem</label>' +
-      '<textarea id="tc-hw-in" name="hw" rows="3" maxlength="280" placeholder="Example: 6 tickets cost $42. What is the price of one ticket?"></textarea>' +
+      '<textarea id="tc-hw-in" name="hw" rows="3" maxlength="400" placeholder="Example: 6 tickets cost $42. What is the price of one ticket?"></textarea>' +
       '<div class="tc-hw-acts"><button type="submit" class="ll-btn pri">Explain it step by step</button>' +
-      '<button type="button" class="ll-btn" data-hw-hear="pc-hw-intro.mp3">Hear your tutor</button></div>' +
+      '<button type="button" class="ll-btn" data-hw-hear="">Hear your tutor</button></div>' +
       "</form>" +
       '<div class="tc-hw-out" id="tc-hw-out" hidden></div>' +
-      '<p class="tc-hw-limit">Limit: photos, long essays, and problems outside these Grade 7 patterns are not fully solved here.</p>' +
+      '<p class="tc-hw-limit">Type the question in words. Your tutor helps you think it through. A photo or a full essay is not something this tutor can take in.</p>' +
       "</section>";
   }
 
@@ -640,11 +699,15 @@
     var steps = (result.steps || []).map(function (s, i) {
       return '<li><b>Step ' + (i + 1) + ".</b> " + esc(s) + "</li>";
     }).join("");
-    var hear = result.ok ? "pc-hw-solved.mp3" : result.kind === "topic" ? "pc-hw-topic.mp3" : "pc-hw-limit.mp3";
+    var hints = (result.hints || []).map(function (h, i) {
+      return '<p class="tc-hw-hint" data-hint-i="' + i + '"' + (i ? " hidden" : "") + "><b>Hint " + (i + 1) + ".</b> " + esc(h) + "</p>";
+    }).join("");
+    var hear = result.ok ? "std-heres-how.mp3" : "kidc-reteach.mp3";
     return '<div class="tc-hw-card' + (result.ok ? " ok" : "") + '">' +
       "<h3>" + esc(result.title) + (result.std ? ' <small>' + esc(result.std) + "</small>" : "") + "</h3>" +
-      "<ol>" + steps + "</ol>" +
-      (result.limit ? '<p class="tc-hw-limit">' + esc(result.limit) + "</p>" : "") +
+      (hints ? '<div class="tc-hw-hints">' + hints + '<button type="button" class="ll-btn sm" data-hw-hint="1">Another hint</button></div>' : "") +
+      '<details class="tc-hw-steps"><summary>Show the steps</summary><ol>' + steps + "</ol></details>" +
+      (result.check ? '<p class="tc-hw-check"><b>Check yourself.</b> ' + esc(result.check) + "</p>" : "") +
       '<div class="tc-hw-acts">' +
       '<button type="button" class="ll-btn" data-hw-hear="' + hear + '">Hear your tutor</button>' +
       (result.lessonId ? '<button type="button" class="ll-btn pri" data-hw-lesson="' + esc(result.lessonId) + '">Open the matching lesson</button>' : "") +
@@ -692,12 +755,21 @@
       if (out) {
         out.hidden = false;
         out.innerHTML = homeworkResultHtml(result);
+        try { out.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (err) {}
       }
-      playClip(result.ok ? "pc-hw-solved.mp3" : result.kind === "topic" ? "pc-hw-topic.mp3" : "pc-hw-limit.mp3");
+      playClip(result.ok ? "std-heres-how.mp3" : "kidc-reteach.mp3");
     });
   }
 
   document.addEventListener("click", function (e) {
+    var hintBtn = e.target && e.target.closest ? e.target.closest("[data-hw-hint]") : null;
+    if (hintBtn) {
+      var box = hintBtn.closest(".tc-hw-hints");
+      var hidden = box ? box.querySelector(".tc-hw-hint[hidden]") : null;
+      if (hidden) hidden.hidden = false;
+      if (box && !box.querySelector(".tc-hw-hint[hidden]")) hintBtn.hidden = true;
+      return;
+    }
     var hear = e.target && e.target.closest ? e.target.closest("[data-hw-hear]") : null;
     if (hear) { playClip(hear.getAttribute("data-hw-hear")); return; }
     var les = e.target && e.target.closest ? e.target.closest("[data-hw-lesson]") : null;
@@ -713,6 +785,7 @@
     stopClip: stopClip,
     teachFor: teachFor,
     teachClip: teachClip,
+    teachClips: teachClips,
     blurbFor: blurbFor,
     isNyDuplicate: isNyDuplicate,
     displayTag: displayTag,
