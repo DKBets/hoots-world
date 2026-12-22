@@ -287,6 +287,8 @@ window.__HOOT_SELF_COACH__=true;
     display:block;
   }
   .card.up .inner{ transform:rotateY(180deg); }
+  .card:not(.up):not(.matched) .face.front{ visibility:hidden; }
+  .card.up .face.back, .card.matched .face.back{ visibility:hidden; }
   .face{
     position:absolute;
     inset:0;

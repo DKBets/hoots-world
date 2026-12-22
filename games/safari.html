@@ -2399,6 +2399,19 @@ window.__HOOT_SELF_COACH__=true;
   function update(dt){
     if(!started){ tAcc += dt; return; }
     tAcc += dt;
+    if(!state.won){
+      if(!voicePlaying && !voiceQueue.length){
+        state.quietT = (state.quietT || 0) + dt;
+        if(state.quietT > 2.2){
+          state.quietT = 0;
+          var cue = activeAnimal && activeAnimal.meta ? activeAnimal.meta.clip : "hoot-saf-look";
+          var cueFallback = activeAnimal && activeAnimal.meta ? activeAnimal.meta.fallback : "hoot-tap-big-btn";
+          speakSafariGuide(cue, cueFallback, false);
+        }
+      } else {
+        state.quietT = 0;
+      }
+    }
     var L = getLayout();
 
     /* Smooth speed transitions (cruising -> gentle stop at animal -> cruising) */
