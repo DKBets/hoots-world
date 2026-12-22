@@ -1404,7 +1404,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
             '<div class="tc-hero-top">' +
               '<div class="tc-htxt">' +
                 '<div class="tc-meta-row"><span class="tc-eyebrow">Grade 7 · New York</span></div>' +
-                '<h2>' + greetWord + ", " + esc(p.label) + "</h2>" +
+                '<h2>' + greetWord + ". Ready to learn?</h2>" +
                 '<p>' + esc(when) + " · " + (doneN === plan.length && plan.length ? "All of today's plan complete ✓" : doneN + " of " + plan.length + " today's steps done") + "</p>" +
                 '<div class="tc-xp-wrap"><div class="tc-xp-bar"><i style="width:' + rk.pct + '%"></i></div><small>' + vb.xp + " XP" + (rk.toNext ? " · " + rk.toNext + " to Lv " + (rk.lv + 1) : " · MAX") + "</small></div>" +
               "</div>" +

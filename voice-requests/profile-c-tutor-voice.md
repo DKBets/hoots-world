@@ -12,9 +12,7 @@ Format for every file: MP3, mono, 24,000 Hz, 64 kb/s, one spoken line per file.
 Do not use Hoot's voice, browser speech synthesis, or any other speaker.
 Do not say the tutor is Hoot. Do not use a child's personal name.
 
-`kidc-greet.mp3` is listed only as a voice reference. Its current words are "Hi Kaitlyn, I'm Hoot, your tutor. Let's learn something new together." That line is no longer played. Until `pc-greet.mp3` is recorded, Profile C plays the existing Lily clip `tut-owl-hello.mp3` ("Hello, let's get started.") when the profile is picked.
-
-Keep Kaitlyn's name out of every new recording below. Existing clips may already use her name; do not add it to new lines.
+`kidc-greet.mp3` is a voice reference only. It is no longer played, because that recording calls the tutor Hoot. Until `pc-greet.mp3` is recorded, Profile C plays the existing Lily clip `tut-owl-hello.mp3` ("Hello, let's get started.") when the profile is picked.
 
 ## Existing Lily clips reused now
 
@@ -29,16 +27,14 @@ These already-recorded clips play where the words fit. They are not new requests
 | `std-notyet.mp3` | Not yet, try again. Here's a hint. | A missed try |
 | `std-heres-how.mp3` | Here's how it works. | Worked solution, and homework help after a solved problem |
 | `std-correct.mp3` | Correct. You got it. | A right answer |
-| `std-correct-first.mp3` | Correct. First try. Well done. | A first-try right answer |
+| `std-correct-first.mp3` | Correct. First try. Well done. | A first-try right answer, and praise |
 | `kidc-reteach.mp3` | That's okay. Let me show you that a different way. | Reteach, and homework help when the question needs another look |
 | `kidc-recap.mp3` | So remember what you learned in this lesson. You did the hard part yourself. | Lesson recap |
 | `std-{lesson}-learn1.mp3`, `learn2`, `vocab` | The recorded lesson explanation | Lesson start, and Hear the lesson explanation |
 
 ## Lines for Muse to record
 
-These lines stay on screen. Until Muse records the matching file, that line is silent. The app plays the file as soon as it is in assets/voice. Do not use Hoot's voice or browser speech.
-
-## New lines
+Each line below is one complete spoken sentence. Until Muse records the matching file, that line is silent. The app plays the file as soon as it is in assets/voice. Do not use Hoot's voice or browser speech.
 
 ### pc-greet.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
@@ -74,10 +70,6 @@ These lines stay on screen. Until Muse records the matching file, that line is s
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
 - Words: These are the topics that were hard. Let's review them so they stick.
 - Plays: reserved for the review strip. The current Hear your tutor button on that strip reuses kidc-reteach.mp3, whose words already fit a second explanation.
-
-## Tutor-note lines
-
-Each line plays from Hear the tutor notes on that Grade 7 course lesson.
 
 ### pc-teach-m7-unit-rate.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
@@ -339,15 +331,6 @@ Each line plays from Hear the tutor notes on that Grade 7 course lesson.
 - Words: The central cause was slavery and whether it could spread west. After Lincoln's election, Southern states seceded. Fighting began at Fort Sumter in 1861. The Emancipation Proclamation (1863) declared enslaved people in rebelling states free. Gettysburg (1863) was a turning point. Lee surrendered at Appomattox in 1865. The 13th Amendment abolished slavery. New York City saw deadly draft riots in 1863.
 - Plays: Civil War lesson, Hear the tutor notes.
 
-## Count
-
-59 new lines: 1 replacement greeting, 5 homework and check lines, 1 reserved review line, and 52 lesson tutor-note lines.
-
-### pc-hw-note.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Type the question, including the numbers or the sentence. Your tutor will help you work it out step by step.
-- Plays: Homework help, the note under the question box.
-
 ### pc-review-empty.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
 - Words: Miss a quiz question or bring a homework problem, and your tutor will remember it here.
@@ -523,54 +506,14 @@ Each line plays from Hear the tutor notes on that Grade 7 course lesson.
 - Words: The Stamp Act taxed printed paper.
 - Plays: Homework help, when this hint, step, or check question is on screen.
 
-### pc-hw-line-27.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Do the discount first. Tax is charged on the sale price, not the original price.
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-28.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Find 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-29.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: % of 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
 ### pc-hw-line-30.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words:  and subtract it.
+- Words: Find the discount amount, then subtract it from the original price.
 - Plays: Homework help, when this hint, step, or check question is on screen.
 
 ### pc-hw-line-31.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Then find 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-32.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: % of the sale price and add it.
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-33.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Add the miles first, then add the hours.
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-34.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: A unit rate is total miles divided by total hours.
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-35.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Do not average the two speeds unless the times are equal.
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-36.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Read what the question asks you to find before you calculate.
+- Words: Then find the tax on the sale price and add it.
 - Plays: Homework help, when this hint, step, or check question is on screen.
 
 ### pc-hw-line-37.mp3
@@ -600,7 +543,7 @@ Each line plays from Hear the tutor notes on that Grade 7 course lesson.
 
 ### pc-hw-line-42.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: I cannot read a photo or write a whole essay for you. Type the question and I will help you work it out.
+- Words: Type the question, and I will help you work through it step by step.
 - Plays: Homework help, when this hint, step, or check question is on screen.
 
 ### pc-hw-line-43.mp3
@@ -708,31 +651,6 @@ Each line plays from Hear the tutor notes on that Grade 7 course lesson.
 - Words: The Stamp Act of 1765 taxed printed paper.
 - Plays: Homework help, when this hint, step, or check question is on screen.
 
-### pc-hw-line-64.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words:  = 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-65.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Sale price = 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-66.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words:  − 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-67.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Total = 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
-### pc-hw-line-68.mp3
-- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
-- Words: Total miles = 
-- Plays: Homework help, when this hint, step, or check question is on screen.
-
 ### pc-hw-line-69.mp3
 - Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
 - Words: What clue in the sentence tells you the meaning?
@@ -768,3 +686,31 @@ Each line plays from Hear the tutor notes on that Grade 7 course lesson.
 - Words: What did the Stamp Act tax?
 - Plays: Homework help, when this hint, step, or check question is on screen.
 
+### pc-hw-discount-sale.mp3
+- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
+- Words: Subtract the discount from the original price. That gives the sale price.
+- Plays: Homework help, discount then tax.
+
+### pc-hw-discount-total.mp3
+- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
+- Words: Add the tax to the sale price. That gives the total.
+- Plays: Homework help, discount then tax.
+
+### pc-hw-trip-miles.mp3
+- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
+- Words: Add the miles from both parts of the trip.
+- Plays: Homework help, unit rate for a whole trip.
+
+### pc-hw-trip-hours.mp3
+- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
+- Words: Add the hours from both parts of the trip.
+- Plays: Homework help, unit rate for a whole trip.
+
+### pc-hw-trip-rate.mp3
+- Voice: Profile C tutor voice: avocado_v2:Lily (girl tutor voice, same as kidc-greet.mp3)
+- Words: Divide the total miles by the total hours. That gives the unit rate.
+- Plays: Homework help, unit rate for a whole trip.
+
+## Count
+
+135 new lines. This count matches the unique filenames in this file.

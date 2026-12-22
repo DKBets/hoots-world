@@ -603,7 +603,7 @@
       steps: [
         "I can walk you through Grade 7 math, including word problems with more than one step.",
         "I can also guide reading, science, and history questions with hints, then the steps.",
-        "I cannot read a photo or write a whole essay for you. Type the question and I will help you work it out."
+        "Type the question, and I will help you work through it step by step."
       ],
       limit: ""
     };
@@ -630,8 +630,8 @@
       if (price < offPct) { price = nums[2]; offPct = nums[0]; taxPct = nums[1]; }
       var off = r2(price * offPct / 100), sale = r2(price - off), tax = r2(sale * taxPct / 100), total = r2(sale + tax);
       return { ok: true, kind: "multistep", title: "Discount, then tax", std: "7.RP.3", lessonId: "m7-tax-tip-discount", ans: total,
-        hints: ["Do the discount first. Tax is charged on the sale price, not the original price.", "Find " + offPct + "% of " + money(price) + " and subtract it.", "Then find " + taxPct + "% of the sale price and add it."],
-        steps: [offPct + "% of " + money(price) + " = " + money(off), "Sale price = " + money(price) + " − " + money(off) + " = " + money(sale), taxPct + "% of " + money(sale) + " = " + money(tax), "Total = " + money(sale) + " + " + money(tax) + " = " + money(total)],
+        hints: ["Do the discount first. Tax is charged on the sale price, not the original price.", "Find the discount amount, then subtract it from the original price.", "Then find the tax on the sale price and add it."],
+        steps: ["The discount is " + offPct + " percent of " + money(price) + ", which is " + money(off) + ".", "Subtract the discount from the original price. The sale price is " + money(sale) + ".", "The tax is " + taxPct + " percent of " + money(sale) + ", which is " + money(tax) + ".", "Add the tax to the sale price. The total is " + money(total) + "."],
         limit: "" };
     }
     if (/whole trip|both parts|altogether/.test(low) && /mile/.test(low) && nlist(text).length >= 4) {
@@ -641,7 +641,7 @@
         var rate = r2(miles / hours);
         return { ok: true, kind: "multistep", title: "Unit rate for the whole trip", std: "7.RP.1", lessonId: "m7-unit-rate", ans: rate,
           hints: ["Add the miles first, then add the hours.", "A unit rate is total miles divided by total hours.", "Do not average the two speeds unless the times are equal."],
-          steps: ["Total miles = " + n[0] + " + " + n[2] + " = " + miles, "Total hours = " + n[1] + " + " + n[3] + " = " + hours, "Unit rate = " + miles + " ÷ " + hours + " = " + rate + " miles per hour"],
+          steps: ["Add the miles from both parts of the trip. The total is " + miles + " miles.", "Add the hours from both parts of the trip. The total is " + hours + " hours.", "Divide total miles by total hours. The unit rate is " + rate + " miles per hour."],
           limit: "" };
       }
     }
