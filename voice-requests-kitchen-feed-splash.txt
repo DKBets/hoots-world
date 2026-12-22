@@ -1,5 +1,6 @@
 Voice requests for Hoot's Kitchen, Feed, and Splash.
 Record these in Hoot's existing studio voice. Do not use browser speech or a different voice.
+Checked existing Hoot clips, including hoot-welcome, hoot-piz-welcome, hoot-ice-cone, hoot-weather-intro, hoot-weather-idle, and hoot-tap-big-btn. None of them say the lines below.
 
 hoot-kitchen-welcome.mp3
 Welcome to Hoot's Kitchen! Tap Pizza or Ice Cream.

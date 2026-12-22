@@ -316,6 +316,10 @@
     box-shadow:0 5px 0 var(--outline);
   }
   .mode-chip.on{ background:#FDE68A; }
+  .mode-chip img{ width:48px; height:48px; object-fit:contain; display:block; }
+  .oc-dots{ display:flex; gap:4px; align-items:center; }
+  .oc-dot{ width:14px; height:14px; border-radius:50%; border:3px solid #4A2511; background:#FFFBF2; display:inline-block; }
+  .oc-dot.on{ background:#F59E0B; }
   .ing-btn.hint-glow, .hero-action-btn.hint-glow, #tapPlayBtn.hint-glow{
     box-shadow:0 7px 0 var(--outline), 0 0 0 6px #FACC15, 0 0 24px 8px rgba(250,204,21,.9);
   }
@@ -346,7 +350,7 @@
     .mode-chip{ min-height:64px; }
     #winOverlay{ padding:8px; align-items:center; }
     .win-card{ padding:10px 14px; max-width:520px; }
-    .win-card canvas{ max-height:118px; margin-bottom:4px; object-fit:contain; }
+    .win-card canvas{ width:150px; height:150px; max-height:150px; margin:0 auto 4px; object-fit:contain; }
     .win-card h2{ font-size:24px; margin-bottom:2px; }
     .win-card p{ font-size:14px; margin-bottom:8px; }
     .win-btns{ gap:8px; }
@@ -384,25 +388,25 @@
       <div id="promptBubble">🥖 <b>STEP 1 — DOUGH!</b> Tap the dough ball <b>4 times</b> to stretch it big!</div>
     </div>
     <div class="hud-right">
-      <div id="servedPill" aria-label="Pizzas served toward Golden Crown">
+      <div id="servedPill" hidden aria-label="Pizzas served toward Golden Crown">
         <span class="pdot" id="pdot0">🍕</span>
         <span class="pdot" id="pdot1">🍕</span>
         <span class="pdot crown" id="pdot2">👑</span>
         <span id="servedNum">0</span>
       </div>
-      <div id="starPill" aria-label="Stars earned"><span>⭐</span><span id="starCount">0</span></div>
+      <div id="starPill" hidden aria-label="Stars earned"><span>⭐</span><span id="starCount">0</span></div>
       <button id="kitchenBtn" class="spring-btn" type="button">🏠 Kitchen</button>
       <button id="doneBtn" class="spring-btn" type="button">🏆 Done</button>
     </div>
     <div id="modeRow" hidden>
-      <button type="button" class="mode-chip on" id="orderModeBtn" data-mode="order">🍕 Order</button>
-      <button type="button" class="mode-chip" id="freeModeBtn" data-mode="free">👨‍🍳 Free Cook</button>
+      <button type="button" class="mode-chip on" id="orderModeBtn" data-mode="order" aria-label="Bunny's pizza order"><img src="assets/pizza_cartoon/bunny.png?v=llprev3e118" alt=""></button>
+      <button type="button" class="mode-chip" id="freeModeBtn" data-mode="free" aria-label="Free cook"><img src="assets/pizza_cartoon/dough_raw.png?v=llprev3e118" alt=""></button>
     </div>
   </div>
 
   <!-- Visual Picture Order Card (Icons x Counts + Live Checkmarks!) -->
   <div id="orderCard" aria-label="Bunny's picture pizza order">
-    <div class="oc-head"><img src="assets/pizza_cartoon/bunny.png?v=llprev3e118" alt=""><span>Bunny's Order</span></div>
+    <div class="oc-head"><img src="assets/pizza_cartoon/bunny.png?v=llprev3e118" alt="Bunny's pizza order"></div>
     <div class="oc-list" id="orderList"></div>
   </div>
 
@@ -421,7 +425,7 @@
   <!-- Win Overlay -->
   <div id="winOverlay" hidden>
     <div class="win-card">
-      <canvas id="winPizza" width="420" height="220" aria-label="The pizza you made"></canvas>
+      <canvas id="winPizza" width="360" height="360" aria-label="The pizza you made"></canvas>
       <h2>Master Pizza Chef!</h2>
       <p id="winSummary">You made delicious pizzas for Bunny!</p>
       <div class="win-btns">
@@ -1074,7 +1078,9 @@
     currentOrder.forEach(function(w){
       var t = TOP_BY_KEY[w.key];
       var have = countPlacedKey(w.key), ok = have >= w.count;
-      html += '<div class="oc-row' + (ok ? ' done' : '') + '"><img src="assets/pizza_cartoon/' + t.file + VER + '" alt="' + t.label + '"><span>' + (ok ? '✅' : (have + '/' + w.count)) + '</span></div>';
+      var dots = "";
+      for(var di = 0; di < w.count; di++) dots += '<span class="oc-dot' + (di < have ? " on" : "") + '"></span>';
+      html += '<div class="oc-row' + (ok ? ' done' : '') + '"><img src="assets/pizza_cartoon/' + t.file + VER + '" alt="' + t.label + '"><span class="oc-dots">' + dots + '</span></div>';
     });
     orderList.innerHTML = html;
     orderCard.classList.toggle("bonus-hit", orderBonusGiven);
@@ -1097,7 +1103,10 @@
     if(phase === "dough"){
       var bD = document.createElement("button");
       bD.type = "button"; bD.className = "ing-btn spring-btn wanted"; bD.style.minWidth = "220px";
-      bD.innerHTML = '<img src="assets/pizza_cartoon/dough_raw.png' + VER + '" alt=""><span>Tap Dough to Stretch! (' + doughTaps + '/' + doughGoal() + ')</span>';
+      var doughDots = "";
+      for(var dd = 0; dd < doughGoal(); dd++) doughDots += '<span class="oc-dot' + (dd < doughTaps ? " on" : "") + '"></span>';
+      bD.setAttribute("aria-label", "Tap the dough");
+      bD.innerHTML = '<img src="assets/pizza_cartoon/dough_raw.png' + VER + '" alt=""><span class="oc-dots">' + doughDots + '</span>';
       bD.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); tapDough(); });
       traySlots.appendChild(bD);
     } else if(phase === "sauce"){
@@ -1149,7 +1158,10 @@
     } else if(phase === "slice"){
       var bSl = document.createElement("button");
       bSl.type = "button"; bSl.className = "ing-btn spring-btn wanted"; bSl.style.minWidth = "220px";
-      bSl.innerHTML = '<img src="assets/pizza_cartoon/pizza_slice.png' + VER + '" alt=""><span>Slice Pizza! (' + cutAngles.length + '/3)</span>';
+      var sliceDots = "";
+      for(var sd = 0; sd < 3; sd++) sliceDots += '<span class="oc-dot' + (sd < cutAngles.length ? " on" : "") + '"></span>';
+      bSl.setAttribute("aria-label", "Slice the pizza");
+      bSl.innerHTML = '<img src="assets/pizza_cartoon/pizza_slice.png' + VER + '" alt=""><span class="oc-dots">' + sliceDots + '</span>';
       bSl.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); performAutoSlice(); });
       traySlots.appendChild(bSl);
     } else {
@@ -1544,7 +1556,7 @@
       document.getElementById("doneBtn").hidden = true;
       document.getElementById("kitchenBtn").hidden = true;
       paintWinPizza();
-      document.getElementById("winSummary").textContent = "You served the pizza with the toppings you added.";
+      document.getElementById("winSummary").textContent = pizzaToppingSentence();
       won = true;
       try{
         var pizzaArt = "";
@@ -1823,20 +1835,43 @@
   }
 
   /* Draws the child's EXACT custom pizza SQUASHED FLAT (55–60% ellipse) onto the board! */
+  function pizzaToppingSentence(){
+    var names = [];
+    placedToppings.forEach(function(t){
+      var label = TOP_BY_KEY[t.key] ? TOP_BY_KEY[t.key].label.toLowerCase() : "";
+      if(label && names.indexOf(label) < 0) names.push(label);
+    });
+    if(!names.length) return "You served the pizza you made.";
+    var text = names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    return "You served a pizza with " + text + ".";
+  }
+
   function paintWinPizza(){
     var dest = document.getElementById("winPizza");
-    if(!dest || !cv) return;
+    if(!dest) return;
     var dctx = dest.getContext("2d");
+    var w = dest.width, h = dest.height;
     dctx.fillStyle = "#F6C27A";
-    dctx.fillRect(0, 0, dest.width, dest.height);
-    var bg = boardGeom();
-    var halfW = bg.r * 1.55;
-    var halfH = bg.r * bg.squash * 1.7;
-    var sx = Math.max(0, (bg.cx - halfW) * DPR);
-    var sy = Math.max(0, (bg.cy - halfH) * DPR);
-    var sw = Math.min(cv.width - sx, halfW * 2 * DPR);
-    var sh = Math.min(cv.height - sy, halfH * 2 * DPR);
-    dctx.drawImage(cv, sx, sy, sw, sh, 0, 0, dest.width, dest.height);
+    dctx.fillRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2, pr = Math.min(w, h) * 0.42;
+    dctx.fillStyle = "#E8A04A";
+    dctx.beginPath(); dctx.arc(cx, cy, pr, 0, Math.PI * 2); dctx.fill();
+    dctx.strokeStyle = "#4A2511"; dctx.lineWidth = 8; dctx.stroke();
+    dctx.fillStyle = "#C2410C";
+    dctx.beginPath(); dctx.arc(cx, cy, pr * 0.82, 0, Math.PI * 2); dctx.fill();
+    dctx.fillStyle = "#F6D56A";
+    dctx.beginPath(); dctx.arc(cx, cy, pr * 0.74, 0, Math.PI * 2); dctx.fill();
+    placedToppings.forEach(function(pt){
+      var imT = IMG["top_" + pt.key];
+      if(!imT || !imT.complete || !imT.naturalWidth) return;
+      var tDef = TOP_BY_KEY[pt.key];
+      var baseSz = pr * (tDef ? tDef.sz : 0.20) * 2.15;
+      dctx.save();
+      dctx.translate(cx + pt.rx * pr * 0.72, cy + pt.ry * pr * 0.72);
+      dctx.rotate(pt.rot || 0);
+      dctx.drawImage(imT, -baseSz * 0.5, -baseSz * 0.5, baseSz, baseSz);
+      dctx.restore();
+    });
   }
 
   function drawCustomPizza(cx, cy, r, squash, scaleAll, rotSpin){
