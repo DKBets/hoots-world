@@ -2556,6 +2556,7 @@
           <p id="rm-head-sub">One winding path through everything — every lesson you finish and every game you play moves you along it.</p>
           <span class="hub-count" id="rm-count">⭐ 0 OF 31 STOPS DONE</span>
         </div>
+        <div class="rm-kidpath" id="rm-kidpath" hidden></div>
         <div class="rm-scene" id="rm-scene">
           <div class="rm-decor" aria-hidden="true">
             <span class="rm-sun"></span>
@@ -3105,7 +3106,7 @@
             <p class="work-home"><b>At home:</b> a small jug half-full of water, one glass, a tray underneath and a sponge beside it for spills. Five quiet minutes before breakfast is a complete Montessori work.</p>
           </div>
           <div class="work-card" id="monti-spoon">
-            <h3>Spoon Transfer — Pom-Poms <span class="work-tag">Practical Life · Ages 2–4</span></h3>
+            <h3>Spoon and pom-poms <span class="work-tag">Hands · Ages 2–4</span></h3>
             <p class="work-how">Made for the very littlest hands: pick up ONE soft pom-pom, carry it slowly on the spoon, and tip it into the empty bowl. One at a time — if it drops, you just pick it up and try again. Steady hands and watching eyes are the whole lesson.</p>
             <div class="pom-stage">
               <div class="pom-tray" id="pom-tray" aria-label="Tray of pom-poms to spoon into the bowl">
@@ -8072,7 +8073,7 @@
             if(gen !== clipGen) return;
             seq.ended = true;
             clearLit(card);
-            if(out && card._cfg && card._cfg.type === "count" && card._items) out.textContent = String(card._items.length);
+            if(out && card._cfg && card._cfg.type === "count") out.textContent = "";
             else if(out) out.textContent = prevCount;
             if(card._replaying){
               card._replaying = false;
@@ -11300,36 +11301,36 @@
         /* The journey, in order: lessons (i = Little Explorers lesson
            number) and games interleaved through themed lands. */
         var STOPS_A = [
-          { t:"lesson", i:0,  icon:"🌈", x:14, y:96, zone:"Sunny Start Meadow" },
-          { t:"game", k:"splash",    name:"Color Splash",       icon:"🎨", x:40, y:93 },
-          { t:"lesson", i:1,  icon:"🔷", x:66, y:95 },
-          { t:"game", k:"shapes",    name:"Shape Hunt",         icon:"🔺", x:88, y:89 },
-          { t:"lesson", i:2,  icon:"✋", x:63, y:85 },
-          { t:"game", k:"balloon",   name:"Balloon ABC Pop",    icon:"🎈", x:38, y:87 },
-          { t:"lesson", i:3,  icon:"🔤", x:14, y:81 },
-          { t:"game", k:"fishing",   name:"Letter Fishing",     icon:"🎣", x:37, y:76, zone:"Letter Pond" },
-          { t:"lesson", i:4,  icon:"🐘", x:63, y:78 },
-          { t:"game", k:"peek",      name:"Peekaboo Forest",    icon:"👀", x:87, y:72 },
-          { t:"lesson", i:5,  icon:"🔢", x:62, y:67 },
-          { t:"game", k:"animals",   name:"Animal Homes",       icon:"🏠", x:37, y:69 },
-          { t:"lesson", i:6,  icon:"🅰️", x:13, y:62 },
-          { t:"game", k:"bubblepop", name:"Bubble Number Pop",  icon:"🫧", x:36, y:57, zone:"Counting Mountain" },
-          { t:"game", k:"rocket",    name:"Rocket Count-Up",    icon:"🚀", x:62, y:59 },
-          { t:"lesson", i:7,  icon:"🧺", x:87, y:53 },
-          { t:"game", k:"memory",    name:"Memory Match Meadow", icon:"🃏", x:63, y:48 },
-          { t:"lesson", i:8,  icon:"🔟", x:38, y:50 },
-          { t:"game", k:"dance",     name:"Dance Party",        icon:"💃", x:14, y:44, zone:"Music Grove" },
-          { t:"lesson", i:9,  icon:"🟢", x:38, y:39 },
-          { t:"game", k:"piano",     name:"Rainbow Piano",      icon:"🎹", x:63, y:41 },
-          { t:"lesson", i:10, icon:"🦁", x:87, y:35 },
-          { t:"game", k:"feed",      name:"Feed Hoot",          icon:"🍓", x:63, y:30, zone:"Sticker Meadow" },
-          { t:"lesson", i:11, icon:"😊", x:38, y:32 },
-          { t:"game", k:"twinkle",   name:"Twinkle Stars",      icon:"⭐", x:14, y:26 },
-          { t:"lesson", i:12, icon:"↕️", x:38, y:21 },
-          { t:"game", k:"magic",     name:"Magic Hat Surprises", icon:"🎩", x:63, y:23 },
-          { t:"lesson", i:13, icon:"🔁", x:87, y:17 },
-          { t:"lesson", i:14, icon:"👂", x:62, y:12 },
-          { t:"lesson", i:15, icon:"🌟", x:37, y:14 },
+          { t:"lesson", i:0,  name:"Colors", icon:"🌈", x:14, y:96, zone:"Sunny Start Meadow" },
+          { t:"game", k:"splash",    name:"Paint",       icon:"🎨", x:40, y:93 },
+          { t:"lesson", i:1,  name:"Shapes", icon:"🔷", x:66, y:95 },
+          { t:"game", k:"shapes",    name:"Find shapes", icon:"🔺", x:88, y:89 },
+          { t:"lesson", i:2,  name:"Count 5", icon:"🍎", x:63, y:85 },
+          { t:"game", k:"balloon",   name:"Pop letters", icon:"🎈", x:38, y:87 },
+          { t:"lesson", i:3,  name:"Letter sounds", icon:"🔤", x:14, y:81 },
+          { t:"game", k:"fishing",   name:"Catch letters", icon:"🎣", x:37, y:76, zone:"Letter Pond" },
+          { t:"lesson", i:4,  name:"Big small", icon:"🐘", x:63, y:78 },
+          { t:"game", k:"peek",      name:"Peekaboo", icon:"👀", x:87, y:72 },
+          { t:"lesson", i:5,  name:"Count back", icon:"🔢", x:62, y:67 },
+          { t:"game", k:"animals",   name:"Animal homes", icon:"🏠", x:37, y:69 },
+          { t:"lesson", i:6,  name:"More sounds", icon:"🐶", x:13, y:62 },
+          { t:"game", k:"bubblepop", name:"Pop numbers", icon:"🫧", x:36, y:57, zone:"Counting Mountain" },
+          { t:"game", k:"rocket",    name:"Rocket count", icon:"🚀", x:62, y:59 },
+          { t:"lesson", i:7,  name:"Sort", icon:"🧺", x:87, y:53 },
+          { t:"game", k:"memory",    name:"Match", icon:"🃏", x:63, y:48 },
+          { t:"lesson", i:8,  name:"Count 10", icon:"🔟", x:38, y:50 },
+          { t:"game", k:"dance",     name:"Dance", icon:"💃", x:14, y:44, zone:"Music Grove" },
+          { t:"lesson", i:9,  name:"More colors", icon:"🟢", x:38, y:39 },
+          { t:"game", k:"piano",     name:"Piano", icon:"🎹", x:63, y:41 },
+          { t:"lesson", i:10, name:"Animals", icon:"🦁", x:87, y:35 },
+          { t:"game", k:"feed",      name:"Feed Hoot", icon:"🍓", x:63, y:30, zone:"Sticker Meadow" },
+          { t:"lesson", i:11, name:"Feelings", icon:"😊", x:38, y:32 },
+          { t:"game", k:"twinkle",   name:"Stars", icon:"⭐", x:14, y:26 },
+          { t:"lesson", i:12, name:"Up down", icon:"↕️", x:38, y:21 },
+          { t:"game", k:"magic",     name:"Magic hat", icon:"🎩", x:63, y:23 },
+          { t:"lesson", i:13, name:"Patterns", icon:"🔁", x:87, y:17 },
+          { t:"lesson", i:14, name:"My body", icon:"👂", x:62, y:12 },
+          { t:"lesson", i:15, name:"Star heart", icon:"🌟", x:37, y:14 },
           { t:"castle", name:"Star Castle", icon:"🏰", x:16, y:7, zone:"Star Castle" }
         ];
         var STOPS_B = [
@@ -11436,8 +11437,9 @@
           return h ? h.textContent : ("Lesson " + (i + 1));
         }
         function stopLabel(stop){
-          if(stop.t === "lesson") return "Lesson " + (stop.i + 1);
-          return stop.name || "Game";
+          if(stop.name) return stop.name;
+          if(stop.t === "lesson") return lessonTitle(stop.i);
+          return "Game";
         }
         function stopFullName(stop){
           if(stop.t === "lesson") return "Lesson " + (stop.i + 1) + " — " + lessonTitle(stop.i);
@@ -11697,10 +11699,28 @@
             stopEls.push(b);
           });
         }
+        function paintKidPath(id){
+          var box = document.getElementById("rm-kidpath");
+          var kid = id === "kida" || id === "kidb";
+          if(scene) scene.hidden = kid;
+          if(!box) return;
+          box.hidden = !kid;
+          if(!kid){ box.innerHTML = ""; return; }
+          var stops = stopsOf(id), j = journey(id);
+          box.innerHTML = stops.map(function(stop, idx){
+            var label = stop.t === "castle" ? "Star Castle" : (stop.name || stopLabel(stop));
+            var pic = stop.t === "castle" ? "🏰" : stop.icon;
+            return '<button type="button" class="rm-kidstop' + (j.dones[idx] ? " done" : "") + (j.next === idx ? " next" : "") + '" data-kid-stop="' + idx + '"><span class="rm-kidpic" aria-hidden="true">' + pic + '</span><b>' + label + "</b></button>";
+          }).join("");
+          Array.prototype.forEach.call(box.querySelectorAll("[data-kid-stop]"), function(btn){
+            btn.addEventListener("click", function(){ pop(); openStop(+btn.getAttribute("data-kid-stop")); });
+          });
+        }
         function render(){
           if(!scene) return;
           var id = curProf();
           rebuildStops(id);
+          paintKidPath(id);
           var P = id ? PROFILES[id] : null;
           var j = journey(id);
           /* stops */
@@ -11736,7 +11756,7 @@
           if(count) count.textContent = "⭐ " + j.doneCount + " OF " + TOTAL + " STOPS DONE";
           var sub = document.getElementById("rm-head-sub");
           if(sub) sub.textContent = P
-            ? P.name + "'s journey — every star and every game moves " + (id === "kidb" ? "her" : "his") + " Hoot token along the path to the Star Castle."
+            ? "Tap a picture to play. Follow the path to the Star Castle."
             : "One winding path through everything — pick who's playing and this becomes their very own journey.";
           var say = document.getElementById("rm-say");
           var gsub = document.getElementById("rm-sub");

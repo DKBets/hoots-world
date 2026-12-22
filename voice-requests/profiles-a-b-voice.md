@@ -24,7 +24,7 @@ These replace the current `assets/voice/coach/phonics-*.mp3` files. Keep the sam
 | `assets/voice/coach/phonics-e.mp3` | E says eh, like egg. | Letter E lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-i.mp3` | I says ih, like igloo. | Letter I lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-l.mp3` | L says lll, like lion. | Letter L lesson and letter-sound questions. |
-| `assets/voice/coach/phonics-o.mp3` | O says the short o sound, as in octopus. | Letter O lesson and letter-sound questions. |
+| `assets/voice/coach/phonics-o.mp3` | O says o, like octopus. | Letter O lesson and letter-sound questions. Speak the short o at the start of octopus. Do not say the letter name “oh”. |
 | `assets/voice/coach/phonics-q.mp3` | Q says kwuh, like queen. | Letter Q lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-u.mp3` | U says uh, like umbrella. | Letter U lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-v.mp3` | V says vvv, like violin. | Letter V lesson and letter-sound questions. |
@@ -37,7 +37,7 @@ Exact spoken lines, with no extra direction:
 2. `phonics-e.mp3` — “E says eh, like egg.”
 3. `phonics-i.mp3` — “I says ih, like igloo.”
 4. `phonics-l.mp3` — “L says lll, like lion.”
-5. `phonics-o.mp3` — “O says the short o sound, as in octopus.”
+5. `phonics-o.mp3` — “O says o, like octopus.” Speak the short o at the start of octopus, not the letter name “oh”.
 6. `phonics-q.mp3` — “Q says kwuh, like queen.”
 7. `phonics-u.mp3` — “U says uh, like umbrella.”
 8. `phonics-v.mp3` — “V says vvv, like violin.”
@@ -68,7 +68,7 @@ A–E already have `fish-teach-a.mp3` through `fish-teach-e.mp3`. Please record 
 | `assets/voice/fish-teach-l.mp3` | L. L says lll. L is for lion. | Letter L teaching step, before Your turn. |
 | `assets/voice/fish-teach-m.mp3` | M. M says mmm. M is for monkey. | Letter M teaching step, before Your turn. |
 | `assets/voice/fish-teach-n.mp3` | N. N says nnn. N is for nest. | Letter N teaching step, before Your turn. |
-| `assets/voice/fish-teach-o.mp3` | O. O says the short o sound, as in octopus. O is for octopus. | Letter O teaching step, before Your turn. |
+| `assets/voice/fish-teach-o.mp3` | O. O says o, like octopus. O is for octopus. | Letter O teaching step, before Your turn. Speak the short o at the start of octopus, not the letter name “oh”. |
 | `assets/voice/fish-teach-p.mp3` | P. P says puh. P is for penguin. | Letter P teaching step, before Your turn. |
 | `assets/voice/fish-teach-q.mp3` | Q. Q says kwuh. Q is for queen. | Letter Q teaching step, before Your turn. |
 | `assets/voice/fish-teach-r.mp3` | R. R says rrr. R is for rainbow. | Letter R teaching step, before Your turn. |
@@ -96,11 +96,21 @@ A–E already have `fish-teach-a.mp3` through `fish-teach-e.mp3`. Please record 
 
 ## Count
 
-41 lines. All 41 are still unrecorded.
+41 unique filenames to record. All 41 are still unrecorded. `hoot-game-hello.mp3` is only the voice reference, and `phonics-*.mp3` is the folder pattern, so neither is one of the 41.
 
 - 10 phonics replacements
 - 2 letter-name repairs
 - 21 letter-teaching clips, F through Z
 - 8 new teaching, lock, and celebration lines
 
-On-screen letter teaching now says the sound and the picture, for example “This is A. A says ah, like apple 🍎.” The spoken clips must match that wording once Muse records them. Until then the screen shows the sound and the picture, and Hoot does not play the old wrong sound clips.
+On-screen letter teaching now says the sound and the picture, for example “This is A. A says ah, like apple 🍎.” Letter O on screen says “This is O. O says o, like octopus 🐙.” The spoken clips must match that wording once Muse records them.
+
+## Silent until these recordings arrive
+
+These lessons do not play a letter sound during teaching, because the matching clip is missing or the current clip says the wrong thing:
+
+- Letter F, Letter G, Letter H, Letter I, Letter J, Letter K, Letter L, Letter M, Letter N, Letter O, Letter P, Letter Q, Letter R, Letter S, Letter T, Letter U, Letter V, Letter W, Letter X, Letter Y, Letter Z
+
+Letter G and Letter H also stay silent for the letter name, because `name-letter-g.mp3` and `name-letter-h.mp3` do not say those names. The other letters from F to Z may say the letter name, and the screen still shows the sound and the picture. Letter A through Letter E play the existing `fish-teach-a.mp3` through `fish-teach-e.mp3` clips.
+
+Sound questions stay silent when the current phonics clip is wrong: A, E, I, L, O, Q, U, V, X, and Z.

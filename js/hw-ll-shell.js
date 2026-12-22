@@ -631,7 +631,7 @@ var HW_THUMBS = {
         base = toddlerLeft.slice(0, 3).map(function (l) {
           return { kind: "lesson", title: l.title, emo: l.emo, tags: ["Look, listen, tap"], color: l.color, blurb: "Hoot shows a big picture, then you tap." };
         });
-        base.push({ kind: "shelf", title: "Spoon Transfer — Pom-Poms", emo: "🥄", tags: ["Work shelf", "Hands"], color: "#0B8A5F", blurb: "Carry one pom-pom on a spoon and tip it into the bowl." });
+        base.push({ kind: "shelf", title: "Spoon and pom-poms", emo: "🥄", tags: ["Hands"], color: "#0B8A5F", blurb: "Carry a pom-pom on a spoon." });
         return base.slice(0, 4);
       }
     }
@@ -1003,6 +1003,11 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
   document.addEventListener("visibilitychange", function () { if (document.hidden) stopOnBackground(); });
   window.addEventListener("pagehide", function () { stopAllVoices(); });
 
+  function kidFirstName(p) {
+    var n = p && String(p.label || "").trim();
+    if (!n || n === p.baseLabel || /^Profile [ABC]$/.test(n)) return "";
+    return ", " + n;
+  }
   function renderKidHome() {
     var p = state.profile, plan = currentPlan();
     rememberDay(plan);
@@ -1010,12 +1015,13 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     plan.forEach(function (it, i) { if (nextIdx < 0 && isRequiredStop(it) && !stoneDone(it)) nextIdx = i; });
     var doneN = plan.filter(stoneDone).length;
     var sky = skyOf(), season = seasonOf(), bday = isBirthdayMonth(p.id), magic = isLittleBand();
-    var line = nextIdx < 0 ? "You did ALL your stones today, " + p.label + "! Hoo hoo — you're a star!"
-      : bday ? "Happy birthday month, " + p.label + "! 🎂 Tap the big button!"
-      : familyClock() < 5 || familyClock() >= 20 ? "It's sleepy time, " + p.label + ". One more stone?"
-      : familyClock() < 12 ? "Good morning, " + p.label + "! Tap the big button — let's go!"
-      : familyClock() < 17 ? "Good afternoon, " + p.label + "! Tap the big button — let's go!"
-      : "Good evening, " + p.label + "! Tap the big button — let's go!";
+    var who = kidFirstName(p);
+    var line = nextIdx < 0 ? "You did all your pictures today" + who + "! Hoo hoo, you're a star!"
+      : bday ? "Happy birthday" + who + "! Tap the big button!"
+      : familyClock() < 5 || familyClock() >= 20 ? "It's sleepy time" + who + ". One more picture?"
+      : familyClock() < 12 ? "Good morning" + who + "! Tap the big button and let's go!"
+      : familyClock() < 17 ? "Hello" + who + "! Tap the big button and let's go!"
+      : "Good evening" + who + "! Tap the big button and let's go!";
     var doneTitles = plan.filter(stoneDone).map(function (it) { return it.title; });
     var ps = magic ? updatePet(p.id, doneTitles) : null;
     var party = magic && nextIdx < 0 && plan.length && partyOnce(p.id);
@@ -2186,7 +2192,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
           : '<p class="hoot-line" style="margin:0">Nothing yet. Finish a lesson or a game and the day shows up here.</p>') + "</section>" + wc2DaysHtml();
     }
     return '<div class="ll-kidbar" style="padding-left:14px;padding-right:14px">' + kidbarHtml() + "</div>" +
-      '<section class="ll-card" style="margin:14px"><h2 style="margin:0 0 6px">Days</h2><p class="hoot-line" style="margin:0">The Adventure Map has 31 stops. Follow them to the Star Castle. The glowing stop is next. Lesson totals live on the World map.</p></section>' +
+      (isLittleBand() ? "" : '<section class="ll-card" style="margin:14px"><h2 style="margin:0 0 6px">Days</h2><p class="hoot-line" style="margin:0">The Adventure Map has 31 stops. Follow them to the Star Castle. The glowing stop is next. Lesson totals live on the World map.</p></section>') +
       '<div id="ll-days-host"></div>' + wc2DaysHtml();
   }
 
@@ -3850,7 +3856,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       var left = currentPlan().filter(function (it) { return isRequiredStop(it) && !stoneDone(it); });
       var pics = left.map(function (it) { return '<span class="kh-lockpic" aria-hidden="true">' + esc(it.emo || "⭐") + "</span>"; }).join("");
       nextView = { kind: "playlock", title: "Play opens soon" };
-      openShellOverlay("Play opens soon", '<div class="kh-lockcard"><div class="kh-lockpics">' + pics + '</div><p class="kh-locksay">Finish these pictures first. Then Play opens.</p><button type="button" class="kh-gobtn" data-kh-lockgo="1"><span class="kh-goemo" aria-hidden="true">▶</span><b>Go!</b></button></div>');
+      openShellOverlay("Play is resting", '<div class="kh-lockcard"><div class="kh-lockhero" aria-hidden="true">🎮 🔒</div><div class="kh-lockpics">' + pics + '</div><p class="kh-locksay">A grown-up turned Play off. Tap Go to keep learning.</p><button type="button" class="kh-gobtn" data-kh-lockgo="1"><span class="kh-goemo" aria-hidden="true">▶</span><b>Go!</b></button></div>');
       try { sayClip("play-opens-later"); } catch (e) {}
       return;
     }
@@ -3956,6 +3962,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     "Pouring Practice": "monti-pour",
     "Spoon Transfer — Pom-Poms": "monti-spoon",
     "Spoon Transfer - Pom-Poms": "monti-spoon",
+    "Spoon and pom-poms": "monti-spoon",
     "Water the Flowers": "monti-flowers",
     "Shape Sorter": "monti-shapes",
     "Hang the Washing": "monti-washing",
@@ -5054,7 +5061,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
   }
   function wc2QuestStates() { return WC2_QUESTS.map(wc2QuestState); }
   function wc2DaysHtml() {
-    if (isTeenBand(curBand())) return ""; /* Fix pass 5: Quest Days (Pirate/Dinosaur/Space/Cozy) are little-kid themed days — not on the teen side */
+    if (isTeenBand(curBand()) || isLittleBand()) return ""; /* Quest Days stay off the ages 2–4 Days path */
     var states = wc2QuestStates(), b = wc2Badges();
     states.forEach(function (s) { if (s.complete) wc2Award("quests", s.quest.id); });
     var cards = states.map(function (s) {

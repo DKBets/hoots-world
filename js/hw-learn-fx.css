@@ -142,7 +142,11 @@
 #ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus:not(.lfx-teaching) .lt-scene{
   display:none !important;
 }
-/* Counting questions need the objects and the running count on screen. */
+/* While Hoot counts, show the running number. While the child answers, hide it. */
+#ll-overlay #panel-little .lsn:not(.lsn-teaching) [data-ctap-count]{
+  visibility:hidden !important;
+}
+/* Counting questions need the objects on screen. */
 #ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id="little-counting-to-5"] .lt-scene,
 #ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id="little-counting-to-10"] .lt-scene,
 #ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id="little-counting-back-from-5"] .lt-scene{

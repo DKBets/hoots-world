@@ -26,7 +26,8 @@
   var SAFE_NAME = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: 1, q: 1, r: 1, s: 1, t: 1, u: 1, v: 1, w: 1, x: 1, y: 1, z: 1 };
   function letterTeachText(key) {
     var pic = LETTER_PIC[key] || ["", ""];
-    return "This is " + key.toUpperCase() + ". " + key.toUpperCase() + " says " + (LETTER_SOUND[key] || "its sound") + ", like " + pic[1] + " " + pic[0] + ".";
+    var sound = key === "o" ? "o, like octopus" : (LETTER_SOUND[key] || "its sound");
+    return "This is " + key.toUpperCase() + ". " + key.toUpperCase() + " says " + sound + ", like " + pic[1] + " " + pic[0] + ".";
   }
   var LETTER_COLORS = ["#C2410C", "#1D4ED8", "#1B7A34", "#6D28D9", "#B4231C", "#0E7490", "#BE185D"]; /* all >= 4.5:1 on white */
   var COLORS = {
@@ -371,7 +372,7 @@
   function face(it, lesson) {
     if (it.kind === "letter") {
       var pic = LETTER_PIC[it.key] || ["", ""];
-      return '<span class="hl-glyph" style="color:' + lesson.color + '">' + it.key.toUpperCase() + '<small>' + it.key + '</small></span><span class="hl-letterpic" aria-hidden="true">' + pic[0] + "</span>";
+      return '<span class="hl-glyph" style="color:' + lesson.color + '">' + it.key.toUpperCase() + '<small>' + it.key + '</small></span><span class="hl-letterpic" aria-hidden="true">' + pic[0] + '</span><b class="hl-lettername">' + pic[1] + "</b>";
     }
     if (it.kind === "color") return '<span class="hl-swatch" style="background:' + COLORS[it.key] + '"></span>';
     if (it.kind === "shape") return shapeSvg(it.key, ["#E03131", "#1C7ED6", "#2F9E44", "#FD7E14", "#7048E8", "#F783AC", "#0B7A8A", "#FAB005"][SHAPES.indexOf(it.key) % 8]);
