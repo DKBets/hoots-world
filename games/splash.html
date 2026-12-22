@@ -605,13 +605,22 @@
   var voiceGen = 0, voicePriority = false, audioUnlocked = false, pendingBootClip = null;
   var dead = false, won = false, rafId = null, idleTimer = null, winTimer = null;
 
+  function clipReady(id){
+    if(!id) return false;
+    if(hasHootClip(id)) return true;
+    try{
+      if(window.HOOT_HAVE) return false;
+      if(window.parent && window.parent !== window && window.parent.HOOT_HAVE) return false;
+    }catch(e){}
+    return true;
+  }
   function resolveSplClip(customId, fallbackId){
-    return (customId && hasHootClip(customId)) ? customId : fallbackId;
+    return (customId && clipReady(customId)) ? customId : fallbackId;
   }
   function nextPraise(){
     var id = PRAISE_DECK[praiseIdx % PRAISE_DECK.length];
     praiseIdx++;
-    return hasHootClip(id) ? id : "hoot-great-job";
+    return clipReady(id) ? id : "hoot-great-job";
   }
   function hubQuiet(){
     try{
@@ -633,11 +642,11 @@
     if(!isPriority && voicePriority && !voiceA.paused && !voiceA.ended) return;
     var valid = clips.map(function(c){
       if(!c) return null;
-      if(c === "word-snowman") return hasHootClip(c) ? c : "word-penguin";
-      if(c === "word-thunder") return hasHootClip(c) ? c : "word-frog";
-      if(c === "word-snow") return hasHootClip(c) ? c : "word-penguin";
-      if(c === "word-wind") return hasHootClip(c) ? c : "word-kite";
-      if(c === "word-sunshine") return hasHootClip(c) ? c : "word-flower";
+      if(c === "word-snowman") return clipReady(c) ? c : "word-penguin";
+      if(c === "word-thunder") return clipReady(c) ? c : "word-frog";
+      if(c === "word-snow") return clipReady(c) ? c : "word-penguin";
+      if(c === "word-wind") return clipReady(c) ? c : "word-kite";
+      if(c === "word-sunshine") return clipReady(c) ? c : "word-flower";
       return c;
     }).filter(Boolean);
     if(!valid.length) return;
@@ -709,16 +718,16 @@
   }
   function weatherVoiceFor(key, val){
     if(key === "storm"){
-      var stormFallback = hasHootClip("hoot-wea-rain") ? "hoot-wea-rain" : (hasHootClip("word-thunder") ? "word-thunder" : "word-frog");
+      var stormFallback = clipReady("hoot-wea-rain") ? "hoot-wea-rain" : (clipReady("word-thunder") ? "word-thunder" : "word-frog");
       return resolveSplClip("hoot-spl-storm", stormFallback);
     }
     if(key === "snow"){
-      return hasHootClip("hoot-wea-snow") ? "hoot-wea-snow" : (val >= 0.55 ? "word-penguin" : "word-snow");
+      return clipReady("hoot-wea-snow") ? "hoot-wea-snow" : (val >= 0.55 ? "word-penguin" : "word-snow");
     }
     if(key === "wind"){
-      return resolveSplClip("hoot-spl-wind", hasHootClip("word-wind") ? "word-wind" : "word-kite");
+      return resolveSplClip("hoot-spl-wind", clipReady("word-wind") ? "word-wind" : "word-kite");
     }
-    return hasHootClip("hoot-wea-sunny") ? "hoot-wea-sunny" : (val >= 0.55 ? "word-butterfly" : "word-flower");
+    return clipReady("hoot-wea-sunny") ? "hoot-wea-sunny" : (val >= 0.55 ? "word-butterfly" : "word-flower");
   }
   function clearIdle(){
     if(idleTimer){ clearTimeout(idleTimer); idleTimer = null; }
@@ -739,15 +748,21 @@
   function ac(){
     if(!actx){ var A = window.AudioContext || window.webkitAudioContext; if(A) actx = new A(); }
     if(actx && actx.state === "suspended") actx.resume();
+    if(actx && !actx._sfxBus){
+      actx._sfxBus = actx.createGain();
+      actx._sfxBus.gain.value = 0.18;
+      actx._sfxBus.connect(actx.destination);
+    }
     return actx;
   }
+  function sfxOut(c){ return (c && c._sfxBus) ? c._sfxBus : c.destination; }
   function sfxSlideTick(val){
     try{
       var c = ac(); if(!c) return; var t = c.currentTime;
       var o = c.createOscillator(), g = c.createGain();
       o.type = "triangle"; o.frequency.value = 240 + val * 620;
       g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.065);
+      o.connect(g); g.connect(sfxOut(c)); o.start(t); o.stop(t + 0.065);
     }catch(e){}
   }
   function sfxThunder(){
@@ -757,8 +772,8 @@
       for(var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.32));
       var s = c.createBufferSource(); s.buffer = b;
       var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 185;
-      var g = c.createGain(); g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.008, t + 0.88);
-      s.connect(f); f.connect(g); g.connect(c.destination); s.start(t);
+      var g = c.createGain(); g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.008, t + 0.88);
+      s.connect(f); f.connect(g); g.connect(sfxOut(c)); s.start(t);
     }catch(e){}
   }
   function sfxNotes(arr){
@@ -769,7 +784,7 @@
         var o = c.createOscillator(), g = c.createGain();
         o.type = "triangle"; o.frequency.value = fr;
         g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
-        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.27);
+        o.connect(g); g.connect(sfxOut(c)); o.start(t); o.stop(t + 0.27);
       });
     }catch(e){}
   }
@@ -840,7 +855,7 @@
     var recap = document.getElementById("winRecap");
     if(recap) recap.textContent = weatherRecap();
     sfxNotes([523, 659, 784, 1046, 1318]);
-    playVoice([resolveSplClip("hoot-spl-win", hasHootClip("hoot-win-yay") ? "hoot-win-yay" : "hoot-amazing")], true);
+    playVoice([resolveSplClip("hoot-spl-win", clipReady("hoot-win-yay") ? "hoot-win-yay" : "hoot-amazing")], true);
   }
 
   function awardStar(){
@@ -1105,7 +1120,7 @@
     levels.storm = 0; levels.snow = 0; levels.wind = 0; levels.sun = 0.85;
     updateWorldFromLevers(null);
     updateCueHighlight();
-    var firstClip = hasHootClip("hoot-wea-welcome") ? "hoot-wea-welcome" : (hasHootClip("hoot-weather-idle") ? "hoot-weather-idle" : "hoot-welcome");
+    var firstClip = clipReady("hoot-wea-welcome") ? "hoot-wea-welcome" : (clipReady("hoot-weather-idle") ? "hoot-weather-idle" : "hoot-welcome");
     var chainedBoot = false;
     if(isBoot){
       try{
@@ -1115,7 +1130,7 @@
       }catch(e){}
     }
     if(!chainedBoot && sessionStarted){
-      var introClip = hasHootClip("hoot-weather-intro") ? "hoot-weather-intro" : firstClip;
+      var introClip = clipReady("hoot-weather-intro") ? "hoot-weather-intro" : firstClip;
       playVoice([introClip], true);
     }
     if(sessionStarted) armIdle();

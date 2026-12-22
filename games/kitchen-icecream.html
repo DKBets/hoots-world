@@ -710,11 +710,15 @@
     padding:22px 22px 24px; text-align:center; max-width:440px; width:100%;
     box-shadow:0 14px 0 var(--outline), 0 24px 48px rgba(0,0,0,.5);
   }
-  .win-card img{
-    width:186px; height:186px; object-fit:cover;
+  .win-card img, #winCone{
+    width:168px; height:220px; object-fit:contain;
     border-radius:26px; border:5px solid var(--outline);
-    box-shadow:0 7px 0 var(--outline); margin-bottom:10px;
+    box-shadow:0 7px 0 var(--outline); margin:0 auto 10px;
+    background:linear-gradient(180deg,#FFF7ED,#FDE68A);
+    display:grid; place-items:center; overflow:hidden;
   }
+  #winCone svg{ width:150px; height:208px; display:block; }
+  #winCheer{ margin:0 0 8px; font-weight:800; font-size:17px; color:#5C3018; }
   .win-card h2{ margin:0 0 6px; font-size:30px; color:var(--ink); }
   .win-stars{ font-size:26px; margin:0 0 16px; color:#B45309; font-weight:800; }
   .win-btns{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; }
@@ -875,7 +879,9 @@
   @media (max-height:430px){
     #winOverlay{ padding:8px; }
     .win-card{ padding:10px 14px; max-width:520px; }
-    .win-card img{ max-height:88px; width:auto; margin:0 auto 4px; }
+    .win-card img, #winCone{ width:72px; height:96px; margin:0 auto 4px; }
+    #winCone svg{ width:64px; height:90px; }
+    #winCheer{ font-size:14px; margin-bottom:4px; }
     .win-card h2{ font-size:24px; margin-bottom:2px; }
     .win-stars{ font-size:18px; margin-bottom:8px; }
     .win-btns{ gap:8px; }
@@ -1254,8 +1260,9 @@
   <!-- Win / Done Overlay -->
   <div id="winOverlay" hidden>
     <div class="win-card" id="winCard">
-      <img src="assets/icecream_cartoon/thumb_icecream.jpg?v=llprev3e150" alt="Hoot serving a giant colorful ice cream cone" />
+      <div id="winCone" aria-label="The ice cream you made"></div>
       <h2>Ice Cream Star!</h2>
+      <p id="winCheer">You made a yummy ice cream!</p>
       <div class="win-stars" id="winSummary">⭐ 0 • 🍦 0</div>
       <div class="win-btns">
         <button id="againBtn" class="big-play spring-btn" type="button">↻ Play Again</button>
@@ -1291,8 +1298,17 @@
   }
 
 
+  function clipReady(id){
+    if(!id) return false;
+    if(hasHootClip(id)) return true;
+    try{
+      if(window.HOOT_HAVE) return false;
+      if(window.parent && window.parent !== window && window.parent.HOOT_HAVE) return false;
+    }catch(e){}
+    return true;
+  }
   function resolveIceClip(customId, fallbackId){
-    return (customId && hasHootClip(customId)) ? customId : fallbackId;
+    return (customId && clipReady(customId)) ? customId : fallbackId;
   }
 
   function playVoice(id, isBoot){
@@ -1328,7 +1344,7 @@
         playStepGuide("hoot-ice-toppings", "hoot-tap-big-btn", false);
       }
     } else {
-      playStepGuide("hoot-ice-yummy", "hoot-next-one", false);
+      playStepGuide("hoot-win-yay", "hoot-win-yay", false);
     }
   }
 
@@ -1358,9 +1374,15 @@
     try{
       if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
       if(actx.state === "suspended") actx.resume();
+      if(actx && !actx._sfxBus){
+        actx._sfxBus = actx.createGain();
+        actx._sfxBus.gain.value = 0.22;
+        actx._sfxBus.connect(actx.destination);
+      }
     }catch(e){}
     return actx;
   }
+  function sfxOut(c){ return (c && c._sfxBus) ? c._sfxBus : c.destination; }
   var PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 
   function sfxConePop(){
@@ -1373,7 +1395,7 @@
       o.frequency.exponentialRampToValueAtTime(520, t + 0.09);
       g.gain.setValueAtTime(0.22, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-      o.connect(g); g.connect(c.destination);
+      o.connect(g); g.connect(sfxOut(c));
       o.start(t); o.stop(t + 0.17);
     }catch(e){}
   }
@@ -1391,7 +1413,7 @@
       o1.frequency.exponentialRampToValueAtTime(base * 1.05, t + 0.19);
       g1.gain.setValueAtTime(0.24, t);
       g1.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-      o1.connect(g1); g1.connect(c.destination);
+      o1.connect(g1); g1.connect(sfxOut(c));
       o1.start(t); o1.stop(t + 0.25);
     }catch(e){}
   }
@@ -1407,7 +1429,7 @@
         var dt = i * 0.042;
         g.gain.setValueAtTime(0.09, t + dt);
         g.gain.exponentialRampToValueAtTime(0.001, t + dt + 0.07);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t + dt); o.stop(t + dt + 0.08);
       }
     }catch(e){}
@@ -1424,7 +1446,7 @@
       o.frequency.exponentialRampToValueAtTime(340, t + 0.30);
       g.gain.setValueAtTime(0.16, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
-      o.connect(g); g.connect(c.destination);
+      o.connect(g); g.connect(sfxOut(c));
       o.start(t); o.stop(t + 0.35);
     }catch(e){}
   }
@@ -1443,7 +1465,7 @@
       var g = c.createGain();
       g.gain.setValueAtTime(0.14, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-      src.connect(flt); flt.connect(g); g.connect(c.destination);
+      src.connect(flt); flt.connect(g); g.connect(sfxOut(c));
       src.start(t);
     }catch(e){}
   }
@@ -1458,7 +1480,7 @@
         o.frequency.setValueAtTime(f, t + idx * 0.06);
         g.gain.setValueAtTime(0.16, t + idx * 0.06);
         g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.06 + 0.22);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t + idx * 0.06); o.stop(t + idx * 0.06 + 0.24);
       });
     }catch(e){}
@@ -1473,7 +1495,7 @@
         o.type = "sine"; o.frequency.value = f;
         g.gain.setValueAtTime(0.16 / (k + 1), t);
         g.gain.exponentialRampToValueAtTime(0.0008, t + 0.92 - k * 0.16);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t); o.stop(t + 0.96);
       });
     }catch(e){}
@@ -1489,7 +1511,7 @@
         o.frequency.value = (i % 2 === 0 ? 920 : 1140) + i * 35;
         g.gain.setValueAtTime(0.08, t + i * 0.06);
         g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.06);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t + i * 0.06); o.stop(t + i * 0.06 + 0.07);
       }
     }catch(e){}
@@ -1504,7 +1526,7 @@
         o.type = "triangle"; o.frequency.value = f;
         g.gain.setValueAtTime(0.12, t + k * 0.055);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.42 + k * 0.055);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t + k * 0.055); o.stop(t + 0.45 + k * 0.055);
       });
     }catch(e){}
@@ -1519,7 +1541,7 @@
         o.type = "sine"; o.frequency.value = f;
         g.gain.setValueAtTime(0.11, t + k * 0.045);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.28 + k * 0.045);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t + k * 0.045); o.stop(t + 0.30 + k * 0.045);
       });
     }catch(e){}
@@ -1535,7 +1557,7 @@
         o.frequency.value = f;
         g.gain.setValueAtTime(0.14, t + k * 0.05);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.56 + k * 0.05);
-        o.connect(g); g.connect(c.destination);
+        o.connect(g); g.connect(sfxOut(c));
         o.start(t + k * 0.05); o.stop(t + 0.60 + k * 0.05);
       });
     }catch(e){}
@@ -3033,16 +3055,35 @@
     }, 2800);
   }
 
+  function coneMarkup(){
+    var src = document.getElementById("coneSvg");
+    if(!src) return "";
+    var clone = src.cloneNode(true);
+    clone.removeAttribute("id");
+    var html = clone.outerHTML;
+    html = html.replace(/id="([^"]+)"/g, 'id="win-$1"');
+    html = html.replace(/url\(#([^)]+)\)/g, "url(#win-$1)");
+    return html;
+  }
+  function paintWinCone(){
+    var box = document.getElementById("winCone");
+    if(box) box.innerHTML = coneMarkup();
+  }
   function showTruckWin(){
     clearServeTimers();
     clearHintShimmer();
+    paintWinCone();
+    var flavorBits = (state.scoops || []).join(" and ");
+    document.getElementById("winCheer").textContent = flavorBits
+      ? "You made a " + flavorBits + " ice cream. It looks delicious!"
+      : "You made a yummy ice cream. It looks delicious!";
     winSummary.textContent = "⭐ " + state.stars + "   •   🍦 " + state.servedCount;
     winOverlay.hidden = false;
     document.getElementById("doneBtn").hidden = true;
     document.getElementById("kitchenBtn").hidden = true;
     guideHand.style.opacity = "0";
     playVoice("hoot-win-yay");
-    try{ window.parent.postMessage({ hootKitchenDone: "icecream" }, "*"); }catch(e){}
+    try{ window.parent.postMessage({ hootKitchenDone: "icecream", hootKitchenArt: coneMarkup() }, "*"); }catch(e){}
   }
 
   function advanceToNextCustomer(){

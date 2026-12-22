@@ -62,9 +62,28 @@
   #kitchenAgainBtn{ background:#22C55E; color:#fff; }
   #kitchenHomeBtn{ background:#2563EB; color:#fff; }
   [hidden]{ display:none !important; }
+  .made-row{ display:flex; justify-content:center; align-items:center; gap:12px; margin:8px 0 10px; }
+  .made-row img, #madeCone{
+    width:132px; height:132px; object-fit:cover; border-radius:22px;
+    border:4px solid var(--outline); background:#FDE68A; display:grid; place-items:center; overflow:hidden;
+  }
+  #madeCone svg{ width:108px; height:124px; display:block; }
+  @media (max-width:520px) and (min-height:700px){
+    #stage{
+      background-size:auto 138%;
+      background-position:46% 0%;
+    }
+    #hub{ justify-content:flex-end; padding:18px 16px 42px; gap:12px; }
+    .stations{ flex-wrap:nowrap; gap:10px; }
+    .station{ width:min(42vw,168px); min-height:188px; font-size:24px; }
+    .station img{ width:128px; height:86px; }
+  }
   @media (max-height:430px){
     .station{ min-height:140px; width:min(40vw,240px); }
     .station span.pic{ font-size:48px; }
+    .win-card{ padding:12px 16px; }
+    .made-row img, #madeCone{ width:84px; height:84px; }
+    #madeCone svg{ width:68px; height:78px; }
   }
 </style>
 </head>
@@ -94,9 +113,12 @@
   <iframe id="stationFrame" title="Kitchen station" hidden></iframe>
   <div id="kitchenWin" hidden>
     <div class="win-card">
-      <div class="hoot-badge" aria-hidden="true">🦉</div>
+      <div class="made-row">
+        <img id="madePizza" alt="The pizza you made" />
+        <div id="madeCone" aria-label="The ice cream you made"></div>
+      </div>
       <h2>Kitchen Star!</h2>
-      <p>You made pizza and ice cream in Hoot's Kitchen.</p>
+      <p>You made pizza and ice cream. Hoot is so proud of you!</p>
       <div class="win-btns">
         <button type="button" id="kitchenAgainBtn">↻ Play Again</button>
         <button type="button" id="kitchenHomeBtn">🏠 Home</button>
@@ -115,6 +137,7 @@
   var kitchenWin = document.getElementById("kitchenWin");
   var doneStations = { pizza: false, icecream: false };
   var pendingKitchenWin = false;
+  var madeArt = { pizza: "", icecream: "" };
 
   function goHome(){
     try{
@@ -130,7 +153,15 @@
     frame.hidden = true;
     hub.hidden = true;
     hubHome.hidden = true;
+    var pizzaImg = document.getElementById("madePizza");
+    var coneBox = document.getElementById("madeCone");
+    if(madeArt.pizza) pizzaImg.src = madeArt.pizza;
+    if(madeArt.icecream) coneBox.innerHTML = madeArt.icecream;
     kitchenWin.hidden = false;
+    try{
+      var cheer = new Audio("/assets/voice/hoot-win-yay.mp3");
+      cheer.play().catch(function(){});
+    }catch(e){}
   }
 
   function stationUrl(station){
@@ -171,6 +202,8 @@
     doneStations.pizza = false;
     doneStations.icecream = false;
     pendingKitchenWin = false;
+    madeArt.pizza = "";
+    madeArt.icecream = "";
     showHub();
   });
   document.getElementById("kitchenHomeBtn").addEventListener("click", goHome);
@@ -184,6 +217,7 @@
     }
     if(e.data && e.data.hootKitchenDone){
       doneStations[e.data.hootKitchenDone] = true;
+      if(e.data.hootKitchenArt) madeArt[e.data.hootKitchenDone] = e.data.hootKitchenArt;
       if(doneStations.pizza && doneStations.icecream) pendingKitchenWin = true;
     }
   });
