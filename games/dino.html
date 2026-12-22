@@ -2126,7 +2126,7 @@ window.__HOOT_SELF_COACH__=true;
         }
       }catch(e){}
     }
-    enqueueVoice(clip, true);
+    enqueueVoice(clip, !voicePlaying && !voiceQueue.length);
   }
 
   function speakCurrentPhaseGuide(isBoot){
