@@ -87,6 +87,14 @@
     box-shadow:0 5px 0 var(--outline); text-shadow:0 2px 0 rgba(0,0,0,.35);
   }
   #doneBtn:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--outline); }
+  #playHomeBtn{
+    min-width:64px; min-height:64px;
+    border:4px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px;
+    padding:8px 12px; cursor:pointer; white-space:nowrap;
+    box-shadow:0 5px 0 var(--outline);
+  }
 
   /* Giant Center Countdown Banner */
   #countdownBanner{
@@ -304,6 +312,7 @@
     #passportBar{ display:none; }
     #starPill{ font-size:17px; padding:5px 11px; border-width:3px; min-height:64px; }
     #doneBtn{ font-size:15px; padding:6px 12px; border-width:3px; min-height:64px; min-width:84px; }
+    #playHomeBtn{ font-size:13px; padding:6px 8px; border-width:3px; min-height:64px; min-width:64px; }
     #promptBubble{
       order:3; flex:1 0 100%; width:100%;
       padding:7px 12px; border-width:3px; border-radius:16px;
@@ -365,6 +374,7 @@
         <button type="button" class="pbadge" data-pl="3" title="Volcano World — Hatch Space Dino">🌋<span class="pbadge-crew" hidden>🦖</span></button>
       </div>
       <div id="starPill">⭐ <span id="starCount">0</span></div>
+      <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       <button id="doneBtn" type="button" aria-label="Done">🏆 Done</button>
     </div>
   </div>
@@ -1068,9 +1078,15 @@
       { id: "cabin", label: "Hoot Cabin",   sy: 0.26, sh: 0.38, lx: 0.66, ly: 0.54, px: 0.72, py: 0.58, snapped: false, flyT: 0 },
       { id: "nose",  label: "Nose Cone",    sy: 0.00, sh: 0.32, lx: 0.50, ly: (H < 500 ? 0.46 : 0.28), px: 0.50, py: 0.30, snapped: false, flyT: 0 }
     ];
-    bubble.innerHTML = "🔧 Tap the glowing piece with the pointing hand!";
+    bubble.innerHTML = nextBuildPrompt();
     setStepVoice("hoot-r3d-build-rocket", ["hoot-ready-go", "hoot-tap-big-btn"], speakNow !== false && gameStarted);
     syncCommandBar();
+  }
+
+  function nextBuildPrompt(){
+    var next = buildParts.find(function(p){ return !p.snapped; });
+    var name = !next ? "rocket piece" : (next.id === "cabin" ? "rocket body" : (next.id === "fins" ? "booster fins" : "nose cone"));
+    return "🔧 Tap the glowing <b>" + name + "</b>!";
   }
 
   function snapBuildPart(bp){
@@ -1086,6 +1102,7 @@
     spawnSparkles(rm.x, rm.y, 26, ["#fde047", "#4ade80", "#38bdf8", "#ffffff"], 260);
     spawnShockwave(rm.x, rm.y, "#38bdf8", 160);
     spawnFloatText(rm.x, rm.y - rm.h * 0.45, "🔧 " + bp.label + "!", "#4ade80");
+    if(buildSnapped < 3) bubble.innerHTML = nextBuildPrompt();
     if(buildSnapped >= 3){
       rocketBuilt = true;
       var myGen = roundGen;
@@ -1609,6 +1626,7 @@
     startBuildStage(true);
   });
   document.getElementById("homeBtn").addEventListener("click", goHome);
+  document.getElementById("playHomeBtn").addEventListener("click", goHome);
   document.querySelectorAll("#stagePick button").forEach(function(b){
     b.classList.toggle("on", Number(b.getAttribute("data-stage")) === stage);
     b.addEventListener("click", function(){

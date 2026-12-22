@@ -172,13 +172,25 @@
     display:inline-flex; align-items:center; gap:8px;
   }
   .swim-btn{
-    width:66px; height:66px; min-width:64px; min-height:64px;
-    border-radius:50%;
+    width:68px; height:68px; min-width:64px; min-height:64px;
+    border-radius:22px;
     border:4px solid rgba(255,255,255,.92);
     background:radial-gradient(circle at 34% 26%, rgba(186,230,253,.92), rgba(14,116,144,.86) 72%, rgba(8,47,73,.92));
     color:#fff;
-    font-family:"Fredoka",sans-serif; font-weight:800; font-size:28px; line-height:1;
-    display:grid; place-items:center;
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:22px; line-height:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  }
+  .swim-btn small, #sonarBtn small{
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:12px; line-height:1; letter-spacing:.01em;
+  }
+  #playHomeBtn{
+    min-width:64px; min-height:64px; height:64px;
+    border:4px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px;
+    padding:0 12px; cursor:pointer; box-shadow:0 5px 0 var(--outline);
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  }
     box-shadow:0 6px 0 var(--outline), 0 8px 20px rgba(0,0,0,.35), inset 0 4px 6px rgba(255,255,255,.42);
     cursor:pointer;
     touch-action:none;
@@ -246,13 +258,13 @@
     pointer-events:auto;
     position:relative;
     width:80px; height:80px; min-width:72px; min-height:72px;
-    border-radius:50%;
+    border-radius:24px;
     border:5px solid #fff;
     background:radial-gradient(circle at 34% 26%, #a5f3fc 0%, #06b6d4 54%, #0e7490 100%);
     box-shadow:0 8px 0 var(--outline), 0 0 30px rgba(34,211,238,.82), inset 0 5px 8px rgba(255,255,255,.55);
     cursor:pointer;
-    display:grid; place-items:center;
-    font-size:35px; line-height:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-size:28px; line-height:1; color:#fff;
     transition:transform .14s cubic-bezier(.34,1.8,.5,1), box-shadow .14s;
   }
   #sonarBtn::before{
@@ -382,12 +394,13 @@
 
     #bottomHud{ padding:0 10px; gap:6px; bottom:max(10px, env(safe-area-inset-bottom)); }
     #swimPad{ gap:6px; }
-    .swim-btn{ width:64px; height:64px; font-size:25px; }
+    .swim-btn{ width:64px; height:64px; font-size:20px; }
+    #playHomeBtn{ min-width:64px; padding:0 8px; font-size:13px; }
     #pearlBar{ gap:5px; padding:7px 9px; }
     .pearl-slot{ width:24px; height:24px; border-width:2.5px; }
     #chestBadge{ width:30px; height:30px; }
     #chestBadge svg{ width:19px; height:19px; }
-    #sonarBtn{ width:72px; height:72px; min-width:72px; min-height:72px; font-size:31px; }
+    #sonarBtn{ width:72px; height:72px; min-width:72px; min-height:72px; font-size:24px; }
   }
 </style>
 </head>
@@ -428,6 +441,7 @@
           <path d="M90 88 Q100 84 110 88 Q106 102 100 104 Q94 102 90 88 Z" fill="#ff9f1c" stroke="#e07f00" stroke-width="1.5"/>
         </svg>
       </button>
+      <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
     </div>
 
     <div class="hud-center">
@@ -451,8 +465,8 @@
   <!-- Bottom HUD -->
   <div id="bottomHud">
     <div id="swimPad" role="group" aria-label="Swim Up or Down">
-      <button id="swimUpBtn" class="swim-btn" type="button" aria-label="Swim Up">▲</button>
-      <button id="swimDownBtn" class="swim-btn" type="button" aria-label="Swim Down">▼</button>
+      <button id="swimUpBtn" class="swim-btn" type="button" aria-label="Swim Up"><span aria-hidden="true">▲</span><small>Up</small></button>
+      <button id="swimDownBtn" class="swim-btn" type="button" aria-label="Swim Down"><span aria-hidden="true">▼</span><small>Down</small></button>
     </div>
 
     <div id="pearlBar" aria-label="Letters toward sunken treasure chest">
@@ -469,7 +483,7 @@
       </span>
     </div>
 
-    <button id="sonarBtn" type="button" aria-label="Sonar Ping">📡</button>
+    <button id="sonarBtn" type="button" aria-label="Sonar Ping"><span aria-hidden="true">📡</span><small>Ping</small></button>
   </div>
 
   <!-- Celebratory Win Overlay -->
@@ -558,8 +572,12 @@
     return c;
   }
 
+  var lastTargetCallAt = 0;
   function speakTargetCallout(letter, isBoot){
     if(!letter) return;
+    var now = Date.now();
+    if(!isBoot && now - lastTargetCallAt < 7000) return;
+    lastTargetCallAt = now;
     var clipId = "call-letter-" + letter.toLowerCase();
     var src = VBASE + clipId + ".mp3";
     targetPill.classList.remove("pop");
@@ -1075,7 +1093,7 @@
         col: def.col,
         glow: def.glow,
         size: def.size,
-        x: W * (0.42 + i * 0.28) + Math.random() * 80,
+        x: Math.min(W - 70, Math.max(70, W * (0.28 + (i % 3) * 0.22))),
         y: y,
         baseY: y,
         speedMul: 0.42 + (i % 3) * 0.14,
@@ -1296,6 +1314,8 @@
     syncHud();
   }
 
+  document.getElementById("playHomeBtn").addEventListener("click", goHome);
+
   function goHome(){
     try{
       if(window.parent && window.parent !== window){
@@ -1400,7 +1420,8 @@
         sonarPings: state.sonarPings,
         stage: stage,
         roundGoal: roundGoal,
-        bubbles: letterBubbles.map(function(lb){ return { letter: lb.letter, x: Math.round(lb.x), y: Math.round(lb.y), r: lb.r, isTarget: lb.isTarget }; })
+        bubbles: letterBubbles.map(function(lb){ return { letter: lb.letter, x: Math.round(lb.x), y: Math.round(lb.y), r: lb.r, isTarget: lb.isTarget }; }),
+        creatures: creatures.map(function(cr){ return { kind: cr.kind, x: Math.round(cr.x), y: Math.round(cr.y), size: cr.size }; })
       };
     },
     collectTargetForTest: function(){
@@ -1441,7 +1462,7 @@
     if(pendingBootLetter){
       var l = pendingBootLetter;
       pendingBootLetter = null;
-      speakTargetCallout(l, false);
+      speakTargetCallout(l, true);
     }
   }
 
@@ -2247,8 +2268,9 @@
   function drawCreatures(){
     var baseScale = Math.max(0.68, Math.min(1.02, Math.min(W, H) / 740));
     creatures.forEach(function(cr){
-      if(cr.x < -120 || cr.x > W + 120) return;
       var s = baseScale * cr.size;
+      var pad = 58 * s;
+      if(cr.x < pad || cr.x > W - pad) return;
       var flipRot = cr.flipT > 0 ? (1 - cr.flipT) * Math.PI * 2 : 0;
       var flipJump = cr.flipT > 0 ? Math.sin(cr.flipT * Math.PI) * 24 : 0;
       var waveScale = cr.waveT > 0 ? 1 + Math.sin(cr.waveT * 14) * 0.08 : 1;
@@ -2817,10 +2839,12 @@
     /* Update Swimming Sea Friends gliding right-to-left */
     creatures.forEach(function(cr){
       cr.x -= voyageSpeed * cr.speedMul * dt;
-      if(cr.x < -120){
-        cr.x = W + 110 + Math.random() * Math.max(220, W * 0.45);
+      var creaturePad = 62 * Math.max(0.68, Math.min(1.02, Math.min(W, H) / 740)) * cr.size;
+      if(cr.x < creaturePad){
+        cr.x = W - creaturePad;
         cr.baseY = b.minY + 34 + Math.random() * Math.max(100, b.maxY - b.minY - 76);
       }
+      cr.x = Math.max(creaturePad, Math.min(W - creaturePad, cr.x));
       cr.baseY = Math.max(b.minY + 28, Math.min(b.maxY - 38, cr.baseY));
       cr.y = cr.baseY + Math.sin(tAcc * 1.8 + cr.phase) * cr.amp;
       if(cr.flipT > 0) cr.flipT = Math.max(0, cr.flipT - dt * 1.25);

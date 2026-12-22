@@ -88,6 +88,14 @@
     box-shadow:0 5px 0 var(--outline); text-shadow:0 2px 0 rgba(0,0,0,.35);
   }
   #doneBtn:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--outline); }
+  #playHomeBtn{
+    min-width:64px; min-height:64px;
+    border:4px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px;
+    padding:8px 12px; cursor:pointer; white-space:nowrap;
+    box-shadow:0 5px 0 var(--outline);
+  }
 
   /* Color Target Pill (shown only in Rainbow Color Match mode!) */
   #colorCard{
@@ -227,6 +235,7 @@
     #skyBadges{ display:none; }
     #starPill{ font-size:16px; padding:5px 11px; border-width:3px; min-height:64px; }
     #doneBtn{ font-size:15px; padding:6px 12px; border-width:3px; min-height:64px; min-width:84px; }
+    #playHomeBtn{ font-size:13px; padding:6px 8px; border-width:3px; min-height:64px; min-width:64px; }
     #promptBubble{
       order:3; flex:1 0 100%; width:100%;
       padding:7px 12px; border-width:3px; border-radius:16px;
@@ -280,6 +289,7 @@
         <button type="button" class="sbadge" data-si="3" title="Starlight Rocket">🚀<span class="sbadge-chk" hidden>✓</span></button>
       </div>
       <div id="starPill">⭐ <span id="starCount">0</span></div>
+      <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       <button id="doneBtn" type="button" aria-label="Done">🏆 Done</button>
     </div>
   </div>
@@ -299,9 +309,9 @@
   <!-- Bottom Starlight Dock -->
   <div id="bottomDock" role="group" aria-label="Star game modes and magic shower">
     <div class="dock-group">
-      <button type="button" id="mode5Btn" class="d-pill sel">⭐ 1–5</button>
-      <button type="button" id="mode10Btn" class="d-pill">🔟 1–10</button>
-      <button type="button" id="modeColorBtn" class="d-pill">🌈 Colors</button>
+      <button type="button" id="mode5Btn" class="d-pill sel" aria-label="Catch a few stars">⭐ Few</button>
+      <button type="button" id="mode10Btn" class="d-pill" aria-label="Catch lots of stars">⭐⭐ Lots</button>
+      <button type="button" id="modeColorBtn" class="d-pill" aria-label="Catch stars by color">🌈 Colors</button>
     </div>
     <div class="dock-group">
       <div id="jarCounter">✨ <span id="jarCountTxt">0 / 5</span></div>
@@ -615,7 +625,7 @@
   var targetColorIdx = 0;
   var phase = "catch"; /* "catch" | "shake" | "launch" | "celebrated" */
   var goalCount = 5, caughtCount = 0, shakeCount = 0;
-  var totalStars = 0, roundGen = 0;
+  var totalStars = 0, starsCaught = 0, roundGen = 0;
   var gameStarted = false;
   var hintTimer = null, glowTimer = null;
 
@@ -635,7 +645,7 @@
   function stageGoal(){
     if(mode === "colors") return stage === 1 ? 3 : (stage === 2 ? 4 : (stage === 3 ? 5 : 6));
     if(mode === "count10") return stage <= 2 ? 6 : 10;
-    return stage === 1 ? 3 : (stage === 2 ? 5 : (stage === 3 ? 7 : 10));
+    return stage === 1 ? 5 : (stage === 2 ? 5 : (stage === 3 ? 7 : 10));
   }
   function litSkyCount(){
     var n = 0;
@@ -741,7 +751,9 @@
     var jr = jarRect();
     var fromLeft = Math.random() < 0.5;
     var sx = fromX !== undefined ? fromX : (fromLeft ? Math.max(48, W * 0.12) : Math.min(W - 48, W * 0.88));
-    var sy = fromY !== undefined ? fromY : (110 + Math.random() * Math.max(120, jr.cy - jr.h * 0.65 - 150));
+    var playTop = isPortrait() ? 168 : 118;
+    var playBot = Math.max(playTop + 80, jr.cy - jr.h * 0.42);
+    var sy = fromY !== undefined ? fromY : (playTop + Math.random() * Math.max(80, playBot - playTop));
     var vx = fromX !== undefined ? ((Math.random() - 0.5) * 90) : ((fromLeft ? 1 : -1) * (58 + Math.random() * 68));
     var vy = fromY !== undefined ? (-40 - Math.random() * 35) : ((Math.random() - 0.5) * 28);
 
@@ -757,7 +769,7 @@
         cKey = (wizardUnlocked && r < 0.35) ? "rainbow" : (r < 0.52 ? "gold" : (r < 0.68 ? "blue" : (r < 0.84 ? "red" : (r < 0.94 ? "green" : "rainbow"))));
       }
     }
-    var sz = (stage === 1 ? 86 : (stage === 2 ? 76 : 68)) + Math.random() * 10;
+    var sz = (stage === 1 ? 92 : (stage === 2 ? 82 : 74)) + Math.random() * 8;
     if(!isPortrait()) sz += 6;
     flyingStars.push({
       x: sx, y: sy, vx: vx, vy: vy, baseY: sy,
@@ -812,10 +824,10 @@
 
     shakeBtn.hidden = true; nextSkyBtn.hidden = true;
     spawnClouds();
-    var spawnN = stage === 1 ? 3 : 5;
+    var spawnN = stage === 1 ? 5 : 6;
     for(var i = 0; i < spawnN; i++){
       var force = (mode === "colors" && i < 2) ? COLOR_DEFS[targetColorIdx % COLOR_DEFS.length].key : undefined;
-      spawnFlyingStar(force, W * (0.16 + i * 0.16), (isPortrait() ? 180 : 160) + (i % 2) * 75);
+      spawnFlyingStar(force, W * (0.16 + (i % 4) * 0.2), undefined);
     }
 
     updateSkyBadges();
@@ -863,6 +875,7 @@
     flyingStars.splice(idx, 1);
     caughtCount = Math.min(goalCount, caughtCount + 1);
     totalStars++;
+    starsCaught++;
     starCountEl.textContent = String(totalStars);
     updateJarCounter();
     ensureTargetColorOnScreen();
@@ -1013,7 +1026,7 @@
     roundGen++; won = true; clearIdleHelp();
     var litCnt = litSkyCount();
     document.getElementById("winSummary").textContent = litCnt >= 4
-      ? "You lit up all 4 magical constellations, unlocked Rainbow Aurora Wizard Mode, and caught " + totalStars + " twinkling stars!"
+      ? "You lit up all 4 magical constellations, unlocked Rainbow Aurora Wizard Mode, and caught " + starsCaught + " twinkling stars!"
       : "Amazing star catching! You lit up " + litCnt + " constellation" + (litCnt === 1 ? "" : "s") + " and earned " + totalStars + " stars!";
     winOverlay.hidden = false;
     playVoice(["hoot-win-star"]);
@@ -1147,11 +1160,12 @@
   });
   document.getElementById("againBtn").addEventListener("click", function(){
     won = false; winOverlay.hidden = true;
-    litSkies = {}; wizardUnlocked = false; totalStars = 0; skyIdx = 0;
+    litSkies = {}; wizardUnlocked = false; totalStars = 0; starsCaught = 0; skyIdx = 0;
     starCountEl.textContent = "0";
     startSky(true);
   });
   document.getElementById("homeBtn").addEventListener("click", goHome);
+  document.getElementById("playHomeBtn").addEventListener("click", goHome);
   document.querySelectorAll("#stagePick button").forEach(function(b){
     b.addEventListener("click", function(){
       stage = Number(b.getAttribute("data-stage")) || 1;
@@ -1290,7 +1304,7 @@
       /* Little peeking star ear behind the cloud to tempt curious taps! */
       var peekY = cl.y - cl.h * 0.30 + Math.sin(tAcc * 3.2 + cl.peekPh) * 5;
       if(IMG.star_rainbow.complete && IMG.star_rainbow.naturalWidth){
-        ctx.drawImage(IMG.star_rainbow, cl.x - 18, peekY - 18, 36, 36);
+        ctx.drawImage(IMG.star_rainbow, cl.x - 34, peekY - 34, 68, 68);
       }
       if(IMG.cloud.complete && IMG.cloud.naturalWidth){
         ctx.drawImage(IMG.cloud, cl.x - cl.w * 0.5, cl.y - cl.h * 0.5, cl.w, cl.h);
@@ -1314,7 +1328,7 @@
 
       /* Keep gently inside upper catchable sky */
       var minY = isPortrait() ? 138 : 108;
-      var maxY = jr.cy - jr.h * 0.55;
+      var maxY = jr.cy - jr.h * 0.42;
       if(st.y < minY){ st.y = minY; st.vy = Math.abs(st.vy) * 0.6; }
       if(st.y > maxY){ st.y = maxY; st.vy = -Math.abs(st.vy) * 0.6; }
       var edge = Math.max(36, st.sz * 0.55);
@@ -1596,7 +1610,7 @@
       phase: phase, mode: mode, sky: SKIES[skyIdx % SKIES.length].key,
       caught: caughtCount, goal: goalCount, shakes: shakeCount,
       flying: flyingStars.length, inJar: jarStars.length,
-      litCount: litNodes.filter(Boolean).length, stars: totalStars,
+      litCount: litNodes.filter(Boolean).length, stars: totalStars, starsCaught: starsCaught,
       wizardUnlocked: wizardUnlocked, litSkies: litSkyCount(), stage: stage,
       targetColor: COLOR_DEFS[targetColorIdx % COLOR_DEFS.length].key,
       colorsOnScreen: flyingStars.map(function(s){ return s.colorKey; }),

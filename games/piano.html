@@ -114,7 +114,16 @@ window.__HOOT_SELF_COACH__=true;
     flex:0 0 auto;
   }
   .hud-pill:active{ transform:translateY(3px) scale(.94); }
-  .hud-pill.round{ width:64px; padding:0; border-radius:50%; }
+  .hud-pill.round{ width:auto; min-width:64px; padding:0 10px; border-radius:999px; }
+  #playHomeBtn{
+    min-width:64px; min-height:64px; height:64px;
+    border:4px solid #1b2c47; border-radius:999px;
+    background:linear-gradient(180deg,#7dd3fc,#0284c7);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px;
+    padding:0 12px; cursor:pointer; box-shadow:0 5px 0 #1b2c47;
+  }
+  #instCycleBtn{ min-width:88px; }
+  #hudRowInst{ display:none; }
   .hud-pill.active{
     background:linear-gradient(180deg,#ffe473,#ffc93c);
     box-shadow:0 5px 0 #c98600, 0 0 0 3.5px var(--ink);
@@ -460,8 +469,12 @@ window.__HOOT_SELF_COACH__=true;
     }
     #hudRowTop{
       width:100%;
-      justify-content:space-between;
+      justify-content:center;
+      gap:6px;
     }
+    #hudRowTop .hud-group{ gap:6px; }
+    #soundBtn, #instCycleBtn, #playHomeBtn{ padding:0 8px; }
+    .pill-lbl{ font-size:12px; }
     #hudRowInst{
       width:100%;
       justify-content:center;
@@ -475,7 +488,8 @@ window.__HOOT_SELF_COACH__=true;
       border-width:3.5px;
     }
     .pill-lbl{ font-size:13px; }
-    .hud-pill.round{ width:64px; }
+    .hud-pill.round{ width:auto; min-width:64px; }
+    #playHomeBtn{ min-width:64px; min-height:64px; height:64px; padding:0 8px; font-size:13px; }
     #starBank{
       min-height:64px;
       height:64px;
@@ -535,14 +549,16 @@ window.__HOOT_SELF_COACH__=true;
       <div class="hud-group">
         <button class="hud-pill active" id="modeFreeBtn" type="button" aria-label="Free Jam" aria-pressed="true">🌈<span class="pill-lbl">Free</span></button>
         <button class="hud-pill" id="modeSongBtn" type="button" aria-label="Follow-the-Glow Songs" aria-pressed="false">🎵<span class="pill-lbl">Songs</span></button>
-      </div>
-      <div class="hud-group">
-        <button class="hud-pill" id="challengeBtn" type="button" aria-label="Copy Hoot challenge">👆 Copy</button>
-        <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
         <div id="starBank" aria-label="Stars collected">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
           <span id="starCount">0</span>
         </div>
+      </div>
+      <div class="hud-group">
+        <button class="hud-pill" id="challengeBtn" type="button" aria-label="Copy Hoot challenge">👆 Copy</button>
+        <button class="hud-pill" id="soundBtn" type="button" aria-label="Sound on or off">🔊<span class="pill-lbl">Sound</span></button>
+        <button class="hud-pill" id="instCycleBtn" type="button" aria-label="Change piano sound">🎹<span class="pill-lbl" id="instCycleLbl">Piano</span></button>
+        <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       </div>
     </div>
     <div class="hud-group" id="hudRowInst">
@@ -1160,7 +1176,7 @@ window.__HOOT_SELF_COACH__=true;
       songBar.classList.remove("show");
       clearSongCues();
     }
-    speakModeGuide(!!isBoot);
+    if(gameStarted) speakModeGuide(!!isBoot);
     armIdle();
   }
 
@@ -1199,7 +1215,7 @@ window.__HOOT_SELF_COACH__=true;
   });
   soundBtn.addEventListener("click",function(){
     soundOn=!soundOn;
-    soundBtn.textContent=soundOn?"🔊":"🔇";
+    soundBtn.innerHTML=soundOn?'🔊<span class="pill-lbl">Sound</span>':'🔇<span class="pill-lbl">Muted</span>';
     if(!soundOn){ clearVoice(true); }
     else { unlockAudioOnce(); audio(); speakModeGuide(false); }
   });
@@ -1257,6 +1273,24 @@ window.__HOOT_SELF_COACH__=true;
     setMode(mode, false);
   });
   $("homeBtn").addEventListener("click", goHome);
+  $("playHomeBtn").addEventListener("click", goHome);
+  var INST_ORDER=["piano","bells","harp","meow"];
+  var INST_FACE={piano:"🎹", bells:"🔔", harp:"✨", meow:"🐱"};
+  var INST_NAME={piano:"Piano", bells:"Bells", harp:"Harp", meow:"Meow"};
+  function syncInstCycle(){
+    $("instCycleBtn").innerHTML=INST_FACE[inst]+'<span class="pill-lbl" id="instCycleLbl">'+INST_NAME[inst]+"</span>";
+    $("instCycleBtn").setAttribute("aria-label", INST_NAME[inst]+" sound");
+  }
+  $("instCycleBtn").addEventListener("click", function(){
+    unlockAudioOnce(); hasInteracted=true; audio();
+    var i=INST_ORDER.indexOf(inst);
+    inst=INST_ORDER[(i+1)%INST_ORDER.length];
+    document.querySelectorAll(".inst-btn").forEach(function(x){ x.classList.toggle("active", x.dataset.inst===inst); });
+    syncInstCycle();
+    playNote(4);
+    speakModeGuide(false);
+  });
+  syncInstCycle();
   function beginPianoPlay(){
     if(gameStarted) return;
     gameStarted = true;
