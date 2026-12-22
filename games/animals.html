@@ -7,7 +7,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<title>Animal Homes</title>
+<title>Animal Friends</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -95,6 +95,31 @@
     transition:transform .16s cubic-bezier(.34,1.6,.5,1), background .15s, box-shadow .15s;
   }
   .mode-pill:active{ transform:translateY(3px) scale(.95); }
+  .quiz-card{
+    min-width:108px; min-height:108px; width:clamp(112px, 27vw, 154px); height:clamp(112px, 27vw, 154px);
+    border-radius:34px; border:5px solid #17324f;
+    background:linear-gradient(180deg,#fff7d6,#ffe08a); box-shadow:0 8px 0 #17324f;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    cursor:pointer; padding:8px; touch-action:manipulation;
+  }
+  .quiz-card .quiz-pic{ font-size:clamp(48px, 12vw, 72px); line-height:1; }
+  .quiz-card.hw-glow, .quiz-card.hint{ outline:4px solid #ffe066; }
+  .quiz-prompt-pic{ font-size:42px; line-height:1; }
+  @media (max-width:460px){
+    #hud{ flex-wrap:wrap; row-gap:6px; }
+    #hud .hud-group:first-child{ width:100%; justify-content:space-between; }
+    #hud .hud-group:last-child{ margin-left:auto; }
+    .mode-pill{ min-width:64px; padding:0 6px; }
+    .mode-pill .mode-word{ display:none; }
+    .quiz-card{ width:clamp(108px, 38vw, 140px); height:clamp(108px, 38vw, 140px); }
+  }
+  .quiz-card svg, .quiz-prompt-pic svg, .win-mini svg{ width:78%; height:78%; display:block; }
+  .win-mini{ display:grid; place-items:center; }
+  .quiz-prompt-pic{ width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; }
+  @media (orientation:landscape) and (max-height:430px){
+    .quiz-card{ width:72px !important; height:72px !important; min-width:72px; min-height:72px; }
+    .quiz-card .quiz-pic{ font-size:36px; }
+  }
   .mode-pill.on{
     background:linear-gradient(180deg, #ffe885 0%, #ffc93c 100%);
     border-color:#17324f;
@@ -552,6 +577,9 @@
       </button>
       <button type="button" class="mode-pill" data-mode="explore" aria-label="Explore animal village" aria-pressed="false">
         <span aria-hidden="true">🔍</span><span class="mode-word">Visit</span>
+      </button>
+      <button type="button" class="mode-pill" data-mode="quiz" aria-label="Who says that" aria-pressed="false">
+        <span aria-hidden="true">🔊</span><span class="mode-word">Who?</span>
       </button>
     </div>
     <div class="hud-group">
@@ -1106,13 +1134,25 @@
     if(state !== "playing" || dead || mode === "explore") return;
     var visualMs = IS_RILEY ? 3800 : 5200;
     idleVisualTimer = setTimeout(function(){
-      if(state !== "playing" || dead || inputLock || !current) return;
+      if(state !== "playing" || dead || inputLock) return;
+      if(mode === "quiz" && quizTarget){
+        var quizMatch = homesGrid.querySelector('.quiz-card[data-id="' + quizTarget.id + '"]');
+        if(quizMatch){ quizMatch.classList.add("hint", "hw-glow"); hwPlaceHand(quizMatch); }
+        return;
+      }
+      if(!current) return;
       var match = homesGrid.querySelector('.home-btn[data-id="' + current.id + '"]');
       if(match){ match.classList.add("nudge-glow"); addHandTo(match); }
     }, visualMs);
     if(!idleVoiceReminded){
       idleVoiceTimer = setTimeout(function(){
-        if(state !== "playing" || dead || inputLock || !current) return;
+        if(state !== "playing" || dead || inputLock) return;
+        if(mode === "quiz" && quizTarget){
+          idleVoiceReminded = true;
+          if(!vPlaying) sayClips([quizTarget.sound, quizTarget.ask], true);
+          return;
+        }
+        if(!current) return;
         idleVoiceReminded = true;
         if(!vPlaying){
           if(hasHootClip("hoot-ani-idle")){
@@ -1149,7 +1189,7 @@
   }
 
   function renderVillageStrip(){
-    if(mode === "explore"){
+    if(mode === "explore" || mode === "quiz"){
       villageStrip.hidden = true;
       return;
     }
@@ -1436,6 +1476,11 @@
       return;
     }
 
+    if(mode === "quiz"){
+      startSoundQuiz(!!isBoot);
+      return;
+    }
+
     var remaining = queue.filter(function(p){ return homed.indexOf(p) < 0; });
     current = remaining[0] || PAIRS[0];
 
@@ -1463,18 +1508,29 @@
     clearIdle();
     showerConfetti();
     winFriends.innerHTML = "";
-    homed.forEach(function(p){
-      var d = document.createElement("div");
-      d.className = "win-mini";
-      d.innerHTML = p.animal;
-      winFriends.appendChild(d);
-    });
+    if(mode === "quiz"){
+      quizPool().slice(0, Math.min(4, quizPool().length)).forEach(function(f){
+        var d = document.createElement("div");
+        d.className = "win-mini";
+        d.innerHTML = f.pic;
+        winFriends.appendChild(d);
+      });
+    } else {
+      homed.forEach(function(p){
+        var d = document.createElement("div");
+        d.className = "win-mini";
+        d.innerHTML = p.animal;
+        winFriends.appendChild(d);
+      });
+    }
     var stEls = winStars.children;
     for(var i = 0; i < stEls.length; i++){
       stEls[i].classList.remove("lit");
       (function(el, ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(stEls[i], 140 + i * 140);
     }
     winOverlay.hidden = false;
+    var title = document.getElementById("winTitle");
+    if(title) title.textContent = mode === "quiz" ? "You heard them all!" : "Everybody's Home!";
     sayClips([resolveClip("hoot-ani-win", "hoot-win-yay")], true);
   }
 
@@ -1490,6 +1546,8 @@
     roundTok++;
     clearIdle();
     homed = [];
+    stars = 0;
+    if(starCountEl) starCountEl.textContent = "0";
     queue = shuffle(PAIRS).slice(0, GOAL);
     hootBtn.classList.remove("happy-jump");
     winOverlay.hidden = true;
@@ -1501,7 +1559,8 @@
   $("againBtn").addEventListener("click", function(){
     unlockAudioOnce();
     audio(); sfxPop();
-    beginSession(mode === "explore" ? "takehome" : mode, false, false);
+    quizRound = 0;
+    beginSession(mode, false, false);
   });
   Array.prototype.forEach.call(document.querySelectorAll(".mode-pill"), function(b){
     b.addEventListener("click", function(){
@@ -1509,6 +1568,7 @@
       audio(); sfxPop();
       winOverlay.hidden = true;
       var nextMode = b.getAttribute("data-mode");
+      quizRound = 0;
       beginSession(nextMode, false, nextMode === "takehome");
     });
   });
@@ -1516,7 +1576,8 @@
   $("repeatBtn").addEventListener("click", function(){
     unlockAudioOnce();
     audio();
-    if(state === "playing") speakPrompt(false, false);
+    if(state === "playing" && mode === "quiz" && quizTarget) sayClips([quizTarget.sound, quizTarget.ask], true);
+    else if(state === "playing") speakPrompt(false, false);
   });
   hootBtn.addEventListener("click", function(){
     unlockAudioOnce();
@@ -1526,9 +1587,8 @@
     hootBtn.classList.remove("happy-jump"); void hootBtn.offsetWidth; hootBtn.classList.add("happy-jump");
     setTimeout(function(){ hootBtn.classList.remove("happy-jump"); }, 900);
     sfxPop();
-    if(state === "playing"){
-      speakPrompt(false, false);
-    }
+    if(state === "playing" && mode === "quiz" && quizTarget) sayClips([quizTarget.sound, quizTarget.ask], true);
+    else if(state === "playing") speakPrompt(false, false);
   });
 
   $("soundBtn").addEventListener("click", function(){
@@ -1536,7 +1596,7 @@
     $("sndOnSvg").style.display = soundOn ? "block" : "none";
     $("sndOffSvg").style.display = soundOn ? "none" : "block";
     if(!soundOn) clearVoice();
-    else { unlockAudioOnce(); audio(); sfxPop(); if(state === "playing") speakPrompt(false, false); }
+    else { unlockAudioOnce(); audio(); sfxPop(); if(state === "playing" && mode === "quiz" && quizTarget) sayClips([quizTarget.sound, quizTarget.ask], true); else if(state === "playing") speakPrompt(false, false); }
   });
 
   $("sunBtn").addEventListener("click", function(){
@@ -1567,15 +1627,99 @@
     EXPLORE_COUNT = hwStage === 1 ? 3 : hwStage === 2 ? 4 : hwStage === 3 ? 6 : 8;
     DROP_SNAP_PX = hwStage === 1 ? 150 : 115;
   }
-  hwBindGate(function(){ applyAnimalsStage(); unlockAudioOnce(); beginSession("takehome", true, true); });
+  function quizSvg(inner){ return '<svg viewBox="0 0 120 120" aria-hidden="true">' + inner + "</svg>"; }
+  var QUIZ_FRIENDS = [
+    { id:"cow", name:"Cow", sound:"sound-moo.mp3", ask:"ask-who-says-moo.mp3", pic: quizSvg('<ellipse cx="28" cy="38" rx="12" ry="16" fill="#f8fafc" stroke="#17324f" stroke-width="3"/><ellipse cx="92" cy="38" rx="12" ry="16" fill="#f8fafc" stroke="#17324f" stroke-width="3"/><circle cx="60" cy="68" r="36" fill="#fff7ed" stroke="#17324f" stroke-width="4"/><ellipse cx="42" cy="58" rx="10" ry="12" fill="#17324f" opacity=".18"/><ellipse cx="78" cy="78" rx="12" ry="10" fill="#17324f" opacity=".18"/><circle cx="48" cy="62" r="4.5" fill="#17324f"/><circle cx="72" cy="62" r="4.5" fill="#17324f"/><ellipse cx="60" cy="82" rx="16" ry="12" fill="#fecdd3" stroke="#17324f" stroke-width="3"/><circle cx="54" cy="82" r="2.4" fill="#17324f"/><circle cx="66" cy="82" r="2.4" fill="#17324f"/>') },
+    { id:"dog", name:"Dog", sound:"sound-woof.mp3", ask:"ask-who-says-woof.mp3", pic: quizSvg('<ellipse cx="28" cy="48" rx="14" ry="22" fill="#d6a15c" stroke="#17324f" stroke-width="3.5"/><ellipse cx="92" cy="48" rx="14" ry="22" fill="#d6a15c" stroke="#17324f" stroke-width="3.5"/><circle cx="60" cy="66" r="34" fill="#f0c27a" stroke="#17324f" stroke-width="4"/><circle cx="48" cy="60" r="4.5" fill="#17324f"/><circle cx="72" cy="60" r="4.5" fill="#17324f"/><ellipse cx="60" cy="76" rx="10" ry="8" fill="#7c4a1e"/><path d="M60 82 q0 8 -8 8 M60 82 q0 8 8 8" stroke="#17324f" stroke-width="3" fill="none" stroke-linecap="round"/>') },
+    { id:"cat", name:"Cat", sound:"sound-meow.mp3", ask:"ask-who-says-meow.mp3", pic: quizSvg('<path d="M28 48 L34 16 L54 40 Z" fill="#f4a261" stroke="#17324f" stroke-width="3.5" stroke-linejoin="round"/><path d="M92 48 L86 16 L66 40 Z" fill="#f4a261" stroke="#17324f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="68" r="34" fill="#f6bd60" stroke="#17324f" stroke-width="4"/><circle cx="48" cy="64" r="4.5" fill="#17324f"/><circle cx="72" cy="64" r="4.5" fill="#17324f"/><path d="M54 78 L60 84 L66 78" stroke="#17324f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 74 h16 M28 82 h16 M76 74 h16 M76 82 h16" stroke="#17324f" stroke-width="2.4" stroke-linecap="round"/>') },
+    { id:"duck", name:"Duck", sound:"sound-quack.mp3", ask:"ask-who-says-quack.mp3", pic: quizSvg('<ellipse cx="58" cy="74" rx="34" ry="28" fill="#ffe066" stroke="#17324f" stroke-width="4"/><circle cx="70" cy="46" r="22" fill="#ffe066" stroke="#17324f" stroke-width="4"/><circle cx="76" cy="42" r="4" fill="#17324f"/><path d="M88 48 h22 l-8 10 h-16 Z" fill="#fb923c" stroke="#17324f" stroke-width="3" stroke-linejoin="round"/><ellipse cx="48" cy="78" rx="12" ry="8" fill="#fde68a"/>') },
+    { id:"pig", name:"Pig", sound:"sound-oink.mp3", ask:"ask-who-says-oink.mp3", pic: quizSvg('<ellipse cx="30" cy="42" rx="12" ry="14" fill="#f9a8d4" stroke="#17324f" stroke-width="3"/><ellipse cx="90" cy="42" rx="12" ry="14" fill="#f9a8d4" stroke="#17324f" stroke-width="3"/><circle cx="60" cy="68" r="34" fill="#fbcfe8" stroke="#17324f" stroke-width="4"/><circle cx="48" cy="62" r="4.5" fill="#17324f"/><circle cx="72" cy="62" r="4.5" fill="#17324f"/><ellipse cx="60" cy="80" rx="16" ry="12" fill="#f472b6" stroke="#17324f" stroke-width="3"/><circle cx="54" cy="80" r="2.5" fill="#17324f"/><circle cx="66" cy="80" r="2.5" fill="#17324f"/>') },
+    { id:"sheep", name:"Sheep", sound:"sound-baa.mp3", ask:"ask-who-says-baa.mp3", pic: quizSvg('<circle cx="36" cy="52" r="16" fill="#f8fafc" stroke="#17324f" stroke-width="3"/><circle cx="84" cy="52" r="16" fill="#f8fafc" stroke="#17324f" stroke-width="3"/><circle cx="60" cy="40" r="18" fill="#f8fafc" stroke="#17324f" stroke-width="3"/><circle cx="60" cy="72" r="28" fill="#fff" stroke="#17324f" stroke-width="4"/><circle cx="50" cy="70" r="4" fill="#17324f"/><circle cx="70" cy="70" r="4" fill="#17324f"/><ellipse cx="60" cy="84" rx="8" ry="6" fill="#e7c6a5" stroke="#17324f" stroke-width="2.5"/>') },
+    { id:"frog", name:"Frog", sound:"sound-ribbit.mp3", ask:"ask-who-says-ribbit.mp3", pic: quizSvg('<circle cx="38" cy="36" r="14" fill="#4cc95a" stroke="#17324f" stroke-width="3.5"/><circle cx="82" cy="36" r="14" fill="#4cc95a" stroke="#17324f" stroke-width="3.5"/><circle cx="38" cy="36" r="5" fill="#17324f"/><circle cx="82" cy="36" r="5" fill="#17324f"/><ellipse cx="60" cy="76" rx="36" ry="28" fill="#57cc62" stroke="#17324f" stroke-width="4"/><path d="M40 78 q20 14 40 0" stroke="#17324f" stroke-width="3.2" fill="none" stroke-linecap="round"/>') },
+    { id:"bunny", name:"Bunny", sound:"word-bunny.mp3", ask:"peek-where-bunny.mp3", pic: quizSvg('<ellipse cx="42" cy="28" rx="10" ry="22" fill="#fffdf8" stroke="#17324f" stroke-width="3.5"/><ellipse cx="78" cy="28" rx="10" ry="22" fill="#fffdf8" stroke="#17324f" stroke-width="3.5"/><circle cx="60" cy="74" r="32" fill="#fffdf8" stroke="#17324f" stroke-width="4"/><circle cx="48" cy="70" r="4.5" fill="#17324f"/><circle cx="72" cy="70" r="4.5" fill="#17324f"/><ellipse cx="60" cy="82" rx="6" ry="4.5" fill="#ff5d8f"/>') }
+  ];
+  var quizRound = 0, quizTarget = null, quizLocked = false;
+  function quizChoicesCount(){ return hwStage === 1 ? 2 : hwStage === 2 ? 3 : 4; }
+  function quizGoalCount(){ return hwStage === 1 ? 3 : hwStage === 2 ? 4 : hwStage === 3 ? 5 : 8; }
+  function quizPool(){
+    return hwStage === 1 ? QUIZ_FRIENDS.slice(0, 4) : hwStage === 2 ? QUIZ_FRIENDS.slice(0, 6) : QUIZ_FRIENDS;
+  }
+  function startSoundQuiz(isBoot){
+    state = "playing";
+    inputLock = false;
+    quizLocked = false;
+    heroAnimalWrap.hidden = true;
+    var pool = shuffle(quizPool().slice());
+    var choices = pool.slice(0, quizChoicesCount());
+    quizTarget = choices[Math.floor(Math.random() * choices.length)];
+    homesGrid.innerHTML = "";
+    homesGrid.classList.remove("explore-mode");
+    choices.forEach(function(f){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "quiz-card";
+      b.setAttribute("data-id", f.id);
+      b.setAttribute("aria-label", f.name);
+      b.innerHTML = '<span class="quiz-pic" aria-hidden="true">' + f.pic + "</span>";
+      b.addEventListener("click", function(){ onQuizChoice(f, b); });
+      homesGrid.appendChild(b);
+    });
+    cloudInner.innerHTML = '<span class="quiz-prompt-pic" aria-hidden="true">' + quizTarget.pic + '</span><span class="cloud-q">🔊</span>';
+    var strip = document.getElementById("villageStrip");
+    if(strip) strip.hidden = true;
+    var clips = [quizTarget.sound, quizTarget.ask];
+    sayClips(clips, true);
+    armIdle();
+  }
+  function onQuizChoice(f, btn){
+    if(state !== "playing" || quizLocked || !quizTarget || dead) return;
+    unlockAudioOnce();
+    audio();
+    clearIdle();
+    if(f.id !== quizTarget.id){
+      sfxBoing();
+      btn.classList.remove("wiggle"); void btn.offsetWidth;
+      if(btn.animate){
+        btn.animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}], {duration:360});
+      }
+      sayClips(["hoot-try-again.mp3", quizTarget.sound], true);
+      setTimeout(function(){
+        var right = homesGrid.querySelector('.quiz-card[data-id="' + quizTarget.id + '"]');
+        if(right){ right.classList.add("hint", "hw-glow"); hwPlaceHand(right); }
+      }, 700);
+      armIdle();
+      return;
+    }
+    quizLocked = true;
+    awardStar();
+    sfxHabitat("chirp");
+    sayClips([f.sound, "hoot-great-job.mp3"], true);
+    quizRound++;
+    var tok = ++roundTok;
+    afterVoice(function(){
+      if(dead || tok !== roundTok || mode !== "quiz") return;
+      if(quizRound >= quizGoalCount()) showWinCelebration();
+      else startSoundQuiz(false);
+    }, 1200, 3600);
+  }
+
+  var startMode = "takehome";
+  try{
+    var modeQ = new URLSearchParams(location.search || "").get("mode");
+    if(modeQ === "quiz" || modeQ === "sounds") startMode = "quiz";
+  }catch(e){}
+  mode = startMode;
+  syncModePills();
+  hwBindGate(function(){ applyAnimalsStage(); quizRound = 0; unlockAudioOnce(); beginSession(startMode, true, true); });
 
   window.__animalsGame = {
     snapshot: function(){
       return {
         state: state, mode: mode, stars: stars, isRiley: IS_RILEY, stage: hwStage,
         current: current ? current.id : null,
-        homedCount: homed.length, goal: GOAL,
-        choiceCount: homesGrid.querySelectorAll(".home-btn").length,
+        homedCount: homed.length, goal: mode === "quiz" ? quizGoalCount() : GOAL,
+        quizRound: quizRound, quizTarget: quizTarget ? quizTarget.id : null,
+        choiceCount: homesGrid.querySelectorAll(mode === "quiz" ? ".quiz-card" : ".home-btn").length,
         winShown: !winOverlay.hidden, voicePlaying: vPlaying
       };
     }
