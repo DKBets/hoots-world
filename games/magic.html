@@ -442,8 +442,8 @@ window.__HOOT_SELF_COACH__=true;
     beep(980,0.2); playVoice([current.voice, "hoot-great-job"]);
     collected.push(current); renderShelf();
     stars=Math.min(GOAL, stars+1); document.getElementById("starNum").textContent=String(stars);
-    if(stars>=GOAL) setTimeout(showWin, 900);
-    else setTimeout(function(){ if(!won) prepareCurrentMode(); }, 1400);
+    if(stars>=GOAL) setTimeout(showWin, 2400);
+    else setTimeout(function(){ if(!won) prepareCurrentMode(); }, 2600);
   }
   function prepareGuess(){
     mode="guess"; revealed=false; charged=false; nextItem();

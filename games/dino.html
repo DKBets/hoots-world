@@ -2292,8 +2292,8 @@ window.__HOOT_SELF_COACH__=true;
       filt.frequency.exponentialRampToValueAtTime(340, t + 0.64);
 
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.24, t + 0.07);
-      gain.gain.setValueAtTime(0.22, t + 0.34);
+      gain.gain.linearRampToValueAtTime(0.11, t + 0.07);
+      gain.gain.setValueAtTime(0.10, t + 0.34);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
 
       osc1.connect(filt);
@@ -2322,7 +2322,7 @@ window.__HOOT_SELF_COACH__=true;
         var g = ctx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, t + i * 0.055);
-        g.gain.setValueAtTime(0.14, t + i * 0.055);
+        g.gain.setValueAtTime(0.045, t + i * 0.055);
         g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.42);
         osc.connect(g);
         g.connect(ctx.destination);
@@ -2715,7 +2715,7 @@ window.__HOOT_SELF_COACH__=true;
       spawnSparkles(startX, startY, 14);
       var bv = BONE_VOICE[part];
       var boneClip = resolveDinoClip(bv ? bv.custom : null, "name-number-" + bonesFound);
-      enqueueVoice(boneClip, true);
+      enqueueVoice(boneClip, false);
 
       if(tile){
         var tr = tile.getBoundingClientRect();
@@ -2957,7 +2957,7 @@ window.__HOOT_SELF_COACH__=true;
     updateSuggestedSlot();
 
     if(bonesPlaced < 4){
-      enqueueVoice("name-number-" + bonesPlaced + ".mp3", true);
+      enqueueVoice("name-number-" + bonesPlaced + ".mp3", false);
       armIdle(false);
     } else {
       /* 4th bone snapped in -> RAINBOW MAGIC REVIVAL! */
@@ -3382,13 +3382,13 @@ window.__HOOT_SELF_COACH__=true;
   var bedGain = null;
   function duckBed(on){
     if(!bedGain || !audioCtx) return;
-    bedGain.gain.setTargetAtTime(on ? 0.016 : 0.046, audioCtx.currentTime, 0.06);
+    bedGain.gain.setTargetAtTime(on ? 0.012 : 0.03, audioCtx.currentTime, 0.06);
   }
   function startBed(){
     var ctx = getAudioCtx();
     if(!ctx || bedGain) return;
     bedGain = ctx.createGain();
-    bedGain.gain.value = 0.046;
+    bedGain.gain.value = 0.03;
     bedGain.connect(ctx.destination);
     [[146,"sine",0.7],[196,"triangle",0.28],[220,"sine",0.18]].forEach(function(spec){
       var osc = ctx.createOscillator();

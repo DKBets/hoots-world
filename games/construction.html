@@ -3632,13 +3632,13 @@ window.__HOOT_SELF_COACH__=true;
   var bedGain = null;
   function duckBed(on){
     if(!bedGain || !audioCtx) return;
-    bedGain.gain.setTargetAtTime(on ? 0.016 : 0.046, audioCtx.currentTime, 0.06);
+    bedGain.gain.setTargetAtTime(on ? 0.012 : 0.03, audioCtx.currentTime, 0.06);
   }
   function startBed(){
     var ctx = getAudioCtx();
     if(!ctx || bedGain) return;
     bedGain = ctx.createGain();
-    bedGain.gain.value = 0.046;
+    bedGain.gain.value = 0.03;
     bedGain.connect(ctx.destination);
     [[110,"triangle",0.62],[165,"sine",0.28],[220,"sine",0.16]].forEach(function(spec){
       var osc = ctx.createOscillator();

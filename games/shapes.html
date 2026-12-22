@@ -391,12 +391,12 @@
       var ac=ensureAudio(); if(!ac) return; var t=ac.currentTime;
       var o=ac.createOscillator(), g=ac.createGain();
       o.type=type||"sine"; o.frequency.value=freq;
-      g.gain.setValueAtTime(vol||0.045, t); g.gain.exponentialRampToValueAtTime(0.001, t+(dur||0.18));
+      g.gain.setValueAtTime(vol||0.032, t); g.gain.exponentialRampToValueAtTime(0.001, t+(dur||0.18));
       o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+(dur||0.18));
     }catch(e){}
   }
   function boom(){
-    beep(180,0.22,"triangle",0.05); beep(520,0.16,"sine",0.035); beep(880,0.14,"sine",0.025);
+    beep(180,0.22,"triangle",0.028); beep(520,0.16,"sine",0.018); beep(880,0.14,"sine",0.012);
   }
   var lastVoiceKey = "", lastVoiceAt = 0;
   function playVoice(clips){
@@ -420,7 +420,7 @@
   var bedNodes=null;
   function startBed(){
     var ac=ensureAudio(); if(!ac || bedNodes) return;
-    var g=ac.createGain(); g.gain.value=0.05; g.connect(ac.destination);
+    var g=ac.createGain(); g.gain.value=0.032; g.connect(ac.destination);
     [[196,"sine",0.7],[247,"triangle",0.32],[294,"sine",0.22],[392,"sine",0.12]].forEach(function(spec){
       var o=ac.createOscillator(), og=ac.createGain();
       o.type=spec[1]; o.frequency.value=spec[0]; og.gain.value=spec[2];
@@ -428,7 +428,7 @@
     });
     bedNodes={g:g};
   }
-  function duckBed(on){ if(bedNodes) bedNodes.g.gain.setTargetAtTime(on?0.018:0.05, bedNodes.g.context.currentTime, 0.06); }
+  function duckBed(on){ if(bedNodes) bedNodes.g.gain.setTargetAtTime(on?0.012:0.032, bedNodes.g.context.currentTime, 0.06); }
   function unlock(){
     if(audioUnlocked) return;
     audioUnlocked=true; ensureAudio(); startBed();
@@ -654,7 +654,7 @@
 
   function award(){
     stars=Math.min(GOAL, stars+1); paintStars();
-    if(stars>=GOAL) showWin();
+    if(stars>=GOAL) setTimeout(showWin, 1700);
   }
   function showWin(){
     if(won) return;
