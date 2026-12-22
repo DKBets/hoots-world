@@ -5233,3 +5233,81 @@ body.hw-quiet-mode{
   .lib-nav-mid { gap: 6px; }
   .lib-reader.lib-little .lib-nav .ll-btn { min-height: 50px; padding: 8px 12px; font-size: .94rem; }
 }
+
+/* Profile C Grade 7 tutor: warm editorial study look. Scoped to the teen band. */
+body.ll-teen{
+  --bg:#F6F0E6;--ink:#1C1915;--mut:#5C5348;--r:16px;--kid:#8A4B12;--teen-accent:#B86A1A;--teen-line:#E4D7C3;
+}
+body.ll-shell-on.ll-teen{
+  background:var(--bg) !important;
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif !important;
+  color:var(--ink);
+}
+body.ll-teen #ll-app *,body.ll-teen #ll-tabs *,body.ll-teen .ll-shell-header *,
+body.ll-teen #ll-overlay *:not(svg):not(svg *){
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif !important;
+}
+body.ll-teen .ll-shell-header{background:#1C1915;border-radius:0}
+body.ll-teen .ll-shell-header h1{font-size:22px;font-weight:700;letter-spacing:-.02em}
+body.ll-teen .ll-card,body.ll-teen .tc-hub,body.ll-teen .tc-head,body.ll-teen .ll-pathcard,body.ll-teen .ll-act{
+  background:#FFFBF4;border:1px solid var(--teen-line);box-shadow:none;color:var(--ink)
+}
+body.ll-teen .ll-hero h2,body.ll-teen .tc-hw h2,body.ll-teen .tc-struggle h2,body.ll-teen .todoh{
+  font-size:1.55rem;font-weight:700;letter-spacing:-.03em;color:#1C1915
+}
+body.ll-teen .ll-btn.pri,body.ll-teen .hs-btn.pri{background:#B86A1A;color:#FFFBF4;border-color:#B86A1A}
+body.ll-teen #ll-tabs{background:#FFFBF4f2}
+body.ll-teen #ll-tabs button.on{background:#1C1915;color:#FFFBF4}
+body.ll-teen .tc-hero-pro,body.ll-teen .tc-hero-art{background:#FFFBF4;color:#1C1915;border:1px solid #E4D7C3}
+body.ll-teen .tc-hero-bg,body.ll-teen .tc-hero-scrim{display:none}
+body.ll-teen .tc-hero-art h2,body.ll-teen .tc-htxt h2,body.ll-teen .tc-htxt p,body.ll-teen .tc-eyebrow{color:#1C1915}
+body.ll-teen .tc-hero-pills span,body.ll-teen .tc-mood-pill,body.ll-teen .tc-gem-pill{background:#F8F1E4;color:#1C1915;border-color:#E4D7C3}
+body.ll-teen #ll-app{padding-bottom:96px}
+body.ll-teen .tc-hw,body.ll-teen .tc-struggle{margin:0 0 14px;padding:18px}
+body.ll-teen .tc-kicker{margin:0 0 4px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#B86A1A;font-weight:700}
+body.ll-teen .tc-hw textarea{width:100%;min-height:88px;border:1.5px solid #CDB892;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#FFFBF4;color:#1C1915}
+body.ll-teen .tc-hw-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+body.ll-teen .tc-hw-limit{font-size:.92rem;color:var(--mut);margin:10px 0 0}
+body.ll-teen .tc-hw-card{margin-top:12px;padding:12px;border-radius:12px;background:#F8F1E4;border:1px solid var(--teen-line)}
+body.ll-teen .tc-hw-card ol{margin:8px 0 0;padding-left:18px;line-height:1.5}
+body.ll-teen .tc-struggle-list{list-style:none;margin:8px 0;padding:0}
+body.ll-teen .tc-struggle-list li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--teen-line)}
+body.ll-teen .hs-teach{margin:12px 0;padding:12px 14px;background:#F8F1E4;border-left:4px solid #B86A1A;border-radius:10px}
+body.ll-teen .hs-check{margin:12px 0;padding:12px;border:1px dashed #CDB892;border-radius:12px}
+body.ll-teen .hs-learn-p{font-size:1.05rem;line-height:1.55}
+@media (max-width:430px){
+  body.ll-teen .ll-hero h2,body.ll-teen .tc-hw h2{font-size:1.28rem}
+  body.ll-teen .tc-hw-acts .ll-btn{width:100%}
+}
+body.ll-teen .tc-head.tc-hero-art{
+  background:#FFFBF4 !important;
+  border:1px solid #E4D7C3 !important;
+  box-shadow:none !important;
+  color:#1C1915 !important;
+}
+body.ll-teen .tc-hero-bg,body.ll-teen .tc-hero-scrim{display:none !important}
+body.ll-teen .tc-hero-art .tc-htxt h2,
+body.ll-teen .tc-hero-art .tc-htxt p,
+body.ll-teen .tc-hero-art .tc-eyebrow,
+body.ll-teen .tc-xp-wrap small,
+body.ll-teen .tc-hero-art .tc-ring b{color:#1C1915 !important;text-shadow:none !important}
+body.ll-teen .tc-xp-bar{background:#E4D7C3 !important;border-color:#E4D7C3 !important}
+body.ll-teen .tc-hero-foot{border-top-color:#E4D7C3 !important}
+body.ll-teen .tc-ring,
+body.ll-teen .tc-hero-pro .tc-ring{background:conic-gradient(#B86A1A calc(var(--p,0) * 1%), #E4D7C3 0) !important;box-shadow:none !important}
+body.ll-teen .tc-ring b,
+body.ll-teen .tc-hero-pro .tc-ring b{background:#FFFBF4 !important;color:#1C1915 !important}
+body.ll-teen .tc-hero-art .tc-eyebrow{background:#F8F1E4 !important;border-color:#E4D7C3 !important}
+body.ll-teen .tc-mood-pill,body.ll-teen .tc-gem-pill,body.ll-teen .tc-hero-pills span{
+  background:#F8F1E4 !important;color:#1C1915 !important;border-color:#E4D7C3 !important
+}
+body.ll-teen #ll-app{padding-bottom:110px !important}
+@media (max-height:500px){
+  body.ll-teen #ll-app{padding-bottom:78px !important}
+  body.ll-teen .tc-hw{padding:12px}
+  body.ll-teen .tc-hw textarea{min-height:44px}
+  body.ll-teen .tc-hw h2{font-size:1.15rem}
+  body.ll-teen .tc-hw .hoot-line,body.ll-teen .tc-hw-limit{font-size:.86rem}
+  body.ll-teen #ll-tabs{bottom:6px}
+  body.ll-teen #ll-tabs button{min-height:44px}
+}

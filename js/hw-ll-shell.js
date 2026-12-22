@@ -315,7 +315,7 @@ var HW_THUMBS = {
   /* LESSONS entries for engine paths, so Today / Practice / Reading see them */
   function hlLessons(pathId) {
     var h = HL(); if (!h || !h.paths[pathId]) return [];
-    return h.paths[pathId].lessons.map(function (id) { var l = h.byId[id]; return { title: l.title, emo: l.emo, tags: [pathId === "letters" ? "Letters" : pathId === "world" ? "My world" : pathId === "math7" ? "Math " + (l.std || "") : pathId === "ela7" ? "English " + (l.std || "") : pathId === "sci7" ? "Science " + (l.std || "") : pathId === "ss7" ? "Social studies " + (l.std || "") : "Basics"], color: l.color, hl: true, reading: pathId === "letters" }; });
+    return h.paths[pathId].lessons.map(function (id) { var l = h.byId[id]; return { id: l.id, std: l.std, title: l.title, emo: l.emo, tags: [pathId === "letters" ? "Letters" : pathId === "world" ? "My world" : pathId === "math7" ? "Math " + (l.std || "") : pathId === "ela7" ? "English " + (l.std || "") : pathId === "sci7" ? "Science " + (l.std || "") : pathId === "ss7" ? "Social studies " + (l.std || "") : "Basics"], color: l.color, hl: true, reading: pathId === "letters" }; });
   }
   /* 3e23: letter of the WEEK — the same letter all week (little ones learn by
      repetition); the stone counts as done once it's been played today. A new
@@ -1383,7 +1383,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       return '<button type="button" class="tc-course" data-path="' + esc(c.id) + '"><span class="tc-cemo" aria-hidden="true">' + esc(c.emo || "📘") + '</span><span class="tc-cname">' + esc(c.title) + '</span><span class="tc-bar" aria-hidden="true"><i style="width:' + w + '%"></i></span><span class="tc-cnum">' + dn + " of " + ls.length + "</span></button>";
     }).join("");
     var hr = new Date().getHours();
-    var greetWord = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+    var greetWord = window.HootTutorC && window.HootTutorC.greetWord ? window.HootTutorC.greetWord(hr) : (hr < 5 || hr >= 22 ? "Hello" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening");
     var allDoneC = 0, allTotC = 0;
     ["math7", "ela7", "sci7", "ss7"].forEach(function (cid) {
       var ls = hlLessons(cid); allTotC += ls.length;
@@ -1392,6 +1392,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     var mapDoneN = window.HootStudyLabs && window.HootStudyLabs.getMapDone ? Object.keys(window.HootStudyLabs.getMapDone()).length : 0;
     var cerN = window.HootStudyPro && window.HootStudyPro.getCerEntries ? window.HootStudyPro.getCerEntries(p.id).length : 0;
     return '<div class="ll-kidbar" id="ll-kidbar">' + kidbarHtml() + "</div>" +
+      (window.HootTutorC ? window.HootTutorC.homeworkHtml() + window.HootTutorC.struggleHtml() : "") +
       (function () {
         var arc = window.HootTeenArcade;
         var vb = arc && arc.getVibe ? arc.getVibe(p.id) : { xp: 0, gems: 50, avatar: "muse", mood: "Locked in 🎧" };
@@ -1693,7 +1694,10 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     var paths = pathsFor(state.profile.id);
     /* engine paths (Letters, Basics) are opened from their path card */
     var lessons = [];
-    paths.forEach(function (p) { (LESSONS[p.id] || (/^(math7|ela7|sci7|ss7)$/.test(p.id) ? hlLessons(p.id) : [])).forEach(function (l) { lessons.push(Object.assign({ path: p.title, pathId: p.id, kind: "lesson" }, l)); }); });
+    paths.forEach(function (p) { (LESSONS[p.id] || (/^(math7|ela7|sci7|ss7)$/.test(p.id) ? hlLessons(p.id) : [])).forEach(function (l) {
+      if (isTeen() && p.id === "ny" && window.HootTutorC && window.HootTutorC.isNyDuplicate(l.title)) return;
+      lessons.push(Object.assign({ path: p.title, pathId: p.id, kind: "lesson" }, l));
+    }); });
     var TEEN_COVERS = {
       ny: { img: "assets/teen/hero-sanctuary.jpg", tag: "NY CORE · ALL SUBJECTS" },
       math7: { img: "assets/teen/cover-math7.jpg", tag: "7.RP · 7.NS · 7.EE · 7.G" },
@@ -1714,7 +1718,14 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       return '<button type="button" class="ll-pathcard" data-path="' + esc(p.id) + '"><span class="emo" aria-hidden="true">' + p.emo + '</span><b>' + esc(p.title) + "</b><small>" + p.count + " lessons · " + (isTeen() ? "Open" : "Play") + "</small></button>";
     }).join("");
     var cards = lessons.map(function (l) {
-      var raw = actCard({ kind: "lesson", title: l.title, emo: l.emo, tags: (l.tags || []).concat([l.path]), color: l.color, blurb: l.blurb || (isTeen() ? "Your tutor explains it, shows a worked example, you practise, then a short quiz." : "Open this lesson with the owl tutor.") });
+      var tags = (l.tags || []).concat([l.path]);
+      if (isTeen() && window.HootTutorC) tags = tags.map(window.HootTutorC.displayTag);
+      var blurb = l.blurb;
+      if (isTeen() && window.HootTutorC) {
+        var hl = HL() && HL().byTitle ? HL().byTitle(l.title) : null;
+        blurb = window.HootTutorC.blurbFor(hl || l, l.blurb || ((l.std ? l.std + " · " : "") + "Your tutor explains the idea, shows a worked example, then checks what you understood."));
+      }
+      var raw = actCard({ kind: "lesson", title: l.title, emo: l.emo, tags: tags, color: l.color, blurb: blurb || (isTeen() ? "Your tutor explains the idea, shows a worked example, then checks what you understood." : "Open this lesson with the owl tutor.") });
       if (!isTeen()) return raw;
       return raw.replace("<article ", '<article data-lsubj="' + esc(l.pathId || "") + '" data-lq="' + esc((l.title + " " + (l.tags || []).join(" ") + " " + (l.path || "")).toLowerCase()) + '" ');
     }).join("");
@@ -1727,12 +1738,14 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
             '<button type="button" class="ln-pill" data-learn-f="ela7">📚 English</button>' +
             '<button type="button" class="ln-pill" data-learn-f="sci7">🔬 Science</button>' +
             '<button type="button" class="ln-pill" data-learn-f="ss7">🗽 History</button>' +
+            '<button type="button" class="ln-pill" data-learn-f="ny">🗽 NY voice lessons</button>' +
+            '<button type="button" class="ln-pill" data-learn-f="creator">✨ Creator</button>' +
             '<button type="button" class="ln-pill" data-learn-f="todo">✨ Not done yet</button>' +
           "</div></div>"
       : "";
     return '<div class="ll-kidbar">' + kidbarHtml() + "</div>" +
       (isTeen()
-        ? '<section class="ll-card ll-hero"><div class="htxt"><h2>Your courses</h2><p class="hoot-line">' + esc(bandLabel(curBand())) + " · " + esc(childCfg(state.profile.id).state) + '. Each lesson: explanation, live visuals, guided practice, and mastery quiz.</p></div></section>'
+        ? (window.HootTutorC ? window.HootTutorC.homeworkHtml() : "") + '<section class="ll-card ll-hero"><div class="htxt"><h2>Your Grade 7 tutor</h2><p class="hoot-line">' + esc(bandLabel(curBand())) + " · " + esc(childCfg(state.profile.id).state) + '. Your tutor explains each idea, shows a worked example, checks your understanding, and remembers what to review. Voice lessons for core NY topics stay in the NY course. Repeated titles are listed once below.</p></div></section>'
         : '<section class="ll-card ll-hero" style="--k:#0A7E57"><div class="big" aria-hidden="true">🌱</div><div class="htxt"><h2>Learn</h2><p class="hoot-line">Pick a path — Hoot teaches out loud, then you try.</p></div></section>') +
       '<div id="learnGrid">' + pathHtml + "</div>" +
       filterBar +
@@ -1780,7 +1793,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     }).join("");
     body = '<section class="ll-card ll-progress"><h2 class="cb-h">Your progress</h2>' + prog + (isTeen() ? "" : '<p class="wc-progmap"><button type="button" class="ll-btn sm" data-wc-map="1">🗺️ See it on the world map</button> <button type="button" class="ll-btn sm" data-we2-garden="1">🌸 Oops Garden</button></p>') + "</section>" + body;
     return '<div class="ll-kidbar">' + kidbarHtml() + '</div>' +
-      '<section class="ll-card ll-hero"><div class="htxt"><h2>Practice</h2><p class="hoot-line">Built from your own lessons: tricky topics first, then quick reviews so it sticks.</p></div></section>' + teenStudyHubHtml() + body + (isTeen() ? "" : wc2MissionsEntryHtml() + we2CarEntryHtml()); /* Wave E2: car mode entry */
+      '<section class="ll-card ll-hero"><div class="htxt"><h2>Practice</h2><p class="hoot-line">Built from your own lessons: tricky topics first, then quick reviews so it sticks.</p></div></section>' + (isTeen() && window.HootTutorC ? window.HootTutorC.struggleHtml() + window.HootTutorC.homeworkHtml() : "") + teenStudyHubHtml() + body + (isTeen() ? "" : wc2MissionsEntryHtml() + we2CarEntryHtml()); /* Wave E2: car mode entry */
   }
 
   function renderReading() {
@@ -2418,8 +2431,11 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-cs]"); if (!t) return;
     var box = t.closest("[data-cs-title]"); if (box) setDayDone(box.getAttribute("data-cs-title"), true);
-    closeOverlay(); if (state.tab === "today") render();
+    closeOverlay();     if (state.tab === "today") render();
   });
+  function bindTutorC() {
+    if (window.HootTutorC && window.HootTutorC.bindHomework) window.HootTutorC.bindHomework(document);
+  }
   document.addEventListener("change", function (e) {
     var t = e.target;
     if (t && t.getAttribute && t.getAttribute("data-pl-lotw") === "1" && state.profile) { setLetterOfWeek(state.profile.id, t.value); render(); return; }
@@ -2785,6 +2801,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     bumpStars();
     if (state.tab === "games") initGameCarousel(app);
     afterRender();
+    if (isTeen()) bindTutorC();
   }
 
   var _watching = false;
