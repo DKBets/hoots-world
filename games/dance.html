@@ -469,8 +469,8 @@
   function showWin(){
     if(winTimer){ clearTimeout(winTimer); winTimer = null; }
     winOverlay.hidden = false;
-    var stars = document.getElementById("winStars");
-    if(stars) stars.textContent = Array(Math.max(1, stageNum)).fill("⭐").join(" ");
+    var starRow = document.getElementById("winStars");
+    if(starRow) starRow.textContent = Array(Math.max(1, stars)).fill("⭐").join(" ");
     document.getElementById("tileGrid").style.visibility = "hidden";
     phase = "done";
     say("hoot-dnc-win", true);
