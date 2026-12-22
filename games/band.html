@@ -340,7 +340,10 @@ window.__HOOT_SELF_COACH__=true;
     animation:cardPop .45s cubic-bezier(.34,1.6,.5,1);
   }
   @keyframes cardPop{ from{transform:scale(.6) translateY(28px); opacity:0} to{transform:scale(1) translateY(0); opacity:1} }
+  #winTitle{ font-size:clamp(26px,6vw,34px); margin:8px 0; color:#17324f; }
   #winStars{ font-size:44px; letter-spacing:8px; color:#d9e2ec; }
+  #winStars span{ display:inline-block; width:48px; font-size:44px; }
+  #playHomeBtn{ min-width:64px; min-height:64px; }
   #winStars .lit{ color:var(--sun); text-shadow:0 3px 0 #d99400; }
   #winTrophy{ font-size:58px; margin:8px 0 18px; }
   #againBtn{
@@ -391,10 +394,93 @@ window.__HOOT_SELF_COACH__=true;
     .pad-hand{ top:4px; right:8px; font-size:28px; }
     .beat-orb{ width:38px; height:38px; font-size:20px; }
   }
+
+  /* ===== 10/10 shared play pieces ===== */
+  #tapGate{
+    position:fixed; inset:0; z-index:90;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:20px;
+    background:rgba(8,36,64,.38);
+  }
+  #tapGate[hidden]{ display:none !important; }
+  #stagePick[hidden], #stagePickNote[hidden]{ display:none !important; }
+  #grownBtn{ min-height:48px; border:3px solid #fff; border-radius:999px; padding:8px 16px; font-weight:800; background:#fffdf7; color:#17324f; }
+  #tapPlayBtn{
+    min-width:min(88vw, 360px); min-height:132px;
+    border:6px solid #fff; border-radius:40px;
+    background:linear-gradient(180deg,#ffe578,#ffb703);
+    box-shadow:0 10px 0 #c98600, 0 18px 28px rgba(0,0,0,.22);
+    font-family:inherit; font-weight:800; font-size:clamp(28px,6.4vw,42px);
+    color:#17324f; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  #tapPlayBtn:active{ transform:translateY(4px); box-shadow:0 6px 0 #c98600; }
+  #tapPlayBtn .tap-hoot{ width:78px; height:78px; }
+  #stagePick{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; max-width:420px;
+  }
+  #stagePick button{
+    min-width:68px; min-height:68px; border-radius:18px; border:3px solid #fff;
+    font-weight:800; font-size:22px; background:#fffdf7; color:#17324f; cursor:pointer;
+  }
+  #stagePick button.on{ background:#ffe066; box-shadow:0 0 0 4px #fff; }
+  #stagePickNote{ color:#fff; font-weight:800; text-shadow:0 2px 0 rgba(0,0,0,.35); font-size:16px; }
+  .win-btns{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; }
+  #againBtn, #homeBtn, .win-btn{
+    min-width:148px !important; min-height:72px !important;
+    display:inline-flex !important; align-items:center; justify-content:center; gap:8px;
+    font-size:22px !important; font-weight:800; padding:10px 16px;
+  }
+  #homeBtn{
+    border:5px solid #fff; border-radius:999px; cursor:pointer;
+    background:linear-gradient(180deg,#4dabf7,#1c7ed6); color:#fff;
+    box-shadow:0 7px 0 #145ea0;
+  }
+  .hw-hand{
+    position:absolute; pointer-events:none; font-size:42px; z-index:50;
+    animation:hwHandBob .9s ease-in-out infinite;
+  }
+  @keyframes hwHandBob{ 50%{ transform:translateY(8px);} }
+  .hw-glow{
+    filter:drop-shadow(0 0 14px #ffe066) drop-shadow(0 0 8px #fff) !important;
+    outline:4px solid #ffe066;
+  }
+  .mode-btn .mode-word, .hud-pill .mode-word, .mode-pill .mode-word{
+    font-size:13px; font-weight:800; line-height:1;
+  }
+  @media (max-height:430px){
+    #tapPlayBtn{ min-height:96px; font-size:28px; }
+    #tapPlayBtn .tap-hoot{ width:56px; height:56px; }
+  }
+
+
+  @media (max-height:430px){
+    #hud{ padding-top:4px; }
+    #hootLeader{ width:78px; }
+    #leaderArea{ padding:0 8px; }
+    #padGrid{ grid-template-columns:repeat(4, 1fr); gap:8px; }
+    .inst-pad{ height:92px; }
+    #bandstand{ padding:6px 8px 8px; }
+  }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="tapGate">
+    <button id="tapPlayBtn" type="button" aria-label="Tap to Play">
+      <svg class="tap-hoot" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="32" fill="#a06a3b"/><ellipse cx="60" cy="80" rx="22" ry="20" fill="#fdeed3"/><path d="M28 28 Q22 8 40 16 Q46 20 44 34 Z" fill="#8a5a33"/><path d="M92 28 Q98 8 80 16 Q74 20 76 34 Z" fill="#8a5a33"/><circle cx="60" cy="48" r="30" fill="#a06a3b"/><ellipse cx="48" cy="48" rx="13" ry="14" fill="#fdeed3"/><ellipse cx="72" cy="48" rx="13" ry="14" fill="#fdeed3"/><circle cx="48" cy="48" r="6" fill="#17324f"/><circle cx="72" cy="48" r="6" fill="#17324f"/><circle cx="50" cy="46" r="2" fill="#fff"/><circle cx="74" cy="46" r="2" fill="#fff"/><path d="M54 58 Q60 55 66 58 Q63 66 60 67 Q57 66 54 58 Z" fill="#ff9f1c"/></svg>
+      <span>Tap to Play</span>
+    </button>
+    <button id="grownBtn" type="button" aria-label="Grown-ups stage">Grown-ups</button>
+    <div id="stagePickNote" hidden>Grown-ups: pick a stage</div>
+    <div id="stagePick" role="group" aria-label="Growth stage" hidden>
+      <button type="button" data-stage="1" aria-label="Stage 1, ages 2 to 3">1</button>
+      <button type="button" data-stage="2" aria-label="Stage 2, ages 3 to 4">2</button>
+      <button type="button" data-stage="3" aria-label="Stage 3, ages 4 to 6">3</button>
+      <button type="button" data-stage="4" aria-label="Stage 4, ages 6 to 8">4</button>
+    </div>
+  </div>
+
   <div id="worldBg" class="backdrop" aria-hidden="true"></div>
 
   <!-- Glowing Festival String Lights -->
@@ -413,10 +499,11 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group">
-      <button class="hud-pill active" id="modeCopyBtn" type="button" aria-label="Copy the Beat" aria-pressed="true">🥁</button>
-      <button class="hud-pill" id="modeJamBtn" type="button" aria-label="Free Band Jam" aria-pressed="false">🎶</button>
+      <button class="hud-pill active" id="modeCopyBtn" type="button" aria-label="Copy the Beat" aria-pressed="true">🥁<span class="mode-word"> Copy</span></button>
+      <button class="hud-pill" id="modeJamBtn" type="button" aria-label="Free Band Jam" aria-pressed="false">🎶<span class="mode-word"> Jam</span></button>
       <button class="hud-pill round" id="grooveBtn" type="button" aria-label="Toggle Backing Groove" aria-pressed="false" style="display:none">💃</button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="mode-word"> Home</span></button>
     </div>
     <div id="starBank" aria-label="Stars collected">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -470,9 +557,13 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Win Celebration Overlay -->
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="Concert Star!">
-      <div id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+      <div id="winStars" aria-hidden="true"></div>
+      <h2 id="winTitle">You played the band!</h2>
       <div id="winTrophy" aria-hidden="true">🥁🌟🎶</div>
-      <button id="againBtn" type="button" aria-label="Play Again">↻ ▶</button>
+      <div class="win-btns">
+        <button class="win-btn" id="againBtn" type="button" aria-label="Play Again">↻ Play Again</button>
+        <button class="win-btn" id="homeBtn" type="button" aria-label="Home">🏠 Home</button>
+      </div>
     </div>
   </div>
 </div>
@@ -481,11 +572,95 @@ window.__HOOT_SELF_COACH__=true;
 (function(){
   "use strict";
 
+  function hwReadStage(){
+    var q;
+    try{ q = new URLSearchParams(location.search || ""); }catch(e){ q = null; }
+    var s = q ? parseInt(q.get("stage") || "", 10) : NaN;
+    if(s >= 1 && s <= 4) return s;
+    try{
+      var stored = parseInt(localStorage.getItem("hw-stage") || "", 10);
+      if(stored >= 1 && stored <= 4) return stored;
+    }catch(e){}
+    var kid = q ? q.get("kid") : "";
+    if(kid === "kidb") return 1;
+    if(kid === "kida") return 2;
+    try{
+      if(window.parent && window.parent.__llIsRiley && window.parent.__llIsRiley()) return 1;
+    }catch(e){}
+    return 2;
+  }
+  var hwStage = hwReadStage();
+  function hwSetStage(n){
+    n = Math.max(1, Math.min(4, n|0));
+    hwStage = n;
+    try{ localStorage.setItem("hw-stage", String(n)); }catch(e){}
+    var picks = document.querySelectorAll("#stagePick button");
+    for(var i=0;i<picks.length;i++){
+      picks[i].classList.toggle("on", picks[i].getAttribute("data-stage") === String(n));
+    }
+    document.body.setAttribute("data-stage", String(n));
+  }
+  function hwGoHome(){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "../index.html";
+  }
+  function hwBindGate(onStart){
+    hwSetStage(hwStage);
+    var gate = document.getElementById("tapGate");
+    var btn = document.getElementById("tapPlayBtn");
+    var started = false;
+    function start(){
+      if(started) return;
+      started = true;
+      if(gate) gate.hidden = true;
+      onStart();
+    }
+    if(btn) btn.addEventListener("click", start);
+    var grown=document.getElementById("grownBtn");
+    if(grown) grown.addEventListener("click", function(e){
+      e.stopPropagation();
+      var note=document.getElementById("stagePickNote");
+      var pick=document.getElementById("stagePick");
+      if(note) note.hidden=false;
+      if(pick) pick.hidden=false;
+    });
+    var picks = document.querySelectorAll("#stagePick button");
+    for(var i=0;i<picks.length;i++){
+      picks[i].addEventListener("click", function(e){
+        e.stopPropagation();
+        hwSetStage(parseInt(this.getAttribute("data-stage"), 10));
+      });
+    }
+    var home = document.getElementById("homeBtn");
+    if(home) home.addEventListener("click", hwGoHome);
+    var playHome = document.getElementById("playHomeBtn");
+    if(playHome) playHome.addEventListener("click", hwGoHome);
+  }
+  function hwPlaceHand(el){
+    var old = document.querySelectorAll(".hw-hand");
+    for(var i=0;i<old.length;i++) old[i].remove();
+    if(!el) return;
+    var r = el.getBoundingClientRect();
+    var hand = document.createElement("div");
+    hand.className = "hw-hand";
+    hand.textContent = "👆";
+    hand.style.left = (r.left + r.width/2 - 16) + "px";
+    hand.style.top = (r.top - 8) + "px";
+    document.body.appendChild(hand);
+  }
+  function hwClearHand(){
+    var old = document.querySelectorAll(".hw-hand");
+    for(var i=0;i<old.length;i++) old[i].remove();
+  }
+
   var IS_RILEY = false;
-  try{
-    var sp = new URLSearchParams(window.location.search || "");
-    IS_RILEY = sp.get("kid") === "kidb";
-  }catch(e){}
+  hwSetStage(hwStage);
+  IS_RILEY = hwStage === 1;
 
   var PADS=[
     {id:"drum", emo:"🥁", word:"word-drum", col:"#ef4444", hi:"#ff9494", deep:"#a81d1d", glyph:"♩",
@@ -499,8 +674,13 @@ window.__HOOT_SELF_COACH__=true;
   ];
 
   /* Age-adaptive progressive beat lengths & demo tempo */
-  var TUNE_LENS = IS_RILEY ? [2, 2, 3] : [2, 3, 4];
-  var DEMO_STEP_MS = IS_RILEY ? 760 : 620;
+  var TUNE_LENS = hwStage === 1 ? [1, 2, 2] : hwStage === 2 ? [2, 3, 3] : hwStage === 3 ? [3, 4, 5] : [4, 5, 6];
+  var DEMO_STEP_MS = hwStage === 1 ? 860 : hwStage === 2 ? 740 : hwStage === 3 ? 620 : 520;
+  function applyBandStage(){
+    IS_RILEY = hwStage === 1;
+    TUNE_LENS = hwStage === 1 ? [1, 2, 2] : hwStage === 2 ? [2, 3, 3] : hwStage === 3 ? [3, 4, 5] : [4, 5, 6];
+    DEMO_STEP_MS = hwStage === 1 ? 860 : hwStage === 2 ? 740 : hwStage === 3 ? 620 : 520;
+  }
   var PRAISE=["hoot-great-job","hoot-amazing","hoot-super","hoot-yay-2"];
 
   /* ================= STATE ================= */
@@ -896,6 +1076,10 @@ window.__HOOT_SELF_COACH__=true;
         spawnConfetti(24);
         var jp=PRAISE[praiseIdx%PRAISE.length]; praiseIdx++;
         enqueueVoice(resolveClip(null, jp), true);
+      }
+      var jamGoal = hwStage === 1 ? 6 : hwStage === 2 ? 8 : 12;
+      if(jamHits >= jamGoal){
+        later(function(){ if(!dead && mode==="jam") showWin(); }, 500);
       } else if(hasHootClip(p.word) && Math.random()<0.35){
         enqueueVoice(p.word+".mp3", false);
       }
@@ -936,23 +1120,28 @@ window.__HOOT_SELF_COACH__=true;
     } else {
       /* Kind try-again + unmistakable highlight & bouncing hand on expected pad */
       enqueueVoice("hoot-try-again.mp3", true);
-      showPadCue(expected.id, true);
       replayBtn.classList.add("pulse");
+      setTimeout(function(){ showPadCue(expected.id, true); hwPlaceHand(padEls[expected.id]); }, 700);
       armIdle();
     }
   }
 
   function showWin(){
+    hwClearHand();
     clearTimers();
     if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; }
     if(idleVoiceTimer){ clearTimeout(idleVoiceTimer); idleVoiceTimer=null; }
     phase="won";
     winOverlay.hidden=false;
-    var st=winStars.children;
-    for(var i=0;i<st.length;i++){
-      st[i].classList.remove("lit");
-      (function(el,ms){ later(function(){ el.classList.add("lit"); }, ms); })(st[i], 180+i*180);
+    winStars.innerHTML="";
+    for(var i=0;i<3;i++){
+      var star=document.createElement("span");
+      star.className="lit";
+      star.textContent="★";
+      winStars.appendChild(star);
     }
+    var winTitle=document.getElementById("winTitle");
+    if(winTitle) winTitle.textContent = mode==="jam" ? "What a happy jam!" : "You played the band!";
     spawnConfetti(48);
     enqueueVoice(resolveClip("hoot-bnd-win", "hoot-win-yay"), true);
   }
@@ -1030,13 +1219,13 @@ window.__HOOT_SELF_COACH__=true;
   document.addEventListener("visibilitychange", function(){ if(document.hidden) clearVoice(false); });
 
   /* ================= BOOT ================= */
-  startGame(true);
+  hwBindGate(function(){ applyBandStage(); unlockAudioOnce(); hasInteracted=true; startGame(true); });
 
   window.__bandGame={
     snapshot:function(){
       return {
         mode:mode, phase:phase, tuneIdx:tuneIdx, patternLen:pattern.length,
-        step:step, stars:stars, grooveOn:grooveOn, winShown:!winOverlay.hidden, isRiley:IS_RILEY
+        step:step, stars:stars, grooveOn:grooveOn, winShown:!winOverlay.hidden, isRiley:IS_RILEY, stage:hwStage
       };
     }
   };
