@@ -953,10 +953,20 @@
   .act-btn{ flex-direction:column; gap:2px; min-height:68px; }
   #playHomeBtn{ min-width:64px; min-height:64px; font-size:28px; }
   #tapGate{ position:fixed; inset:0; z-index:70; background:rgba(43,35,66,.5); display:flex; align-items:center; justify-content:center; padding:16px; }
-  #winOverlay{ position:fixed; left:0; right:0; bottom:0; z-index:70; background:transparent; display:flex; align-items:flex-end; justify-content:center; padding:12px; pointer-events:none; }
+  #winOverlay{ position:fixed; left:0; right:0; bottom:0; z-index:70; background:transparent; display:flex; align-items:flex-end; justify-content:center; padding:8px 10px max(8px, env(safe-area-inset-bottom)); pointer-events:none; }
   #winOverlay .dress-card{ pointer-events:auto; }
   #tapGate[hidden], #winOverlay[hidden], #questCue[hidden]{ display:none !important; }
   .dress-card{ background:#fffdf7; color:#2b2342; border:5px solid #fff; border-radius:28px; padding:20px; text-align:center; width:min(420px,100%); }
+  #stage.celebrating #charRow, #stage.celebrating #toyBar, #stage.celebrating #wardrobePanel, #stage.celebrating #questCue{ display:none !important; }
+  #stage.celebrating #studioMain{ padding-bottom:168px; }
+  #stage.celebrating #mirrorCol{ flex:1 1 auto; min-height:0; }
+  #stage.celebrating #mirrorStage{ flex:1 1 auto; max-width:none; width:100%; }
+  #stage.celebrating #mirrorFrame{ width:min(92%, 420px); height:100%; max-height:none; }
+  #stage.celebrating #figureBtn{ width:min(86%, 280px); height:92%; }
+  #winOverlay .dress-card{ padding:12px 14px 10px; border-radius:24px; }
+  #winOverlay #winMsg{ font-size:22px !important; margin-bottom:2px !important; }
+  #winActions{ display:flex; gap:8px; justify-content:center; }
+  #winOverlay #againBtn, #winOverlay #homeBtn{ min-width:0; flex:1 1 0; margin:6px 0 0; min-height:64px; font-size:18px; }
   #playBtn, #againBtn, #homeBtn{ min-width:180px; min-height:72px; margin:8px; border-radius:999px; border:4px solid #fff; color:#fff; font:700 22px Fredoka,sans-serif; }
   #playBtn, #againBtn{ background:linear-gradient(180deg,#ff8fab,#e11d48); }
   #homeBtn{ background:linear-gradient(180deg,#38bdf8,#0284c7); }
@@ -1100,8 +1110,10 @@
     <div class="dress-card">
       <div id="winMsg" style="font:700 26px Fredoka,sans-serif; margin-bottom:6px">You dressed Hoot for the parade!</div>
       <div style="font-size:36px">⭐ 🎉</div>
-      <button id="againBtn" type="button">🔁 Play Again</button>
-      <button id="homeBtn" type="button">🏠 Home</button>
+      <div id="winActions">
+        <button id="againBtn" type="button">🔁 Play Again</button>
+        <button id="homeBtn" type="button">🏠 Home</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1420,6 +1432,8 @@ var questBtn     = $("questBtn");
 var started      = false;
 var quest        = null;
 var STAGE        = 1;
+var wardrobeRound = 0;
+try{ wardrobeRound = parseInt(sessionStorage.getItem("hw.dress.round") || "0", 10) || 0; }catch(e){}
 try{
   var spStage = new URLSearchParams(location.search || "");
   var qStage = parseInt(spStage.get("stage") || "", 10);
@@ -1885,13 +1899,36 @@ function renderCats(){
   });
 }
 
+function wardrobeChoices(list){
+  if(!list.length) return list;
+  var keep = STAGE === 1 ? 2 : 3;
+  if(keep > list.length) keep = list.length;
+  var start = (wardrobeRound + STAGE - 1) % list.length;
+  var picked = [];
+  var i;
+  for(i = 0; i < keep; i++) picked.push(list[(start + i) % list.length]);
+  if(quest){
+    var needs = quest.need ? quest.need : [quest];
+    needs.forEach(function(need){
+      if(!need || need.cat !== category) return;
+      var found = null;
+      for(i = 0; i < list.length; i++) if(list[i].id === need.id) found = list[i];
+      if(!found) return;
+      var already = picked.some(function(it){ return it.id === found.id; });
+      if(already) return;
+      picked[picked.length - 1] = found;
+    });
+  }
+  return picked;
+}
+function bumpWardrobe(){
+  wardrobeRound += 1;
+  try{ sessionStorage.setItem("hw.dress.round", String(wardrobeRound)); }catch(e){}
+}
 function renderTiles(){
   tilesEl.innerHTML = "";
   var list = activePool().filter(function(it){ return it.cat === category; });
-  if(!isTruck()){
-    var keep = STAGE === 1 ? 2 : STAGE === 2 ? 3 : list.length;
-    list = list.slice(0, keep);
-  }
+  list = wardrobeChoices(list);
   list.forEach(function(it){
     var on = isEquipped(it);
     var b = document.createElement("button");
@@ -2129,7 +2166,7 @@ shuffleBtn.addEventListener("click", function(){
   } else {
     var slots = ["hat", "outfit", "face", "shoes", "treasure"];
     slots.forEach(function(slot){
-      var pool = ITEMS.filter(function(i){ return i.slot === slot; });
+      var pool = wardrobeChoices(ITEMS.filter(function(i){ return i.slot === slot; }));
       equipped[slot] = pool[Math.floor(Math.random() * pool.length)].id;
     });
     shuffleSound();
@@ -2199,6 +2236,7 @@ paradeBtn.addEventListener("click", function(){
     var win = $("winOverlay");
     var msg = $("winMsg");
     if(msg) msg.textContent = "You dressed Hoot for the parade!";
+    stageEl.classList.add("celebrating");
     if(win) win.hidden = false;
   }, 3000);
 });
@@ -2325,6 +2363,8 @@ if(againBtn){
     stars = 0;
     starCountEl.textContent = "0";
     quest = null;
+    bumpWardrobe();
+    stageEl.classList.remove("celebrating");
     var win = $("winOverlay");
     if(win) win.hidden = true;
     var cue = $("questCue");

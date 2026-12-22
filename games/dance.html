@@ -105,17 +105,21 @@
     .hud-pill{ min-width:64px; padding:0 10px; }
     .dance-tile{ min-height:84px; font-size:34px; }
   }
+  #stageRow[hidden]{ display:none !important; }
   @media (orientation:landscape) and (max-height:450px){
-    #hud{ padding-top:4px; }
-    .hud-pill, .star-bank{ height:56px; min-height:56px; }
-    #stageRow{ display:flex; position:absolute; right:8px; top:64px; flex-direction:column; }
-    #danceStage{ flex-direction:row; }
-    #hootDancer{ width:96px; }
+    #hud{ padding:4px 8px 2px; gap:6px; flex-wrap:nowrap; }
+    .hud-pill .lab{ display:none; }
+    .hud-pill, .star-bank{ height:64px; min-height:64px; min-width:64px; padding:0 8px; }
+    #musicBtn{ display:none; }
+    #stageRow{ display:none !important; }
+    #danceStage{ flex-direction:row; align-items:center; justify-content:center; gap:10px; padding:0 10px; }
+    #discoBall{ width:56px; height:60px; align-self:flex-start; margin-top:2px; }
+    #hootDancer{ width:clamp(148px, 42vh, 188px); }
+    #goalCue{ min-height:64px; min-width:64px; font-size:36px; padding:4px 10px; }
     .dance-tile{ min-height:64px; font-size:28px; }
-    .dance-tile .lab{ font-size:11px; }
-    #danceFloor{ padding:4px 8px 6px; }
+    .dance-tile .lab{ font-size:12px; }
+    #danceFloor{ padding:2px 8px 6px; }
     #tileGrid{ gap:6px; }
-    #danceFloor{ padding-bottom:6px; }
   }
   @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ animation-duration:.01s !important; } }
 </style>
