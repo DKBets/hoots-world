@@ -12,7 +12,7 @@ Format for every file:
 
 Short letter sounds must be spoken as **sounds**, never as letter names. For example, A says **ah** as in apple, not the letter name “ay”. L says **lll**, not “el”. V says **vvv**, not “vee”. Z says **zzz**, not “zee”.
 
-Until these files land, the app already plays the filenames below. Drop each finished MP3 at the path given.
+Until these files land, the app does **not** play a wrong or missing clip as if it were correct. Drop each finished MP3 at the path given. Every line below is still unrecorded.
 
 ## 1. Phonics replacements
 
@@ -24,7 +24,7 @@ These replace the current `assets/voice/coach/phonics-*.mp3` files. Keep the sam
 | `assets/voice/coach/phonics-e.mp3` | E says eh, like egg. | Letter E lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-i.mp3` | I says ih, like igloo. | Letter I lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-l.mp3` | L says lll, like lion. | Letter L lesson and letter-sound questions. |
-| `assets/voice/coach/phonics-o.mp3` | O says o, like octopus. | Letter O lesson and letter-sound questions. |
+| `assets/voice/coach/phonics-o.mp3` | O says the short o sound, as in octopus. | Letter O lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-q.mp3` | Q says kwuh, like queen. | Letter Q lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-u.mp3` | U says uh, like umbrella. | Letter U lesson and letter-sound questions. |
 | `assets/voice/coach/phonics-v.mp3` | V says vvv, like violin. | Letter V lesson and letter-sound questions. |
@@ -37,7 +37,7 @@ Exact spoken lines, with no extra direction:
 2. `phonics-e.mp3` — “E says eh, like egg.”
 3. `phonics-i.mp3` — “I says ih, like igloo.”
 4. `phonics-l.mp3` — “L says lll, like lion.”
-5. `phonics-o.mp3` — “O says o, like octopus.”
+5. `phonics-o.mp3` — “O says the short o sound, as in octopus.”
 6. `phonics-q.mp3` — “Q says kwuh, like queen.”
 7. `phonics-u.mp3` — “U says uh, like umbrella.”
 8. `phonics-v.mp3` — “V says vvv, like violin.”
@@ -68,7 +68,7 @@ A–E already have `fish-teach-a.mp3` through `fish-teach-e.mp3`. Please record 
 | `assets/voice/fish-teach-l.mp3` | L. L says lll. L is for lion. | Letter L teaching step, before Your turn. |
 | `assets/voice/fish-teach-m.mp3` | M. M says mmm. M is for monkey. | Letter M teaching step, before Your turn. |
 | `assets/voice/fish-teach-n.mp3` | N. N says nnn. N is for nest. | Letter N teaching step, before Your turn. |
-| `assets/voice/fish-teach-o.mp3` | O. O says o. O is for octopus. | Letter O teaching step, before Your turn. |
+| `assets/voice/fish-teach-o.mp3` | O. O says the short o sound, as in octopus. O is for octopus. | Letter O teaching step, before Your turn. |
 | `assets/voice/fish-teach-p.mp3` | P. P says puh. P is for penguin. | Letter P teaching step, before Your turn. |
 | `assets/voice/fish-teach-q.mp3` | Q. Q says kwuh. Q is for queen. | Letter Q teaching step, before Your turn. |
 | `assets/voice/fish-teach-r.mp3` | R. R says rrr. R is for rainbow. | Letter R teaching step, before Your turn. |
@@ -96,9 +96,11 @@ A–E already have `fish-teach-a.mp3` through `fish-teach-e.mp3`. Please record 
 
 ## Count
 
-40 lines.
+41 lines. All 41 are still unrecorded.
 
 - 10 phonics replacements
 - 2 letter-name repairs
 - 21 letter-teaching clips, F through Z
-- 7 new teaching, lock, and celebration lines
+- 8 new teaching, lock, and celebration lines
+
+On-screen letter teaching now says the sound and the picture, for example “This is A. A says ah, like apple 🍎.” The spoken clips must match that wording once Muse records them. Until then the screen shows the sound and the picture, and Hoot does not play the old wrong sound clips.

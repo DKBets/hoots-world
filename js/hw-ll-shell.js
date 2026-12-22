@@ -106,11 +106,11 @@ var HW_THUMBS = {
     early: [
       { id: "early-letter-sounds", title: "Letter sounds", emo: "🔤", tags: ["Phonics"], color: "#E0457B" , blurb: "Every letter's sound, then quick practice finding them." },
       { id: "early-blend-sounds-into-words", title: "Blend sounds into words", emo: "🪄", tags: ["Phonics"], color: "#3A56D4", reading: true , blurb: "Push sounds together — c-a-t becomes cat." },
-      { id: "early-counting-on-to-add", title: "Counting on to add", emo: "➕", tags: ["Maths"], color: "#0B8A5F" , blurb: "Start from the bigger number and count on to add." },
+      { id: "early-counting-on-to-add", title: "Counting on to add", emo: "➕", tags: ["Math"], color: "#0B8A5F" , blurb: "Start from the bigger number and count on to add." },
       { id: "early-read-a-line-and-understand-it", title: "Read a line — and understand it", emo: "📖", tags: ["Reading"], color: "#F5A623", reading: true , blurb: "Read a short line, then answer what it was about." },
       { id: "early-rhyming-words", title: "Rhyming words", emo: "🎵", tags: ["Reading"], color: "#E0457B", reading: true , blurb: "Rhyming words end with the same sound — find the rhyming pair." },
-      { id: "early-taking-away", title: "Taking away", emo: "➖", tags: ["Maths"], color: "#3A56D4" , blurb: "Taking away makes less — count what is left." },
-      { id: "early-tens-and-ones", title: "Tens and ones", emo: "🔟", tags: ["Maths"], color: "#0B8A5F" , blurb: "What the digits mean: tens and ones in two-digit numbers." },
+      { id: "early-taking-away", title: "Taking away", emo: "➖", tags: ["Math"], color: "#3A56D4" , blurb: "Taking away makes less — count what is left." },
+      { id: "early-tens-and-ones", title: "Tens and ones", emo: "🔟", tags: ["Math"], color: "#0B8A5F" , blurb: "What the digits mean: tens and ones in two-digit numbers." },
       { id: "early-answer-questions-about-a-story", title: "Answer questions about a story", emo: "❓", tags: ["Reading"], color: "#F5A623", reading: true , blurb: "Read a tiny story, then answer questions about it." }
     ],
     quest: [
@@ -593,6 +593,8 @@ var HW_THUMBS = {
     var m = freeMode(state.profile.id);
     /* 3e44: a grown-up can open Learn and Play for 30 minutes from Grown-ups without changing the child's setting */
     if (window.__llGrownupOpen && Date.now() < window.__llGrownupOpen) return true;
+    /* Ages 2–4 can open Play. A grown-up can still turn Play off. */
+    if (isLittleBand()) return m !== "off";
     return m === "always" ? true : m === "off" ? false : pathDone();
   }
   function learnUnlocked() {
@@ -753,7 +755,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     var p = PROFILES.filter(function (x) { return x.id === id; })[0], k = nameKeyOf(p); if (!k) return null;
     var b = bandOf(id); if (b !== "little" && b !== "early") return null;
     if (isBirthdayMonth(id)) return "birthday-" + k + ".mp3";
-    var sk = skyOf(); return (sk === "night" ? "sleepy-" : sk === "dawn" ? "good-morning-" : "hi-") + k + ".mp3";
+    var h = familyClock(); return (h < 5 || h >= 20 ? "sleepy-" : h < 12 ? "good-morning-" : "hi-") + k + ".mp3";
   };
 
   /* --- the pet egg: each new stone finished today warms it; it hatches, then grows --- */
@@ -843,7 +845,16 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
   }
 
   /* --- Hoot's world follows real life: time of day, season, birthday month --- */
-  function skyOf() { var h = new Date().getHours() + new Date().getMinutes() / 60; return h < 6 || h >= 19.5 ? "night" : h < 9 ? "dawn" : h >= 17 ? "dusk" : "day"; }
+  function familyClock() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+      var h = 0, m = 0;
+      parts.forEach(function (p) { if (p.type === "hour") h = +p.value; if (p.type === "minute") m = +p.value; });
+      if (h === 24) h = 0;
+      return h + m / 60;
+    } catch (e) { return new Date().getHours() + new Date().getMinutes() / 60; }
+  }
+  function skyOf() { var h = familyClock(); return h < 6 || h >= 19.5 ? "night" : h < 9 ? "dawn" : h >= 17 ? "dusk" : "day"; }
   function seasonOf() { var m = new Date().getMonth(); return m === 11 || m < 2 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "fall"; }
   function isBirthdayMonth(pid) { var b = childCfg(pid).birth, m = /^\d{4}-(\d{2})$/.exec(b || ""); return !!m && +m[1] === new Date().getMonth() + 1; }
   var FALL = { winter: "❄️", spring: "🌸", summer: "✨", fall: "🍂" };
@@ -1001,9 +1012,10 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     var sky = skyOf(), season = seasonOf(), bday = isBirthdayMonth(p.id), magic = isLittleBand();
     var line = nextIdx < 0 ? "You did ALL your stones today, " + p.label + "! Hoo hoo — you're a star!"
       : bday ? "Happy birthday month, " + p.label + "! 🎂 Tap the big button!"
-      : sky === "night" ? "It's almost sleepy time, " + p.label + ". One more stone?"
-      : sky === "dawn" ? "Good morning, " + p.label + "! Tap the big button — let's go!"
-      : "Hi " + p.label + "! Tap the big button — let's go!";
+      : familyClock() < 5 || familyClock() >= 20 ? "It's sleepy time, " + p.label + ". One more stone?"
+      : familyClock() < 12 ? "Good morning, " + p.label + "! Tap the big button — let's go!"
+      : familyClock() < 17 ? "Good afternoon, " + p.label + "! Tap the big button — let's go!"
+      : "Good evening, " + p.label + "! Tap the big button — let's go!";
     var doneTitles = plan.filter(stoneDone).map(function (it) { return it.title; });
     var ps = magic ? updatePet(p.id, doneTitles) : null;
     var party = magic && nextIdx < 0 && plan.length && partyOnce(p.id);

@@ -142,6 +142,17 @@
 #ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus:not(.lfx-teaching) .lt-scene{
   display:none !important;
 }
+/* Counting questions need the objects and the running count on screen. */
+#ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id="little-counting-to-5"] .lt-scene,
+#ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id="little-counting-to-10"] .lt-scene,
+#ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id="little-counting-back-from-5"] .lt-scene{
+  display:block !important;
+}
+#ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus[data-lsn-id^="little-counting"] .lsn-opt{
+  min-height:88px !important;
+  max-height:120px !important;
+  font-size:2.4rem !important;
+}
 #ll-overlay.lfx-on #panel-little .lsn.ll-lesson-focus .lsn-q:not(.has-qpic){
   display:none !important;
 }
