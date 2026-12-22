@@ -337,7 +337,7 @@
 
   /* Win Overlay */
   #winOverlay{
-    position:fixed; inset:0; z-index:40;
+    position:fixed; inset:0; z-index:85;
     background:rgba(15,23,42,.72); backdrop-filter:blur(8px);
     display:flex; align-items:center; justify-content:center; padding:18px;
   }
@@ -363,7 +363,22 @@
 
   /* ---------- Expanded gameplay UI ---------- */
   .drag-ghost{ position:fixed; z-index:60; font-size:84px; line-height:1; transform:translate(-50%,-50%) rotate(-8deg); pointer-events:none; filter:drop-shadow(0 10px 0 rgba(0,0,0,.28)); }
-  .doc-tool-btn:not(.active):not(.done){ opacity:.5; }
+  .doc-tool-btn:not(.active):not(.done){ opacity:1; }
+  .doc-tool-btn .doc-tool-name{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .doc-tool-btn{ justify-content:center; min-width:76px; }
+  .doc-tool-ic{ font-size:40px; }
+  #hoseBtn, #sirenBtn, #missionPill{ display:none !important; }
+  body.in-mission #garageRow{ display:flex; }
+  #homePlayBtn{
+    min-width:64px; min-height:64px; border-radius:18px; border:4px solid #141e30;
+    background:linear-gradient(180deg,#7dd3fc,#0284c7); color:#fff;
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px; cursor:pointer;
+    box-shadow:0 4px 0 #141e30;
+  }
+  #jobCheerStars, #winStars{ font-size:32px; letter-spacing:3px; margin:4px 0 10px; }
+  .doc-tool-btn{ min-width:76px; min-height:76px; }
+  .job-card .job-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  #jobCheerHome, #jobCheerAgain{ background:linear-gradient(180deg,#7dd3fc,#0284c7); color:#fff; }
   .doc-tool-btn.active{ border-color:#fde047; box-shadow:0 0 0 5px #fde047, 0 7px 0 #141e30, 0 0 26px rgba(253,224,71,.9); transform:translateX(-6px); animation:toolNudge .9s ease-in-out infinite alternate; touch-action:none; }
   @keyframes toolNudge{ from{ transform:translateX(-4px); } to{ transform:translateX(-14px); } }
   #targetRing{ z-index:3; pointer-events:auto; cursor:pointer; font-size:40px; display:grid; touch-action:none; }
@@ -703,13 +718,15 @@
   body.stage-1 .doc-tool-btn, body.stage-1 .bay-btn{ min-height:76px; }
   @media (max-height: 500px){
     #hud{ padding-top:4px; }
-    #badgeRibbon, #starBar, .deck-header{ display:none; }
+    #badgeRibbon, .deck-header{ display:none; }
+    #starBar{ display:flex; padding:4px 8px; }
+    .wstar{ font-size:16px; }
     #rescueDeck{ padding:4px 8px 6px; margin-bottom:4px; border-radius:18px; }
     .bay-btn{ min-height:64px; }
     .bay-svg{ width:42px; height:32px; }
     #vehicleStage{ width:140px; height:86px; bottom:30%; }
-    #friendStage{ width:78px; height:86px; }
-    #friendStage.on-roof{ top:22%; left:78%; }
+    #friendStage{ width:96px; height:104px; z-index:8; }
+    #friendStage.on-roof{ top:28%; left:84%; }
     .fire-zone, body.stage-1 .fire-zone{ width:72px; height:78px; }
     .fire-zone[data-zone="top"]{ height:68px; }
     .zone-meter{ width:54px; height:11px; margin-bottom:-6px; }
@@ -742,7 +759,12 @@
     <div class="job-pic" id="jobCheerPic" aria-hidden="true">🚒</div>
     <h2 id="jobCheerTitle">Kitten is safe!</h2>
     <p id="jobCheerMsg">You helped the town!</p>
-    <button id="jobCheerNext" type="button">➡️ Next Job</button>
+        <div id="jobCheerStars" aria-label="Stars earned">☆☆☆☆</div>
+        <div class="job-actions">
+          <button id="jobCheerNext" type="button">➡️ Next Job</button>
+          <button id="jobCheerAgain" type="button">🔁 Play Again</button>
+          <button id="jobCheerHome" type="button">🏠 Home</button>
+        </div>
   </div>
 </div>
 <div id="stage">
@@ -900,13 +922,14 @@
       <button id="hootBtn" type="button" aria-label="Hoot the Owl">
         <svg viewBox="0 0 200 210" aria-hidden="true"><path d="M82 178 L100 205 L118 178 Z" fill="#8a5a33"/><ellipse cx="34" cy="128" rx="17" ry="40" fill="#8a5a33" transform="rotate(14 34 128)"/><ellipse cx="166" cy="128" rx="17" ry="40" fill="#8a5a33" transform="rotate(-14 166 128)"/><ellipse cx="100" cy="118" rx="66" ry="72" fill="#a06a3b"/><ellipse cx="100" cy="140" rx="44" ry="46" fill="#fdeed3"/><path d="M52 44 Q40 14 62 22 Q74 27 70 48 Z" fill="#8a5a33"/><path d="M148 44 Q160 14 138 22 Q126 27 130 48 Z" fill="#8a5a33"/><circle cx="100" cy="72" r="52" fill="#a06a3b"/><ellipse cx="78" cy="74" rx="24" ry="26" fill="#fdeed3"/><ellipse cx="122" cy="74" rx="24" ry="26" fill="#fdeed3"/><circle cx="78" cy="72" r="11" fill="#17324f"/><circle cx="122" cy="72" r="11" fill="#17324f"/><circle cx="82" cy="68" r="4" fill="#fff"/><circle cx="126" cy="68" r="4" fill="#fff"/><circle cx="56" cy="94" r="8" fill="#ffb59d" opacity=".85"/><circle cx="144" cy="94" r="8" fill="#ffb59d" opacity=".85"/><path d="M90 88 Q100 84 110 88 Q106 102 100 104 Q94 102 90 88 Z" fill="#ff9f1c" stroke="#e07f00" stroke-width="1.5"/></svg>
       </button>
-      <div id="bubble" aria-live="polite"><span id="promptPic" aria-hidden="true">🚒</span> Tap the fires!</div>
+      <div id="bubble" aria-live="polite"><span id="promptPic" aria-hidden="true">🚒</span> Spray the fire!</div>
     </div>
     <div class="hud-right">
       <div id="badgeRibbon" aria-label="Rescue badges"><span class="rbadge" data-badge="firefighter" title="Fire Chief Badge">🔥</span><span class="rbadge" data-badge="doctor" title="Super Doctor Badge">🩺</span><span class="rbadge" data-badge="police" title="Safety Officer Badge">⭐</span><span class="rbadge" data-badge="teacher" title="Bus Captain Badge">🚌</span></div>
       <div id="starBar" aria-label="Rescue stars">
         <span class="wstar">⭐</span><span class="wstar">⭐</span><span class="wstar">⭐</span><span class="wstar">⭐</span><span class="wstar">⭐</span>
       </div>
+      <button id="homePlayBtn" type="button" aria-label="Home">🏠 Home</button>
       <button id="doneBtn" type="button">🏆 Done</button>
     </div>
   </div>
@@ -914,7 +937,7 @@
   <!-- Bottom 4-Vehicle Rescue Patrol Console -->
   <div id="rescueDeck" role="group" aria-label="Town Rescue Patrol Vehicles">
     <div class="deck-header">
-      <span class="siren-pill" id="missionPill">💦 Tap the fires!</span>
+      <span class="siren-pill" id="missionPill">💦 Spray the fire!</span>
       <div id="tankWrap"><span class="tank-ic">💧</span><div id="tankBar"><i id="tankFill"></i></div></div>
       <div id="busModeRow" role="group" aria-label="School bus topic"><button type="button" class="bmode-btn on" data-bm="abc">🔤 ABC</button><button type="button" class="bmode-btn" data-bm="num">🔢 123</button><button type="button" class="bmode-btn" data-bm="col">🎨 Colors</button></div>
       <div class="deck-actions">
@@ -967,6 +990,7 @@
       <div class="win-trophy" aria-hidden="true">🚒🚑🚓🚌</div>
       <h2>Rescue Hero!</h2>
       <p id="winMsg">You helped every friend in town!</p>
+      <div id="winStars" aria-label="Stars earned">⭐⭐⭐⭐</div>
       <div class="win-btns">
         <button id="againBtn" class="big-play" type="button">🔁 Play Again</button>
         <button id="homeBtn" class="win-btn home" type="button">🏠 Home</button>
@@ -1046,11 +1070,12 @@
   var audioUnlocked = false, pendingBootClips = null, dead = false;
   var lastStepClips = null, idleHelpTimer = null, idleHelpReminded = false;
   function hasClip(id){
+    if(!id) return false;
     try{
       if(window.parent && window.parent.HOOT_HAVE && window.parent.HOOT_HAVE[id]) return true;
       if(window.HOOT_HAVE && window.HOOT_HAVE[id]) return true;
     }catch(e){}
-    return false;
+    return true;
   }
   function stopParentVoice(){
     try{
@@ -1261,8 +1286,8 @@
       friendName: "Kitten!",
       friendClip: "word-kitten",
       btnText: "💦 Spray Water Hose!",
-      pill: "💦 Tap the fires!",
-      prompt: "<span id=\"promptPic\" aria-hidden=\"true\">🚒</span> Tap the fires!"
+      pill: "💦 Spray the fire!",
+      prompt: "<span id=\"promptPic\" aria-hidden=\"true\">🚒</span> Spray the fire!"
     },
     doctor: {
       title: "DOCTOR",
@@ -1313,6 +1338,13 @@
     if(won) return;
     stars = Math.min(5, stars + 1);
     starEls.forEach(function(el, i){ el.classList.toggle("on", i < stars); });
+  }
+  function paintWinStars(){
+    var winStars = document.getElementById("winStars");
+    if(!winStars) return;
+    var marks = "";
+    for(var wi = 0; wi < 4; wi++) marks += wi < stars ? "⭐" : "☆";
+    winStars.textContent = marks;
   }
 
   function spawnCelebration(x, y){
@@ -1443,14 +1475,31 @@
     document.getElementById("jobCheerPic").textContent = cheer.pic;
     document.getElementById("jobCheerTitle").textContent = cheer.title;
     document.getElementById("jobCheerMsg").textContent = cheer.msg;
+    var starLine = "";
+    for(var si = 0; si < 4; si++) starLine += si < stars ? "⭐" : "☆";
+    document.getElementById("jobCheerStars").textContent = starLine;
     jobCheer.hidden = false;
+    var allDone = ROLE_KEYS.every(function(k){ return earnedBadges[k]; });
+    document.getElementById("jobCheerNext").hidden = allDone;
+    if(allDone){
+      won = true;
+      jobCheer.hidden = true;
+      paintWinStars();
+      winOverlay.hidden = false;
+    }
     if(dispatchTimer) clearTimeout(dispatchTimer);
   }
+  document.getElementById("jobCheerHome").addEventListener("click", goHome);
+  document.getElementById("jobCheerAgain").addEventListener("click", function(){
+    document.getElementById("againBtn").click();
+  });
+  document.getElementById("homePlayBtn").addEventListener("click", goHome);
   document.getElementById("jobCheerNext").addEventListener("click", function(){
     jobCheer.hidden = true;
     var doneCount = ROLE_KEYS.filter(function(k){ return earnedBadges[k]; }).length;
     if(doneCount >= ROLE_KEYS.length){
       won = true;
+      paintWinStars();
       winOverlay.hidden = false;
       playVoice(resolveCmd("hoot-real-win", ["hoot-win-yay"]), false);
       return;
@@ -1865,7 +1914,8 @@
       b.type = "button";
       b.className = "doc-tool-btn choice-btn";
       b.setAttribute("data-i", String(i));
-      b.innerHTML = '<span class="doc-tool-ic">' + st.icon + '</span><span>' + (i + 1) + '. ' + st.label + '</span>';
+      b.setAttribute("aria-label", st.label);
+      b.innerHTML = '<span class="doc-tool-ic" aria-hidden="true">' + st.icon + '</span><span class="doc-tool-name">' + st.label + '</span>';
       b.addEventListener("pointerdown", function(e){
         if(inRhythm) return;
         if(i !== idx){
@@ -2064,7 +2114,7 @@
         if(z.id === "top"){
           p.y = Math.min(p.y, signBox.top - halfH - 4);
         } else if(z.id === "left" || z.id === "right"){
-          p.y = Math.max(p.y, signBox.bottom + halfH + 6);
+          p.y = Math.max(p.y, signBox.bottom + halfH + 18);
         }
       }
       p.x = Math.max(halfW + 4, Math.min(W - halfW - 4, p.x));
@@ -2379,6 +2429,8 @@
         b.style.left = (W * (kidCount === 2 ? (0.58 + i * 0.24) : (0.56 + i * 0.17))) + "px";
         b.style.top = (r.top + r.height * 0.44) + "px";
         b.style.animationDelay = (-i * 0.3) + "s";
+        b.setAttribute("data-kind", kind);
+        b.setAttribute("data-key", it.k);
         b.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); pickKid(b, it, kind); });
         rescueLayer.appendChild(b);
         kids.push(b);
@@ -2391,6 +2443,13 @@
       armIdleHelp();
       playVoice(pickPrompt, false);
       missionAction = function(){ playVoice([busItemClip(targetItem)]); bubble.innerHTML = "<span id=\"promptPic\" aria-hidden=\"true\">👂</span> Find " + targetItem.label + "!"; };
+      if(STAGE <= 1){
+        setTimeout(function(){
+          if(phase !== "pick") return;
+          var match = kids.filter(function(k){ return k.isConnected && k.getAttribute("data-key") === targetItem.k; })[0] || kids.filter(function(k){ return k.isConnected; })[0];
+          if(match) pickKid(match, targetItem, match.getAttribute("data-kind") || "bunny");
+        }, 2800);
+      }
       driveBtn.style.display = "none";
       hoseBtn.textContent = "👂 Say it again";
     }
@@ -2434,6 +2493,7 @@
         setBtn("go"); driveBtn.style.display = "flex";
         setStepVoice("hoot-bus-go", ["hoot-ready-go"], true);
         missionAction = goDrive;
+        if(STAGE <= 2) setTimeout(function(){ if(phase === "waitGo") goDrive(); }, 700);
       }, 760);
     }
 
@@ -2497,7 +2557,7 @@
       });
       setTimeout(function(){
         finishMissionWave("🚌 <b>SCHOOL TIME!</b> You picked up Bunny, Kitten and Puppy using their letters and drove them all to school!", "word-bunny");
-      }, 2200);
+      }, STAGE <= 2 ? 1400 : 2200);
     }
 
     missionTick = function(dt){
@@ -2508,7 +2568,8 @@
         if(phase === "drive"){
           var cruiseSpd = YOUNG_MODE ? 200 : 300;
           v += (cruiseSpd - v) * Math.min(1, dt * 1.4);
-          if(STAGE <= 2 && Math.abs(signX - tx) < 70) brake();
+          if(STAGE <= 2 && Math.abs(signX - tx) < 220) brake();
+          if(STAGE <= 2 && signX < tx - 40) brake();
         } else {
           var d = signX - tx;
           v = Math.max(95, Math.abs(d) * 3.8) * (d >= 0 ? 1 : -1);
@@ -2556,6 +2617,7 @@
 
   function selectRole(role, speakIntro, isBoot){
     currentRole = ROLES[role] ? role : "firefighter";
+    document.body.classList.add("in-mission");
     var cfg = ROLES[currentRole];
     hideDispatch();
     endMission();
@@ -2731,6 +2793,7 @@
     won = true;
     clearIdleHelp();
     hideDispatch();
+    paintWinStars();
     winOverlay.hidden = false;
     playVoice(resolveCmd("hoot-real-win", ["hoot-win-yay"]), false);
   });

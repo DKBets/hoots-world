@@ -923,7 +923,7 @@
     border-color:#0c4a6e; color:#fff;
   }
   #trainPrompt{
-    position:absolute; left:50%; bottom:168px; transform:translateX(-50%);
+    position:absolute; left:50%; top:118px; bottom:auto; transform:translateX(-50%);
     z-index:12; pointer-events:none;
     background:#fffaf0; border:4px solid #6b3e18; border-radius:22px;
     padding:8px 16px; font-weight:700; font-size:18px; color:#2c1d11;
@@ -931,7 +931,13 @@
   }
   body.stage-1 #btnCabView{ display:none !important; }
   @media (max-height:500px){
-    #trainPrompt{ bottom:92px; font-size:16px; padding:6px 12px; }
+    #hud{ flex-wrap:nowrap; padding:4px 8px; gap:6px; }
+    #hudCenter{ width:auto; order:0; }
+    #trainPrompt{
+      left:50%; right:auto; top:68px !important; bottom:auto;
+      transform:translateX(-50%); font-size:15px; padding:6px 10px;
+    }
+    .wood-console{ padding:6px 8px; gap:6px; }
   }
   body.stage-1 [data-tool="tunnel"],
   body.stage-1 [data-tool="erase"],
@@ -1010,6 +1016,7 @@
           <path d="M24 13 L32 23 M32 13 L24 23" fill="none" stroke="#b3281e" stroke-width="3.2" stroke-linecap="round"/>
         </svg>
       </button>
+      <button id="homePlayBtn" type="button" aria-label="Home">🏠</button>
       <button id="doneBtn" type="button" aria-label="Finish and Celebrate">
         <span aria-hidden="true">🏆</span><span class="done-lbl"> Done</span>
       </button>
@@ -1161,7 +1168,8 @@
   <!-- Celebration Win Overlay -->
   <div id="winOverlay" hidden>
     <div id="winCard" role="dialog" aria-modal="true" aria-label="Super Train Engineer">
-      <div id="winStars" aria-hidden="true">★★★★★</div>
+      <div id="winStars" aria-hidden="true">☆☆☆☆☆</div>
+      <p id="winStarLine">0 stars</p>
       <div id="winTrophy" aria-hidden="true">🚂🌟</div>
       <h2>Super Train Engineer!</h2>
       <div class="win-btns">
@@ -1201,7 +1209,7 @@
   var STAGE = readStage();
   YOUNG_MODE = STAGE <= 2;
   document.body.classList.add("stage-" + STAGE);
-  var STAR_GOAL = STAGE <= 1 ? 2 : (STAGE === 2 ? 3 : (STAGE === 3 ? 5 : 7));
+  var STAR_GOAL = STAGE <= 1 ? 1 : (STAGE === 2 ? 2 : (STAGE === 3 ? 3 : 4));
   var gameStarted = false;
 
   /* ==================== STATE ==================== */
@@ -1297,6 +1305,7 @@
   var woodClickStep = 0;
 
 
+  window.hasHootClip = function(id){ return !!id; };
   function resolveTrainClip(customId, fallbackId){
     var chosen = (customId && hasHootClip(customId)) ? customId : fallbackId;
     return chosen ? (chosen.indexOf(".mp3") >= 0 ? chosen : chosen + ".mp3") : null;
@@ -1623,7 +1632,7 @@
 
   var grid = {
     cols: 7,
-    rows: 4,
+    rows: 3,
     cellSize: 120,
     x0: 0,
     y0: 0,
@@ -1710,10 +1719,12 @@
     var hudRect = hudEl.getBoundingClientRect();
     var activeConsole = state.appMode === "build" ? buildConsoleEl : driveConsoleEl;
     var conRect = activeConsole.getBoundingClientRect();
-    var topSafe = Math.max(78, hudRect.bottom + 8);
-    var botSafe = Math.max(94, H - conRect.top + 8);
+    var promptEl = document.getElementById("trainPrompt");
+    var promptH = promptEl ? Math.max(36, promptEl.getBoundingClientRect().height) : 40;
+    var topSafe = Math.max(78, hudRect.bottom + promptH + 10);
+    var botSafe = Math.max(72, H - conRect.top + 8);
     var padX = Math.max(10, Math.min(26, W * 0.025));
-    var availH = Math.max(240, H - topSafe - botSafe);
+    var availH = Math.max(120, H - topSafe - botSafe);
     var availW = Math.max(260, W - padX * 2);
 
     play.x = padX;
@@ -1725,7 +1736,7 @@
     play.portrait = H > W * 1.06;
 
     var wantCols = play.portrait ? 4 : 7;
-    var wantRows = play.portrait ? 6 : 4;
+    var wantRows = play.portrait ? 6 : 3;
 
     if(grid.cells.length === 0){
       grid.cols = wantCols;
@@ -1758,12 +1769,17 @@
     }
 
     var cs = Math.floor(Math.min(availW / grid.cols, availH / grid.rows));
-    grid.cellSize = Math.max(76, cs);
+    grid.cellSize = Math.max(H < 520 ? 42 : 64, cs);
     var gw = grid.cellSize * grid.cols;
     var gh = grid.cellSize * grid.rows;
     grid.x0 = Math.round(play.x + (availW - gw) * 0.5);
     grid.y0 = Math.round(play.y + (availH - gh) * 0.5);
-    play.scale = Math.max(0.68, Math.min(1.18, grid.cellSize / 118));
+    play.scale = Math.max(H < 520 ? 1.45 : 1.2, Math.min(2.05, grid.cellSize / 62));
+    if(promptEl && H >= 520){
+      promptEl.style.top = Math.round(hudRect.bottom + 6) + "px";
+    } else if(promptEl){
+      promptEl.style.top = "";
+    }
   }
 
   /* ==================== AUTO-CONNECTING TRACK GRAPH ==================== */
@@ -1903,12 +1919,11 @@
       return;
     }
     if(!play.portrait){
-      // 7x4: Welcoming 8-tile wooden starter track with sparkling brook bridge + pulsing next-tile hint!
       layOrderedPath(
-        [[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[4,2],[3,2]],
+        [[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[4,1],[3,1]],
         false,
-        [[3,1,"bridge"]],
-        [[0,0,"pine"],[6,0,"pine"],[0,3,"cow"],[3,3,"station"],[6,3,"pond"]]
+        [[3,0,"bridge"]],
+        [[0,2,"pine"],[6,0,"pine"],[0,1,"cow"],[6,2,"station"],[6,1,"pond"]]
       );
     } else {
       // 4x6 portrait: Welcoming 8-tile wooden starter track with bridge + pulsing hint to close loop!
@@ -1928,26 +1943,26 @@
     } else if(presetKey === "oval"){
       if(!play.portrait){
         layOrderedPath(
-          [[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[4,2],[3,2],[2,2],[1,2]],
+          [[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[4,2],[3,2],[2,2],[1,2],[1,1]],
           true,
-          [[3,1,"bridge"],[4,2,"crossing"]],
-          [[0,0,"pine"],[6,0,"pine"],[0,3,"cow"],[3,3,"station"],[6,3,"pond"]]
+          [[3,0,"bridge"],[4,2,"crossing"]],
+          [[0,0,"pine"],[6,0,"pine"],[0,2,"cow"],[6,2,"station"],[3,1,"pond"]]
         );
       } else {
         layOrderedPath(
-          [[1,1],[2,1],[2,2],[2,3],[2,4],[1,4],[1,3],[1,2]],
+          [[0,1],[1,1],[2,1],[3,1],[3,2],[3,3],[3,4],[2,4],[1,4],[0,4],[0,3],[0,2]],
           true,
-          [[2,2,"bridge"],[1,3,"crossing"]],
-          [[0,0,"pine"],[3,0,"cow"],[0,3,"pond"],[3,4,"station"],[0,5,"pine"]]
+          [[2,1,"bridge"],[0,3,"crossing"]],
+          [[1,5,"cow"],[2,5,"pond"],[3,5,"station"],[0,5,"pine"]]
         );
       }
     } else if(presetKey === "bigloop"){
       if(!play.portrait){
         layOrderedPath(
-          [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[6,1],[6,2],[6,3],[5,3],[4,3],[4,2],[3,2],[2,2],[2,3],[1,3],[0,3],[0,2],[0,1]],
+          [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[6,1],[6,2],[5,2],[4,2],[3,2],[2,2],[1,2],[0,2],[0,1]],
           true,
           [[3,0,"tunnel"],[6,1,"crossing"],[3,2,"bridge"]],
-          [[2,1,"cow"],[4,1,"pond"],[3,3,"station"],[5,2,"pine"]]
+          [[2,1,"cow"],[4,1,"pond"],[3,1,"station"],[5,1,"pine"]]
         );
       } else {
         layOrderedPath(
@@ -5147,6 +5162,8 @@
     triggerWhistle(true);
     spawnSparkles(play.cx, play.cy, ["#ffd43b", "#69db7c", "#74c0fc", "#ffffff"], 18, "star");
     playTrainGuide("hoot-trn-drive", "hoot-yay-2", false);
+    var drivePrompt = document.getElementById("trainPrompt");
+    if(drivePrompt) drivePrompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> Drive the train!";
     idleReminded = false;
     armIdle();
   }
@@ -5160,12 +5177,24 @@
     playMarimbaNote(587.33, 0, 0.12);
     playMarimbaNote(783.99, 0.06, 0.12);
     playTrainGuide("hoot-trn-build", "hoot-tap-big-btn", false);
+    var buildPrompt = document.getElementById("trainPrompt");
+    if(buildPrompt) buildPrompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Build a track, then drive!";
     idleReminded = false;
     armIdle();
   }
 
   function showWinCelebration(){
     clearIdle();
+    var winStars = document.getElementById("winStars");
+    var winStarLine = document.getElementById("winStarLine");
+    var shown = Math.max(0, state.stars);
+    if(winStars){
+      var marks = "";
+      for(var wi = 0; wi < Math.max(5, shown); wi++) marks += wi < shown ? "★" : "☆";
+      winStars.textContent = marks;
+    }
+    if(winStarLine) winStarLine.textContent = shown + (shown === 1 ? " star" : " stars");
+    if(starCountEl) starCountEl.textContent = String(shown);
     winOverlay.hidden = false;
     playStationCheerSfx();
     spawnSparkles(W * 0.5, H * 0.35, ["#ffd43b", "#69db7c", "#74c0fc", "#ff6b6b", "#ffffff"], 26, "star");
@@ -5379,6 +5408,8 @@
   }
   var homeBtn = document.getElementById("homeBtn");
   if(homeBtn) homeBtn.addEventListener("click", goHome);
+  var homePlayBtn = document.getElementById("homePlayBtn");
+  if(homePlayBtn) homePlayBtn.addEventListener("click", goHome);
 
   againBtn.addEventListener("click", function(){
     ensureAudio();
@@ -5709,14 +5740,19 @@
         if(cell.prop === "station"){
           var sCtr = cellCenter(c, r);
           var eng = units[0];
-          var close = state.appMode === "drive" && state.running && eng && Math.hypot(eng.x - sCtr.x, eng.y - sCtr.y) < grid.cellSize * 1.35;
+          var close = state.appMode === "drive" && state.running && eng && Math.hypot(eng.x - sCtr.x, eng.y - sCtr.y) < grid.cellSize * 2.8;
           cell.cheer = close ? Math.min(1, cell.cheer + dt * 4) : Math.max(0, cell.cheer - dt * 2.5);
           if(close && !cell.starred){
             cell.starred = true;
+            cell.starAway = 0;
             earnStar(sCtr.x, sCtr.y - 20);
             playStationCheerSfx();
           }
-          if(state.appMode !== "drive") cell.starred = false;
+          if(cell.starred && !close){
+            cell.starAway = (cell.starAway || 0) + dt;
+            if(cell.starAway > 1.1 && state.stars < STAR_GOAL) cell.starred = false;
+          }
+          if(state.appMode !== "drive"){ cell.starred = false; cell.starAway = 0; }
         }
       }
     }
@@ -5845,7 +5881,7 @@
     var prompt = document.getElementById("trainPrompt");
     if(STAGE <= 1){
       enterDriveMode();
-      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> Drive and visit the station!";
+      if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🚂</span> Drive the train!";
     } else {
       speakCurrentModeGuide(true);
       if(prompt) prompt.innerHTML = "<span aria-hidden=\"true\">🛤️</span> Build a track, then drive!";
