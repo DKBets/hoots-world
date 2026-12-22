@@ -129,7 +129,7 @@ window.__HOOT_SELF_COACH__=true;
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    padding:max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+    padding:max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 22px max(12px, env(safe-area-inset-left));
     pointer-events:none;
   }
   #phaseBar{
@@ -168,6 +168,24 @@ window.__HOOT_SELF_COACH__=true;
     border-color:#ffd84d;
     box-shadow:0 6px 0 var(--pill-shadow, #b45309), 0 0 0 4px rgba(255,216,77,.7), 0 10px 22px rgba(59,35,16,.28);
   }
+  .pill-word{
+    position:absolute; left:50%; bottom:-18px; transform:translateX(-50%);
+    font-size:12px; font-weight:900; color:#3b2310; background:#fffdf5;
+    border:2px solid #3b2310; border-radius:999px; padding:0 6px; line-height:1.3;
+    white-space:nowrap;
+  }
+  .phase-pill.locked{ opacity:.55; filter:grayscale(.25); }
+  #tapGate{
+    position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
+    background:rgba(14,80,120,.28); padding:18px;
+  }
+  #tapPlayBtn{
+    min-width:min(86vw,360px); min-height:120px; border-radius:36px; border:5px solid #3b2310;
+    background:linear-gradient(180deg,#ffe066,#fab005); box-shadow:0 10px 0 #3b2310;
+    font-family:inherit; font-weight:900; font-size:clamp(1.6rem,5vw,2.3rem); color:#3b2310; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  }
+  #tapPlayBtn span{ font-size:1rem; }
   .phase-pill .done-badge{
     position:absolute;
     top:-6px;
@@ -1346,6 +1364,21 @@ window.__HOOT_SELF_COACH__=true;
     }
   }
 
+  @media (max-height:450px){
+    #hud{ padding-bottom:16px; }
+    #hootWrap{ display:none; }
+    #playStage{ min-height:180px; }
+    .scene-card{
+      height:calc(100dvh - 168px);
+      max-height:calc(100dvh - 168px);
+      min-height:170px;
+    }
+    #bottomDock{ height:calc(76px + env(safe-area-inset-bottom)); padding-top:4px; }
+    .phase-pill, #soundBtn{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    .scoop-badge{ width:64px; height:64px; min-width:64px; min-height:64px; }
+    .scene-card{ height:calc(100dvh - 168px); max-height:calc(100dvh - 168px); }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.01s !important; }
   }
@@ -1424,6 +1457,7 @@ window.__HOOT_SELF_COACH__=true;
           <path d="M64,38 L75,44 L67,54 L59,46 Z" fill="#475569" stroke="#1e293b" stroke-width="2"/>
         </svg>
         <span class="done-badge" aria-hidden="true">✓</span>
+        <span class="pill-word">Dig</span>
       </button>
 
       <button class="phase-pill" data-phase-btn="roller" type="button" aria-label="Roll road" aria-pressed="false" style="--pill-bg:linear-gradient(180deg,#fb923c,#ea580c);--pill-shadow:#9a3412">
@@ -1436,6 +1470,7 @@ window.__HOOT_SELF_COACH__=true;
           <circle cx="57" cy="52" r="13" fill="#94a3b8" stroke="#334155" stroke-width="3"/><circle cx="57" cy="52" r="5" fill="#f59e0b"/>
         </svg>
         <span class="done-badge" aria-hidden="true">✓</span>
+        <span class="pill-word">Road</span>
       </button>
 
       <button class="phase-pill" data-phase-btn="crane" type="button" aria-label="Build bridge" aria-pressed="false" style="--pill-bg:linear-gradient(180deg,#60a5fa,#2563eb);--pill-shadow:#1e3a8a">
@@ -1449,6 +1484,7 @@ window.__HOOT_SELF_COACH__=true;
           <path d="M46,34 Q50,42 54,34" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
         </svg>
         <span class="done-badge" aria-hidden="true">✓</span>
+        <span class="pill-word">Bridge</span>
       </button>
     </nav>
 
@@ -1939,8 +1975,8 @@ window.__HOOT_SELF_COACH__=true;
 
     <!-- Phase 2 Dock: Big Dump Button / Steamroll Button + Progress Bar -->
     <div id="dockRoller" class="dock-row" hidden>
-      <button id="tipBtn" class="dock-cta" type="button" aria-label="Tip dump truck">⬇️ 🪨</button>
-      <button id="rollTapBtn" class="dock-cta" type="button" aria-label="Roll road forward" hidden>🚜 ➡️</button>
+      <button id="tipBtn" class="dock-cta" type="button" aria-label="Tip dump truck">⬇️ Tip</button>
+      <button id="rollTapBtn" class="dock-cta" type="button" aria-label="Roll road forward" hidden>🚜 Roll</button>
       <div id="rollMeterWrap" aria-label="Road progress" hidden>
         <div id="rollMeterFill"></div>
       </div>
@@ -1951,8 +1987,9 @@ window.__HOOT_SELF_COACH__=true;
 
     <!-- Grand Finale Dock: Big Glowing Honk + Build Again -->
     <div id="dockFinale" class="dock-row" hidden>
-      <button id="honkBtn" class="dock-cta" type="button" aria-label="Honk horn">📣</button>
-      <button id="againBtn" class="dock-cta" type="button" aria-label="Build again">🏗️</button>
+      <button id="honkBtn" class="dock-cta" type="button" aria-label="Honk horn">📣 Honk</button>
+      <button id="againBtn" class="dock-cta" type="button" aria-label="Play Again">🔁 Play Again</button>
+      <button id="homeBtn" class="dock-cta" type="button" aria-label="Home">🏠 Home</button>
     </div>
   </footer>
 </div>
@@ -1960,6 +1997,9 @@ window.__HOOT_SELF_COACH__=true;
 <!-- Dragged Block Ghost & Sparkle/Confetti Layer -->
 <div id="dragGhost" hidden aria-hidden="true"></div>
 <div id="fxLayer" aria-hidden="true"></div>
+<div id="tapGate">
+  <button id="tapPlayBtn" type="button">Tap to Play<span>Construction Yard</span></button>
+</div>
 
 <script>
 (function(){
@@ -1969,13 +2009,19 @@ window.__HOOT_SELF_COACH__=true;
 
   /* ================= AGE-ADAPTIVE PROFILE (RILEY = kidb, ZANE = default) ================= */
   var IS_RILEY = false;
+  var STAGE = 2;
   try{
     var sp = new URLSearchParams(window.location.search || "");
-    IS_RILEY = sp.get("kid") === "kidb";
+    var qStage = parseInt(sp.get("stage") || "", 10);
+    if(qStage >= 1 && qStage <= 4) STAGE = qStage;
+    IS_RILEY = sp.get("kid") === "kidb" || STAGE === 1;
+    if(IS_RILEY && !(qStage >= 1 && qStage <= 4)) STAGE = 1;
   }catch(e){}
 
-  var MOUND_COUNT = IS_RILEY ? 3 : 4;
-  var BLOCK_COUNT = IS_RILEY ? 3 : 4;
+  var MOUND_COUNT = (IS_RILEY || STAGE === 1) ? 3 : 4;
+  var BLOCK_COUNT = STAGE >= 4 ? 4 : (IS_RILEY || STAGE === 1) ? 3 : 4;
+  var startedPlay = false;
+  var selectedBlockId = null;
 
   /* ================= DOM REFERENCES ================= */
   var stage = $("stage");
@@ -2038,6 +2084,7 @@ window.__HOOT_SELF_COACH__=true;
   var moundsScoopedMap = {};
   var moundsScooped = 0;
   var excavatorBusy = false;
+  var pendingScoops = [];
   var rollProgress = 0;
   var isRollingDrag = false;
   var lastRollX = 0;
@@ -2602,6 +2649,10 @@ window.__HOOT_SELF_COACH__=true;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       btn.classList.toggle("done", !!phaseDone[p]);
+      var order = ["excavator", "roller", "crane"];
+      var idx = order.indexOf(p);
+      var unlocked = idx <= 0 || !!phaseDone[order[idx - 1]] || phase === p || phase === "finale";
+      btn.classList.toggle("locked", !unlocked);
     });
   }
 
@@ -2701,7 +2752,14 @@ window.__HOOT_SELF_COACH__=true;
 
   function scoopMound(idx, instant){
     if(dead || phase !== "excavator" || moundsScoopedMap[idx]) return;
-    if(!instant && excavatorBusy) return;
+    if(!instant && excavatorBusy){
+      if(pendingScoops.indexOf(idx) < 0) pendingScoops.push(idx);
+      clickPopSfx(520);
+      if(moundsRow.querySelector('[data-mound="' + idx + '"]')){
+        moundsRow.querySelector('[data-mound="' + idx + '"]').classList.add("queued");
+      }
+      return;
+    }
 
     hasInteracted = true;
     idleVoiceReminded = false;
@@ -2774,6 +2832,10 @@ window.__HOOT_SELF_COACH__=true;
     later(function(){
       resetExcavatorPose();
       excavatorBusy = false;
+      if(pendingScoops.length){
+        var nextScoop = pendingScoops.shift();
+        if(nextScoop != null && !moundsScoopedMap[nextScoop]) scoopMound(nextScoop, false);
+      }
 
       if(moundsScooped >= MOUND_COUNT){
         phaseDone.excavator = true;
@@ -3060,6 +3122,17 @@ window.__HOOT_SELF_COACH__=true;
     return { x: Math.round(x), y: y, w: Math.round(w), h: 78, cx: Math.round(x + w * 0.5) };
   }
 
+  function slotUnderPoint(x, y){
+    var slots = bridgeSlotsLayer.querySelectorAll(".bridge-slot");
+    for(var i = 0; i < slots.length; i++){
+      var r = slots[i].getBoundingClientRect();
+      if(x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12){
+        return { id: slots[i].getAttribute("data-slot-id"), idx: Number(slots[i].getAttribute("data-slot-idx")) };
+      }
+    }
+    return null;
+  }
+
   function renderBridgeSlots(){
     var html = "";
     ACTIVE_BLOCKS.forEach(function(blk, idx){
@@ -3158,11 +3231,26 @@ window.__HOOT_SELF_COACH__=true;
         if(slotEl) slotEl.classList.remove("hover-hot");
 
         if(!ds.moved){
-          snapBridgeBlock(ds.blk, ds.idx, false);
-        } else {
-          var dockTop = dockCrane.getBoundingClientRect().top;
-          if(e.clientY < dockTop + 24){
+          if(STAGE >= 3){
+            selectedBlockId = ds.blk.id;
+            tile.classList.add("selected");
+            playConGuide("hoot-con-crane", "hoot-tap-big-btn", false);
+          } else {
             snapBridgeBlock(ds.blk, ds.idx, false);
+          }
+        } else {
+          var hit = slotUnderPoint(e.clientX, e.clientY);
+          if(hit && hit.id === ds.blk.id){
+            snapBridgeBlock(ds.blk, ds.idx, false);
+          } else if(hit){
+            clickPopSfx(240);
+            playConGuide("hoot-try-again", "hoot-look-closely", false);
+            var right = bridgeSlotsLayer.querySelector('[data-slot-id="' + ds.blk.id + '"]');
+            if(right){
+              right.classList.add("suggest");
+              later(function(){ right.classList.add("hover-hot"); }, 700);
+            }
+            armIdle(false);
           } else {
             armIdle(false);
           }
@@ -3178,7 +3266,8 @@ window.__HOOT_SELF_COACH__=true;
       });
 
       /* Keyboard / automated click support */
-      tile.addEventListener("click", function(){
+      tile.addEventListener("click", function(e){
+        if(e && e.detail !== 0) return;
         if(dead || phase !== "crane" || craneBusy || blocksPlacedMap[blk.id]) return;
         unlockAudioOnce();
         snapBridgeBlock(blk, idx, false);
@@ -3197,7 +3286,20 @@ window.__HOOT_SELF_COACH__=true;
     var idx = Number(g.getAttribute("data-slot-idx"));
     if(id && !blocksPlacedMap[id] && ACTIVE_BLOCKS[idx]){
       unlockAudioOnce();
-      snapBridgeBlock(ACTIVE_BLOCKS[idx], idx, false);
+      if(STAGE >= 3 && selectedBlockId && selectedBlockId !== id){
+        clickPopSfx(240);
+        playConGuide("hoot-try-again", "hoot-look-closely", false);
+        var rightSlot = bridgeSlotsLayer.querySelector('[data-slot-id="' + selectedBlockId + '"]');
+        if(rightSlot) later(function(){ rightSlot.classList.add("suggest"); }, 700);
+        return;
+      }
+      var useIdx = idx;
+      if(STAGE >= 3 && selectedBlockId){
+        useIdx = ACTIVE_BLOCKS.findIndex(function(b){ return b.id === selectedBlockId; });
+        if(useIdx < 0) useIdx = idx;
+      }
+      snapBridgeBlock(ACTIVE_BLOCKS[useIdx], useIdx, false);
+      selectedBlockId = null;
     }
   });
 
@@ -3372,6 +3474,7 @@ window.__HOOT_SELF_COACH__=true;
     if(targetPhase === "excavator"){
       moundsScoopedMap = {};
       moundsScooped = 0;
+      pendingScoops = [];
       buildPhase1();
     } else if(targetPhase === "roller"){
       setupPhase2();
@@ -3396,6 +3499,8 @@ window.__HOOT_SELF_COACH__=true;
     blocksPlacedMap = {};
     blocksPlaced = 0;
     hasInteracted = false;
+    stars = 0;
+    honkCount = 0;
     enterPhase("excavator", !!isBoot);
   }
 
@@ -3406,6 +3511,13 @@ window.__HOOT_SELF_COACH__=true;
       if(!target) return;
       unlockAudioOnce();
       clickPopSfx(740);
+      var order = ["excavator", "roller", "crane"];
+      var ti = order.indexOf(target);
+      if(ti > 0 && !phaseDone[order[ti - 1]] && phase !== target){
+        playConGuide(phase === "excavator" ? "hoot-con-scoop" : "hoot-con-roll", "hoot-tap-big-btn", false);
+        btn.classList.add("locked");
+        return;
+      }
       enterPhase(target, false);
     });
   });
@@ -3473,7 +3585,22 @@ window.__HOOT_SELF_COACH__=true;
   });
 
   /* ================= BOOT & PUBLIC AUTOMATED QA HOOK ================= */
-  startFreshBuild(true);
+  function goHome(){
+    try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
+    if(window.parent === window) location.href = "../index.html";
+  }
+  var tapGate = document.getElementById("tapGate");
+  var tapPlayBtn = document.getElementById("tapPlayBtn");
+  var homeBtn = document.getElementById("homeBtn");
+  function beginPlay(){
+    if(startedPlay) return;
+    startedPlay = true;
+    if(tapGate) tapGate.hidden = true;
+    unlockAudioOnce();
+    startFreshBuild(true);
+  }
+  if(tapPlayBtn) tapPlayBtn.addEventListener("click", beginPlay);
+  if(homeBtn) homeBtn.addEventListener("click", goHome);
 
   function snapshot(){
     return {
@@ -3487,7 +3614,10 @@ window.__HOOT_SELF_COACH__=true;
       blocksPlaced: blocksPlaced,
       stars: stars,
       completedRuns: completedRuns,
-      honkCount: honkCount
+      honkCount: honkCount,
+      stage: STAGE,
+      startedPlay: startedPlay,
+      phaseDone: phaseDone
     };
   }
 
