@@ -2400,13 +2400,12 @@ window.__HOOT_SELF_COACH__=true;
     if(!started){ tAcc += dt; return; }
     tAcc += dt;
     if(!state.won){
+      if(voicePlaying && voiceEl.paused){ voicePlaying = false; pumpVoice(); }
       if(!voicePlaying && !voiceQueue.length){
         state.quietT = (state.quietT || 0) + dt;
-        if(state.quietT > 2.2){
+        if(state.quietT > 1.3){
           state.quietT = 0;
-          var cue = activeAnimal && activeAnimal.meta ? activeAnimal.meta.clip : "hoot-saf-look";
-          var cueFallback = activeAnimal && activeAnimal.meta ? activeAnimal.meta.fallback : "hoot-tap-big-btn";
-          speakSafariGuide(cue, cueFallback, false);
+          speakSafariGuide("hoot-saf-look", "hoot-tap-big-btn", false);
         }
       } else {
         state.quietT = 0;
