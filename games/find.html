@@ -1274,8 +1274,8 @@
   function applyPeekStage(){
     if(STAGE === 1){ peekGoal = 3; peekProps = ALL_PROPS.slice(0, 3); }
     else if(STAGE === 2){ peekGoal = 4; peekProps = ALL_PROPS.slice(0, 5); }
-    else if(STAGE === 3){ peekGoal = 5; peekProps = ALL_PROPS.slice(); }
-    else { peekGoal = 6; peekProps = ALL_PROPS.slice(); }
+    else if(STAGE === 3){ peekGoal = 5; peekProps = ALL_PROPS.slice(0, 5); }
+    else { peekGoal = 6; peekProps = ALL_PROPS.slice(0, 6); }
   }
   function shufflePeek(a){
     a = a.slice();
@@ -1309,7 +1309,6 @@
     });
   }
   function renderBlanket(){
-    if(playMode === "surprise"){ grassBlanket.hidden = true; return; }
     grassBlanket.hidden = false;
     grassBlanket.innerHTML = "";
     for(var i=0;i<peekGoal;i++){
@@ -1354,6 +1353,7 @@
     if(playMode === "surprise"){
       var sh = shufflePeek(FRIENDS);
       peekProps.forEach(function(pr, idx){ map[pr.id] = sh[idx % sh.length]; });
+      grassBlanket.hidden = false;
       peekTarget = null;
       wantedIcon.innerHTML = '<span style="font-size:32px">🎉</span>';
     } else {
@@ -1373,6 +1373,7 @@
       btn.className = "forest-prop" + (hider ? " has-hider" : "");
       btn.setAttribute("data-prop", pr.id);
       btn.setAttribute("aria-label", pr.name);
+      btn.dataset.found = "";
       btn.innerHTML = '<div class="prop-shadow"></div><div class="prop-hider">' + (hider ? hider.svg : "") + '</div><div class="prop-front">' + pr.svg + '</div><div class="night-eyes" aria-hidden="true"><span></span><span></span></div>';
       btn.addEventListener("click", function(){ onPeekTap(btn, pr); });
       peekClearing.appendChild(btn);
@@ -1411,9 +1412,11 @@
     if(playMode === "surprise"){
       if(!hider) return;
       btn.classList.add("revealed");
-      if(peekFound.indexOf(hider) < 0){
+      if(btn.dataset.found !== "1"){
+        btn.dataset.found = "1";
         peekFound.push(hider);
         addStar(1);
+        renderBlanket();
       }
       sayClips([hasHootClip("hoot-peek-" + hider.id) ? ("hoot-peek-" + hider.id + ".mp3") : ("word-" + hider.id + ".mp3")], true);
       setTimeout(function(){ btn.classList.remove("revealed"); }, 1400);
