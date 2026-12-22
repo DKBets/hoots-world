@@ -840,7 +840,8 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     gardenJustGrew = e.at === now && n > e.prev;
     var items = [];
     for (var i = 0; i < n; i++) items.push('<span class="' + (i >= last ? "sprout" : "") + '" style="--d:' + ((i - last) * 0.25) + 's">' + PLANTS[i % PLANTS.length] + "</span>");
-    return '<section class="kh-garden" aria-label="' + esc(p.label) + "'s garden: " + n + ' plants"><h3>🌱 ' + esc(p.label) + "'s garden</h3>" +
+    var gardenName = (!p.label || p.label === p.baseLabel || /^Profile [ABC]$/.test(p.label)) ? "Your garden" : (p.label + "'s garden");
+    return '<section class="kh-garden" aria-label="' + esc(gardenName) + ": " + n + ' plants"><h3>🌱 ' + esc(gardenName) + "</h3>" +
       (n ? '<div class="kh-bed">' + items.join("") + "</div>" : '<p class="kh-seed">Finish a lesson and Hoot plants your first flower!</p>') + "</section>";
   }
 
