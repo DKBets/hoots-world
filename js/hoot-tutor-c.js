@@ -30,17 +30,21 @@
     if (!f || /hoot-/i.test(f) || /^owl-/i.test(f) || f === "kidc-greet.mp3") return false;
     return /^(kidc-|std-|tut-|pc-|hello-greet-tutor)/.test(f);
   }
-  function playClip(file) {
-    if (!lilyClipOk(file)) return;
+  function playClip(file, fallback) {
+    if (!lilyClipOk(file)) {
+      if (fallback) playClip(fallback);
+      return;
+    }
     try {
       if (!voiceEl) voiceEl = new Audio();
       voiceEl.onended = voiceEl.onerror = null;
       try { voiceEl.pause(); } catch (e) {}
       voiceEl.src = "assets/voice/" + file;
       try { (window.__pcVoiceLog = window.__pcVoiceLog || []).push(file); } catch (e) {}
+      voiceEl.onerror = function () { if (fallback) playClip(fallback); };
       var p = voiceEl.play();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) {}
+      if (p && p.catch) p.catch(function () { if (fallback) playClip(fallback); });
+    } catch (e) { if (fallback) playClip(fallback); }
   }
   function stopClip() {
     if (!voiceEl) return;
@@ -48,7 +52,13 @@
   }
 
   function greetWord(hr) {
-    hr = hr == null ? new Date().getHours() : hr;
+    if (hr == null) {
+      try {
+        hr = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+      } catch (e) {
+        hr = new Date().getHours();
+      }
+    }
     if (hr < 5 || hr >= 22) return "Hello";
     if (hr < 12) return "Good morning";
     if (hr < 17) return "Good afternoon";
@@ -688,10 +698,10 @@
       '<label class="cb-lab" for="tc-hw-in">Your problem</label>' +
       '<textarea id="tc-hw-in" name="hw" rows="3" maxlength="400" placeholder="Example: 6 tickets cost $42. What is the price of one ticket?"></textarea>' +
       '<div class="tc-hw-acts"><button type="submit" class="ll-btn pri">Explain it step by step</button>' +
-      '<button type="button" class="ll-btn" data-hw-hear="">Hear your tutor</button></div>' +
+      '<button type="button" class="ll-btn" data-hw-hear="pc-hw-intro.mp3">Hear your tutor</button></div>' +
       "</form>" +
       '<div class="tc-hw-out" id="tc-hw-out" hidden></div>' +
-      '<p class="tc-hw-limit">Type the question in words. Your tutor helps you think it through. A photo or a full essay is not something this tutor can take in.</p>' +
+      '<p class="tc-hw-limit">Type the question, including the numbers or the sentence. Your tutor will help you work it out step by step.</p>' +
       "</section>";
   }
 
@@ -728,7 +738,7 @@
       '<p class="hoot-line">Your tutor remembers topics that were hard, so you can come back to them.</p>' +
       (vaultN ? '<p><button type="button" class="ll-btn pri" data-teen-act="vault">Open Mistake Vault (' + vaultN + ")</button></p>" : "") +
       (rows ? "<ul class=\"tc-struggle-list\">" + rows + "</ul>" : "") +
-      '<button type="button" class="ll-btn" data-hw-hear="kidc-reteach.mp3">Hear your tutor</button></section>';
+      '<button type="button" class="ll-btn" data-hw-hear="pc-review-hard.mp3">Hear your tutor</button></section>';
   }
 
   function progressHtml(paths, lessonDone, lessonsFor) {
@@ -771,7 +781,11 @@
       return;
     }
     var hear = e.target && e.target.closest ? e.target.closest("[data-hw-hear]") : null;
-    if (hear) { playClip(hear.getAttribute("data-hw-hear")); return; }
+    if (hear) {
+      var want = hear.getAttribute("data-hw-hear");
+      playClip(want, want === "pc-hw-intro.mp3" ? "kidc-reteach.mp3" : want === "pc-review-hard.mp3" ? "kidc-reteach.mp3" : "");
+      return;
+    }
     var les = e.target && e.target.closest ? e.target.closest("[data-hw-lesson]") : null;
     if (les && window.__llOpenHlLesson) {
       var id = les.getAttribute("data-hw-lesson");

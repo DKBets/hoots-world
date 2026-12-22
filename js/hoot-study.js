@@ -455,7 +455,7 @@
     if (!append) stdStop();
     (files || []).forEach(function (f) {
       if (!f) return;
-      if (/hoot-/i.test(f) || f === "kidc-greet.mp3" || f === "owl-hello.mp3") return;
+      if (/^hoot-/i.test(f) || f === "kidc-greet.mp3" || f === "kidc-praise.mp3" || f === "owl-hello.mp3") return;
       try { (window.__pcVoiceLog = window.__pcVoiceLog || []).push(f); } catch (e) {}
       stdQueue.push(f);
     });
@@ -814,6 +814,7 @@
         var cp = lesson.gen();
         S.checkP = cp; S.checkTries = 0; S.p = cp; S.locked = false;
         box.innerHTML = qHtml(cp) + interactiveInputHtml(cp) + '<p class="hs-fb" aria-live="polite"></p><p class="hs-hint"></p>';
+        stdSay(["pc-check.mp3"]);
         S.answer = function (val) {
           if (S.locked || !S.checkP) return;
           var fb = box.querySelector(".hs-fb"), hint = box.querySelector(".hs-hint");
@@ -998,7 +999,7 @@
     var hear = e.target.closest("[data-hs-hear]");
     if (hear && hear.closest("#ll-obody .hs")) {
       var id = hear.getAttribute("data-lesson-id") || (cur && cur.lesson && cur.lesson.id) || "";
-      if (id) stdSay(["std-" + id + "-learn1.mp3", "std-" + id + "-learn2.mp3", "std-" + id + "-vocab.mp3"]);
+      if (id) stdSay(["pc-teach-" + id + ".mp3", "std-" + id + "-learn1.mp3", "std-" + id + "-learn2.mp3", "std-" + id + "-vocab.mp3"]);
       return;
     }
     var t = e.target.closest("[data-hs],[data-hs-pick],[data-hs-hint]");
