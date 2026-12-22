@@ -94,11 +94,12 @@ window.__HOOT_SELF_COACH__=true;
     gap:7px;
     flex-wrap:wrap;
   }
+  .pill-lbl{ font-size:15px; font-weight:800; margin-left:4px; }
   .hud-pill{
     min-width:64px;
     min-height:64px;
     height:64px;
-    padding:0 14px;
+    padding:0 12px;
     border-radius:999px;
     border:4px solid #fff;
     background:rgba(255,253,247,.96);
@@ -113,7 +114,16 @@ window.__HOOT_SELF_COACH__=true;
     flex:0 0 auto;
   }
   .hud-pill:active{ transform:translateY(3px) scale(.94); }
-  .hud-pill.round{ width:64px; padding:0; border-radius:50%; }
+  .hud-pill.round{ width:auto; min-width:64px; padding:0 10px; border-radius:999px; }
+  #playHomeBtn{
+    min-width:64px; min-height:64px; height:64px;
+    border:4px solid #1b2c47; border-radius:999px;
+    background:linear-gradient(180deg,#7dd3fc,#0284c7);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px;
+    padding:0 12px; cursor:pointer; box-shadow:0 5px 0 #1b2c47;
+  }
+  #instCycleBtn{ min-width:88px; }
+  #hudRowInst{ display:none; }
   .hud-pill.active{
     background:linear-gradient(180deg,#ffe473,#ffc93c);
     box-shadow:0 5px 0 #c98600, 0 0 0 3.5px var(--ink);
@@ -301,6 +311,8 @@ window.__HOOT_SELF_COACH__=true;
     height:clamp(196px, 38vh, 300px);
     align-items:end;
   }
+  #keysRow[data-keys="4"]{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  #keysRow[data-keys="6"]{ grid-template-columns:repeat(6, minmax(0, 1fr)); }
   .pkey{
     position:relative;
     min-width:64px;
@@ -382,6 +394,73 @@ window.__HOOT_SELF_COACH__=true;
     text-shadow:0 3px 0 rgba(255,255,255,.9), 0 6px 10px rgba(0,0,0,.18);
   }
   .confetti{ position:absolute; z-index:28; width:12px; height:16px; border-radius:3px; pointer-events:none; }
+  #tapPlayGate{
+    position:fixed; inset:0; z-index:50;
+    background:rgba(20,50,80,.55);
+    display:flex; align-items:center; justify-content:center; padding:18px;
+  }
+  #tapPlayGate[hidden]{ display:none !important; }
+  #tapPlayBtn{
+    min-width:min(86vw, 360px); min-height:120px;
+    border:6px solid #fff; border-radius:36px;
+    background:linear-gradient(180deg, #ffe473 0%, #ffc93c 100%);
+    color:#1b2c47; font-family:"Fredoka",sans-serif; font-weight:800; font-size:34px;
+    box-shadow:0 10px 0 #c98600, 0 0 36px rgba(255,201,60,.8);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer;
+  }
+  #tapPlayBtn .tap-hoot{ font-size:54px; line-height:1; }
+  #winOverlay{
+    position:fixed; inset:0; z-index:40;
+    background:rgba(20,40,70,.62);
+    display:flex; align-items:center; justify-content:center; padding:18px;
+  }
+  #winOverlay[hidden]{ display:none !important; }
+  .win-card{
+    background:linear-gradient(180deg, #fffef8 0%, #e0f2fe 100%);
+    border:6px solid #1b2c47; border-radius:34px;
+    padding:26px 24px; text-align:center; max-width:430px; width:100%;
+    box-shadow:0 14px 0 #1b2c47;
+  }
+  .win-card h2{ margin:0 0 8px; font-family:"Fredoka",sans-serif; font-size:32px; }
+  .win-card p{ margin:0 0 18px; font-weight:800; font-size:17px; }
+  .win-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .big-play, .home-play{
+    min-height:64px; min-width:140px;
+    border:4px solid #1b2c47; border-radius:999px;
+    background:linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:20px;
+    padding:12px 22px; cursor:pointer; box-shadow:0 6px 0 #1b2c47;
+  }
+  .home-play{ background:linear-gradient(180deg, #7dd3fc 0%, #2563eb 100%); }
+  #stagePick{
+    position:absolute; left:10px; bottom:42%; z-index:12;
+    display:none; flex-direction:column; gap:6px;
+  }
+  body.grownup #stagePick{ display:flex; }
+  #stagePick button{
+    width:64px; height:64px; border-radius:50%; border:3px solid #fff;
+    background:rgba(255,253,247,.94); color:#1b2c47; font-family:"Fredoka",sans-serif;
+    font-weight:800; font-size:20px; cursor:pointer;
+  }
+  #stagePick button.on{ background:#ffc93c; }
+  #challengeBtn{
+    min-height:64px; min-width:64px; border-radius:999px; border:4px solid #fff;
+    background:linear-gradient(180deg,#ffe473,#ffc93c); font-family:"Fredoka",sans-serif;
+    font-weight:800; font-size:16px; padding:0 14px; cursor:pointer;
+  }
+  .pkey.wrong{ animation:keyWiggle .35s ease; }
+  @keyframes keyWiggle{ 0%,100%{transform:translateX(0)} 30%{transform:translateX(-7px)} 70%{transform:translateX(7px)} }
+  @media (max-height:500px){
+    #keysRow{ height:clamp(120px, 42vh, 180px); }
+    #skyScene{ min-height:0; }
+    #hootMusic{ width:72px; }
+    #stagePick{ bottom:auto; top:78px; flex-direction:row; }
+    #soundBtn, #instCycleBtn, #starBank, .pill-lbl{ display:none; }
+    #modeFreeBtn, #modeSongBtn, #challengeBtn{ width:64px; min-width:64px; padding:0; }
+    #playHomeBtn{ min-width:64px; width:64px; padding:0; font-size:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; }
+  }
 
   /* ================= PORTRAIT PHONE RESPONSIVE (390x844: ALL TARGETS >=64px, ZERO OVERLAP) ================= */
   @media (max-width:600px){
@@ -396,8 +475,12 @@ window.__HOOT_SELF_COACH__=true;
     }
     #hudRowTop{
       width:100%;
-      justify-content:space-between;
+      justify-content:center;
+      gap:6px;
     }
+    #hudRowTop .hud-group{ gap:6px; }
+    #soundBtn, #instCycleBtn, #playHomeBtn{ padding:0 8px; }
+    .pill-lbl{ font-size:12px; }
     #hudRowInst{
       width:100%;
       justify-content:center;
@@ -406,11 +489,16 @@ window.__HOOT_SELF_COACH__=true;
       min-width:64px;
       min-height:64px;
       height:64px;
-      padding:0 12px;
-      font-size:26px;
+      padding:0 10px;
+      font-size:22px;
       border-width:3.5px;
     }
-    .hud-pill.round{ width:64px; }
+    .pill-lbl{ font-size:13px; }
+    .hud-pill.round{ width:auto; min-width:64px; }
+    #playHomeBtn{ min-width:64px; min-height:64px; height:64px; padding:0; font-size:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; }
+    #soundBtn, #instCycleBtn, #starBank, .pill-lbl{ display:none; }
+    #modeFreeBtn, #modeSongBtn, #challengeBtn{ width:64px; min-width:64px; padding:0; }
     #starBank{
       min-height:64px;
       height:64px;
@@ -442,6 +530,8 @@ window.__HOOT_SELF_COACH__=true;
     .pkey::before{ width:10px; height:10px; margin-top:7px; }
     .pkey .k-note{ font-size:24px; }
     .pkey .k-emo{ font-size:22px; }
+    #keysRow[data-keys="4"]{ grid-template-columns:repeat(4, minmax(0, 1fr)); grid-template-rows:1fr; height:clamp(148px, 24vh, 190px); }
+    #keysRow[data-keys="6"]{ grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:repeat(2, 1fr); }
     .key-hand{
       top:4px;
       left:auto;
@@ -456,21 +546,30 @@ window.__HOOT_SELF_COACH__=true;
 </head>
 <body>
 <div id="stage">
+  <div id="tapPlayGate">
+    <button id="tapPlayBtn" type="button" aria-label="Tap to Play">
+      <span class="tap-hoot" aria-hidden="true">🦉</span>
+      <span>Tap to Play</span>
+    </button>
+  </div>
   <div id="worldBg" class="backdrop" aria-hidden="true"></div>
 
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group" id="hudRowTop">
       <div class="hud-group">
-        <button class="hud-pill active" id="modeFreeBtn" type="button" aria-label="Free Jam" aria-pressed="true">🌈</button>
-        <button class="hud-pill" id="modeSongBtn" type="button" aria-label="Follow-the-Glow Songs" aria-pressed="false">🎵</button>
-      </div>
-      <div class="hud-group">
-        <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
+        <button class="hud-pill active" id="modeFreeBtn" type="button" aria-label="Free Jam" aria-pressed="true">🌈<span class="pill-lbl">Free</span></button>
+        <button class="hud-pill" id="modeSongBtn" type="button" aria-label="Follow-the-Glow Songs" aria-pressed="false">🎵<span class="pill-lbl">Songs</span></button>
         <div id="starBank" aria-label="Stars collected">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l3 6 6.6.9-4.8 4.6 1.1 6.6L12 17.4l-5.9 3.1 1.1-6.6-4.8-4.6 6.6-.9z" fill="#ffc93c" stroke="#d99400" stroke-width="1.5" stroke-linejoin="round"/></svg>
           <span id="starCount">0</span>
         </div>
+      </div>
+      <div class="hud-group">
+        <button class="hud-pill" id="challengeBtn" type="button" aria-label="Copy Hoot challenge">👆<span class="pill-lbl">Copy</span></button>
+        <button class="hud-pill" id="soundBtn" type="button" aria-label="Sound on or off">🔊<span class="pill-lbl">Sound</span></button>
+        <button class="hud-pill" id="instCycleBtn" type="button" aria-label="Change piano sound">🎹<span class="pill-lbl" id="instCycleLbl">Piano</span></button>
+        <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
       </div>
     </div>
     <div class="hud-group" id="hudRowInst">
@@ -534,6 +633,23 @@ window.__HOOT_SELF_COACH__=true;
   <div id="pianoDeck">
     <div id="keysRow" role="group" aria-label="Rainbow piano keys"></div>
   </div>
+  <div id="stagePick" role="group" aria-label="Grown-up stage">
+    <button type="button" data-stage="1" aria-label="Stage 1">1</button>
+    <button type="button" data-stage="2" aria-label="Stage 2">2</button>
+    <button type="button" data-stage="3" aria-label="Stage 3">3</button>
+    <button type="button" data-stage="4" aria-label="Stage 4">4</button>
+  </div>
+  <div id="winOverlay" hidden>
+    <div class="win-card">
+      <div aria-hidden="true" style="font-size:48px">🎹👏⭐</div>
+      <h2 id="winHeading">Recital time!</h2>
+      <p id="winSummary">Hoot loved your songs. The audience is cheering!</p>
+      <div class="win-btns">
+        <button id="againBtn" class="big-play" type="button">🔁 Play Again</button>
+        <button id="homeBtn" class="home-play" type="button">🏠 Home</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -545,6 +661,22 @@ window.__HOOT_SELF_COACH__=true;
     var sp = new URLSearchParams(window.location.search || "");
     IS_RILEY = sp.get("kid") === "kidb";
   }catch(e){}
+  function readStage(){
+    var q = "";
+    try{ q = new URLSearchParams(location.search).get("stage") || ""; }catch(e){}
+    var n = parseInt(q, 10);
+    if(n >= 1 && n <= 4) return n;
+    if(IS_RILEY) return 1;
+    try{ if(new URLSearchParams(location.search).get("kid") === "kida") return 2; }catch(e2){}
+    return 1;
+  }
+  var stage = readStage();
+  var gameStarted = false;
+  try{ if(/(^|[?&])grownup=1(&|$)/.test(location.search)) document.body.classList.add("grownup"); }catch(e){}
+  var songsFinished = 0;
+  var recitalGoal = stage === 1 ? 2 : (stage === 2 ? 3 : 4);
+  var missCount = 0;
+  var glowTimer = null;
 
   /* 8 Diatonic C-Major Rainbow Keys (graduated toy-xylophone heights!) */
   var KEYS=[
@@ -558,18 +690,33 @@ window.__HOOT_SELF_COACH__=true;
     {n:"C", freq:523.25, col:"#f472b6", hi:"#fbc2df", deep:"#be2d78", emo:"🌸", h:"72%"}
   ];
 
-  /* Age-adaptive song lengths: Riley (age 2) gets extra-forgiving 5-note songs! */
-  var SONGS = IS_RILEY ? [
-    {id:"twinkle", emo:"⭐", notes:[0,0,4,4,5]},
-    {id:"mary",    emo:"🐑", notes:[2,1,0,1,2]},
-    {id:"scale",   emo:"🌈", notes:[0,1,2,3,4]},
-    {id:"jingle",  emo:"🔔", notes:[2,2,2,4,0]}
-  ] : [
-    {id:"twinkle", emo:"⭐", notes:[0,0,4,4,5,5,4]},
-    {id:"mary",    emo:"🐑", notes:[2,1,0,1,2,2,2]},
-    {id:"scale",   emo:"🌈", notes:[0,1,2,3,4,5,6,7]},
-    {id:"jingle",  emo:"🔔", notes:[2,2,2,2,2,2,2,4,0,1,2]}
-  ];
+  function songsForStage(){
+    if(stage <= 1) return [
+      {id:"twinkle", emo:"⭐", notes:[0,0,2]},
+      {id:"mary",    emo:"🐑", notes:[2,1,0]},
+      {id:"scale",   emo:"🌈", notes:[0,1,2]},
+      {id:"jingle",  emo:"🔔", notes:[2,2,3]}
+    ];
+    if(stage === 2) return [
+      {id:"twinkle", emo:"⭐", notes:[0,0,4,4,5]},
+      {id:"mary",    emo:"🐑", notes:[2,1,0,1,2]},
+      {id:"scale",   emo:"🌈", notes:[0,1,2,3,4]},
+      {id:"jingle",  emo:"🔔", notes:[2,2,2,4,0]}
+    ];
+    if(stage === 3) return [
+      {id:"twinkle", emo:"⭐", notes:[0,0,4,4,5,5,4]},
+      {id:"mary",    emo:"🐑", notes:[2,1,0,1,2,2,2]},
+      {id:"scale",   emo:"🌈", notes:[0,1,2,3,4,5,6]},
+      {id:"jingle",  emo:"🔔", notes:[2,2,2,4,0,1,2]}
+    ];
+    return [
+      {id:"twinkle", emo:"⭐", notes:[0,0,4,4,5,5,4,3,3,2,2,1,1,0]},
+      {id:"mary",    emo:"🐑", notes:[2,1,0,1,2,2,2,1,1,1,2,4,4]},
+      {id:"scale",   emo:"🌈", notes:[0,1,2,3,4,5,6,7,6,5,4,3,2,1,0]},
+      {id:"jingle",  emo:"🔔", notes:[2,2,2,2,2,2,2,4,0,1,2,3,3,3]}
+    ];
+  }
+  var SONGS = songsForStage();
 
   var PRAISE=["hoot-great-job","hoot-amazing","hoot-super","hoot-yay-2"];
 
@@ -583,7 +730,7 @@ window.__HOOT_SELF_COACH__=true;
   var idleTimer=null, idleVoiceTimer=null, lastInstGuideAt=0;
 
   function $(id){ return document.getElementById(id); }
-  var stage=$("stage"), keysRow=$("keysRow"), songBar=$("songBar"), songDots=$("songDots"),
+  var stageEl=$("stage"), keysRow=$("keysRow"), songBar=$("songBar"), songDots=$("songDots"),
       hootMusic=$("hootMusic"), starCount=$("starCount"), starBank=$("starBank"),
       modeFreeBtn=$("modeFreeBtn"), modeSongBtn=$("modeSongBtn"), soundBtn=$("soundBtn");
 
@@ -694,7 +841,7 @@ window.__HOOT_SELF_COACH__=true;
       }
     }catch(e){ voiceEl.muted=false; }
   }
-  stage.addEventListener("pointerdown", unlockAudioOnce, { passive:true, capture:true });
+  stageEl.addEventListener("pointerdown", unlockAudioOnce, { passive:true, capture:true });
 
   function clearVoice(stopCurrent){
     voiceQueue.length=0;
@@ -755,7 +902,11 @@ window.__HOOT_SELF_COACH__=true;
 
   /* ================= IDLE HELPER (VISUAL GLOW + GENTLE 9.5s SPOKEN REMINDER) ================= */
   function hideIdleCue(){
-    keyEls.forEach(function(el){ el.classList.remove("idle-glow"); });
+    keyEls.forEach(function(el){
+      el.classList.remove("idle-glow");
+      var h=el.querySelector(".key-hand");
+      if(h && mode==="free") h.remove();
+    });
   }
   function armIdle(){
     hideIdleCue();
@@ -787,14 +938,14 @@ window.__HOOT_SELF_COACH__=true;
   }
 
   function spawnNote(keyEl, col){
-    var sr=stage.getBoundingClientRect(), r=keyEl.getBoundingClientRect();
+    var sr=stageEl.getBoundingClientRect(), r=keyEl.getBoundingClientRect();
     var el=document.createElement("span");
     el.className="note-pop";
     el.textContent=Math.random()<0.5?"♪":"♫";
     el.style.color=col;
     el.style.left=(r.left-sr.left+r.width/2-14)+"px";
     el.style.top=(r.top-sr.top-12)+"px";
-    stage.appendChild(el);
+    stageEl.appendChild(el);
     if(el.animate){
       var dx=(Math.random()-0.5)*56;
       el.animate([
@@ -806,13 +957,13 @@ window.__HOOT_SELF_COACH__=true;
   }
 
   function spawnConfetti(n){
-    var sr=stage.getBoundingClientRect();
+    var sr=stageEl.getBoundingClientRect();
     var cols=["#ff595e","#ffca3a","#57cc62","#1ec8c8","#3a86ff","#9b5de5","#f472b6"];
     for(var i=0;i<(n||34);i++){
       var c=document.createElement("div"); c.className="confetti";
       c.style.background=cols[i%cols.length];
       c.style.left=(sr.width*0.5)+"px"; c.style.top=(sr.height*0.28)+"px";
-      stage.appendChild(c);
+      stageEl.appendChild(c);
       var dx=(Math.random()-0.5)*sr.width*0.86, dy=130+Math.random()*sr.height*0.46, rot=(Math.random()*2-1)*380;
       if(c.animate){
         c.animate([
@@ -825,20 +976,32 @@ window.__HOOT_SELF_COACH__=true;
   }
 
   /* ================= BUILD PIANO KEYS (MULTI-TAP + GLISSANDO) ================= */
-  KEYS.forEach(function(k, i){
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="pkey";
-    b.dataset.idx=i;
-    b.style.height=k.h;
-    b.style.setProperty("--kcol", k.col);
-    b.style.setProperty("--khi", k.hi);
-    b.style.setProperty("--kdeep", k.deep);
-    b.setAttribute("aria-label","Piano key "+k.n);
-    b.innerHTML='<span class="k-emo" aria-hidden="true">'+k.emo+'</span><span class="k-note">'+k.n+'</span>';
-    keysRow.appendChild(b);
-    keyEls.push(b);
-  });
+  function keysForStage(){
+    if(stage <= 1) return 4;
+    if(stage === 2) return 6;
+    return 8;
+  }
+  function buildKeys(){
+    keysRow.innerHTML = "";
+    keyEls = [];
+    var count = keysForStage();
+    keysRow.dataset.keys = String(count);
+    KEYS.slice(0, count).forEach(function(k, i){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="pkey";
+      b.dataset.idx=i;
+      b.style.height=k.h;
+      b.style.setProperty("--kcol", k.col);
+      b.style.setProperty("--khi", k.hi);
+      b.style.setProperty("--kdeep", k.deep);
+      b.setAttribute("aria-label", k.emo + " piano key");
+      b.innerHTML='<span class="k-emo" aria-hidden="true">'+k.emo+'</span>';
+      keysRow.appendChild(b);
+      keyEls.push(b);
+    });
+  }
+  buildKeys();
 
   function lightKey(idx){
     var el=keyEls[idx];
@@ -871,12 +1034,15 @@ window.__HOOT_SELF_COACH__=true;
 
     if(mode==="free"){
       freeNotes++;
-      var milestone = IS_RILEY ? 6 : 10;
+      var milestone = stage === 1 ? 6 : (stage === 2 ? 8 : 10);
       if(freeNotes % milestone === 0){
         addStar(1);
         spawnConfetti(22);
         var fp = PRAISE[praiseIdx % PRAISE.length]; praiseIdx++;
         enqueueVoice(resolveClip(null, fp), true);
+        if(freeNotes >= milestone * 2){
+          later(function(){ showPianoWin("You played a happy jam! Hoot is clapping."); }, 500);
+        }
       }
       return;
     }
@@ -885,15 +1051,17 @@ window.__HOOT_SELF_COACH__=true;
       var song=SONGS[songIdx];
       var expected=song.notes[noteIdx];
       if(idx===expected){
+        missCount=0;
         noteIdx++;
         renderSongCue();
         if(noteIdx>=song.notes.length){
           /* SONG COMPLETE! */
           addStar(1);
+          songsFinished++;
           for(var a=0;a<8;a++) $("arc"+a).classList.add("lit");
           spawnConfetti(42);
           enqueueVoice(resolveClip("hoot-pia-win", "hoot-win-yay"), true);
-          /* Auto-replay the melody joyfully, then cue the next song! */
+          /* Auto-replay the melody joyfully, then cue the next song or recital! */
           busyReplay=true;
           clearSongCues();
           clearTimers();
@@ -907,14 +1075,46 @@ window.__HOOT_SELF_COACH__=true;
             if(dead) return;
             busyReplay=false;
             if(mode==="song"){
+              if(songsFinished >= recitalGoal){
+                showPianoWin("You finished " + songsFinished + " songs. Recital applause!");
+                return;
+              }
               songIdx=(songIdx+1)%SONGS.length;
               selectSong(songIdx);
               armIdle();
             }
           }, 1050 + song.notes.length*270);
         }
+      } else {
+        missCount++;
+        var wrongEl = keyEls[idx];
+        if(wrongEl){
+          wrongEl.classList.remove("wrong"); void wrongEl.offsetWidth; wrongEl.classList.add("wrong");
+        }
+        enqueueVoice(resolveClip(null, "hoot-try-again"), true);
+        if(glowTimer) clearTimeout(glowTimer);
+        glowTimer = setTimeout(function(){
+          if(mode==="song") renderSongCue();
+        }, 650);
       }
     }
+  }
+
+  function showPianoWin(msg){
+    $("winHeading").textContent = mode === "free" ? "Happy jam!" : "Recital time!";
+    $("winSummary").textContent = msg || "Hoot loved your songs. The audience is cheering!";
+    $("winOverlay").hidden = false;
+    spawnConfetti(48);
+    enqueueVoice(resolveClip("hoot-pia-win", "hoot-win-yay"), true);
+  }
+  function goHome(){
+    try{
+      if(window.parent && window.parent !== window){
+        parent.postMessage({ hootGameNav: "homeschooling-app-mockup" }, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
   }
 
   /* Smooth multi-touch + finger-slide glissando across keys! */
@@ -999,7 +1199,7 @@ window.__HOOT_SELF_COACH__=true;
       songBar.classList.remove("show");
       clearSongCues();
     }
-    speakModeGuide(!!isBoot);
+    if(gameStarted) speakModeGuide(!!isBoot);
     armIdle();
   }
 
@@ -1038,7 +1238,7 @@ window.__HOOT_SELF_COACH__=true;
   });
   soundBtn.addEventListener("click",function(){
     soundOn=!soundOn;
-    soundBtn.textContent=soundOn?"🔊":"🔇";
+    soundBtn.innerHTML=soundOn?'🔊<span class="pill-lbl">Sound</span>':'🔇<span class="pill-lbl">Muted</span>';
     if(!soundOn){ clearVoice(true); }
     else { unlockAudioOnce(); audio(); speakModeGuide(false); }
   });
@@ -1069,12 +1269,76 @@ window.__HOOT_SELF_COACH__=true;
   document.addEventListener("visibilitychange", function(){ if(document.hidden) clearVoice(false); });
 
   /* ================= BOOT ================= */
-  var bootMode = /(^|[?&])kid=kida(&|$)/.test(location.search) ? "song" : "free";
-  setMode(bootMode, true);
+  var bootMode = stage >= 3 ? "song" : "free";
+  setMode(bootMode, false);
+  document.querySelectorAll("#stagePick button").forEach(function(b){
+    b.classList.toggle("on", Number(b.getAttribute("data-stage")) === stage);
+    b.addEventListener("click", function(){
+      stage = Number(b.getAttribute("data-stage")) || 1;
+      SONGS = songsForStage();
+      recitalGoal = stage === 1 ? 2 : (stage === 2 ? 3 : 4);
+      songsFinished = 0; songIdx = 0; noteIdx = 0; stars = 0; freeNotes = 0;
+      starCount.textContent = "0";
+      buildKeys();
+      document.querySelectorAll("#stagePick button").forEach(function(x){
+        x.classList.toggle("on", Number(x.getAttribute("data-stage")) === stage);
+      });
+      setMode(stage >= 3 ? "song" : "free", false);
+    });
+  });
+  $("challengeBtn").addEventListener("click", function(){
+    unlockAudioOnce(); hasInteracted=true; audio();
+    setMode("song", false);
+  });
+  $("againBtn").addEventListener("click", function(){
+    $("winOverlay").hidden = true;
+    songsFinished = 0; songIdx = 0; noteIdx = 0; stars = 0; freeNotes = 0; missCount = 0;
+    starCount.textContent = "0";
+    setMode(mode, false);
+  });
+  $("homeBtn").addEventListener("click", goHome);
+  $("playHomeBtn").addEventListener("click", goHome);
+  var INST_ORDER=["piano","bells","harp","meow"];
+  var INST_FACE={piano:"🎹", bells:"🔔", harp:"✨", meow:"🐱"};
+  var INST_NAME={piano:"Piano", bells:"Bells", harp:"Harp", meow:"Meow"};
+  function syncInstCycle(){
+    $("instCycleBtn").innerHTML=INST_FACE[inst]+'<span class="pill-lbl" id="instCycleLbl">'+INST_NAME[inst]+"</span>";
+    $("instCycleBtn").setAttribute("aria-label", INST_NAME[inst]+" sound");
+  }
+  $("instCycleBtn").addEventListener("click", function(){
+    unlockAudioOnce(); hasInteracted=true; audio();
+    var i=INST_ORDER.indexOf(inst);
+    inst=INST_ORDER[(i+1)%INST_ORDER.length];
+    document.querySelectorAll(".inst-btn").forEach(function(x){ x.classList.toggle("active", x.dataset.inst===inst); });
+    syncInstCycle();
+    playNote(4);
+    speakModeGuide(false);
+  });
+  syncInstCycle();
+  function beginPianoPlay(){
+    if(gameStarted) return;
+    gameStarted = true;
+    unlockAudioOnce(); audio();
+    $("tapPlayGate").hidden = true;
+    speakModeGuide(true);
+    armIdle();
+    if(mode==="free" && keyEls[0]){
+      keyEls[0].classList.add("idle-glow");
+      var hand=document.createElement("span");
+      hand.className="key-hand";
+      hand.setAttribute("aria-hidden","true");
+      hand.textContent="👆";
+      keyEls[0].appendChild(hand);
+    }
+  }
+  $("tapPlayBtn").addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    beginPianoPlay();
+  });
 
   window.__pianoGame={
     snapshot:function(){
-      return { mode:mode, inst:inst, songIdx:songIdx, noteIdx:noteIdx, stars:stars, keyCount:keyEls.length, isRiley:IS_RILEY };
+      return { mode:mode, inst:inst, songIdx:songIdx, noteIdx:noteIdx, stars:stars, keyCount:keyEls.length, isRiley:IS_RILEY, stage:stage, songsFinished:songsFinished, recitalGoal:recitalGoal, started:gameStarted, freeNotes:freeNotes };
     }
   };
 })();

@@ -107,7 +107,7 @@
     box-shadow:0 6px 0 var(--outline), 0 10px 24px rgba(0,0,0,.36);
   }
   .zone-btn{
-    min-width:64px; min-height:60px;
+    min-width:64px; min-height:64px;
     border:3px solid transparent; border-radius:999px;
     padding:0 16px;
     font-family:"Fredoka",sans-serif; font-weight:800;
@@ -172,13 +172,26 @@
     display:inline-flex; align-items:center; gap:8px;
   }
   .swim-btn{
-    width:66px; height:66px; min-width:64px; min-height:64px;
-    border-radius:50%;
+    width:68px; height:68px; min-width:64px; min-height:64px;
+    border-radius:22px;
     border:4px solid rgba(255,255,255,.92);
     background:radial-gradient(circle at 34% 26%, rgba(186,230,253,.92), rgba(14,116,144,.86) 72%, rgba(8,47,73,.92));
     color:#fff;
-    font-family:"Fredoka",sans-serif; font-weight:800; font-size:28px; line-height:1;
-    display:grid; place-items:center;
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:22px; line-height:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  }
+  .swim-btn small, #sonarBtn small{
+    font-family:"Fredoka",sans-serif; font-weight:800; font-size:12px; line-height:1; letter-spacing:.01em;
+  }
+  #playHomeBtn{
+    min-width:64px; min-height:64px; height:64px;
+    border:4px solid var(--outline); border-radius:999px;
+    background:linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+    color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:15px;
+    padding:0 12px; cursor:pointer; box-shadow:0 5px 0 var(--outline);
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  }
+  .swim-btn{
     box-shadow:0 6px 0 var(--outline), 0 8px 20px rgba(0,0,0,.35), inset 0 4px 6px rgba(255,255,255,.42);
     cursor:pointer;
     touch-action:none;
@@ -246,13 +259,13 @@
     pointer-events:auto;
     position:relative;
     width:80px; height:80px; min-width:72px; min-height:72px;
-    border-radius:50%;
+    border-radius:24px;
     border:5px solid #fff;
     background:radial-gradient(circle at 34% 26%, #a5f3fc 0%, #06b6d4 54%, #0e7490 100%);
     box-shadow:0 8px 0 var(--outline), 0 0 30px rgba(34,211,238,.82), inset 0 5px 8px rgba(255,255,255,.55);
     cursor:pointer;
-    display:grid; place-items:center;
-    font-size:35px; line-height:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-size:28px; line-height:1; color:#fff;
     transition:transform .14s cubic-bezier(.34,1.8,.5,1), box-shadow .14s;
   }
   #sonarBtn::before{
@@ -311,12 +324,49 @@
   .win-btns{
     display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px;
   }
-  .big-play{
-    min-height:64px;
+  .big-play, .home-play{
+    min-height:64px; min-width:140px;
     border:4px solid var(--outline); border-radius:999px;
     background:linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
     color:#fff; font-family:"Fredoka",sans-serif; font-weight:800; font-size:21px;
-    padding:12px 26px; cursor:pointer; box-shadow:0 6px 0 var(--outline);
+    padding:12px 22px; cursor:pointer; box-shadow:0 6px 0 var(--outline);
+  }
+  .home-play{ background:linear-gradient(180deg, #7dd3fc 0%, #2563eb 100%); }
+  #tapPlayGate{
+    position:fixed; inset:0; z-index:50;
+    background:rgba(5,22,44,.74);
+    display:flex; align-items:center; justify-content:center; padding:18px;
+  }
+  #tapPlayGate[hidden]{ display:none !important; }
+  #tapPlayBtn{
+    min-width:min(86vw, 360px); min-height:120px;
+    border:6px solid #fff; border-radius:36px;
+    background:linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    color:#0b2239; font-family:"Fredoka",sans-serif; font-weight:800; font-size:34px;
+    box-shadow:0 10px 0 #0c2340, 0 0 36px rgba(253,224,71,.8);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer;
+  }
+  #tapPlayBtn .tap-hoot{ font-size:54px; line-height:1; }
+  #stagePick{
+    position:absolute; left:10px; top:50%; transform:translateY(-50%);
+    z-index:12; display:none; flex-direction:column; gap:6px;
+  }
+  body.grownup #stagePick{ display:flex; }
+  #stagePick button{
+    width:64px; height:64px; border-radius:50%; border:3px solid #fff;
+    background:rgba(8,31,56,.88); color:#fde047; font-family:"Fredoka",sans-serif;
+    font-weight:800; font-size:20px; cursor:pointer;
+  }
+  #stagePick button.on{ background:#f59e0b; color:#0b2239; }
+  @media (max-height: 500px){
+    #hud{ flex-wrap:nowrap; padding-top:6px; align-items:center; }
+    #starPill, #doneBtn, #zonePill{ display:none; }
+    #playHomeBtn{ font-size:0; width:64px; min-width:64px; padding:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; line-height:1; }
+    #targetPill{ height:68px; min-height:68px; min-width:124px; }
+    .target-orb{ width:48px; height:48px; font-size:32px; }
+    #stagePick{ top:auto; bottom:86px; transform:none; flex-direction:row; }
   }
 
   /* Responsive Phone Portrait (iPhone 390x844) — zero overflow, all buttons >= 64px */
@@ -329,7 +379,7 @@
     .hud-center{ order:2; display:contents; }
     #targetPill{
       order:2; pointer-events:auto;
-      min-height:64px; min-width:116px;
+      height:68px; min-height:68px; min-width:116px;
       padding:4px 10px 4px 6px; gap:7px;
       margin:0 auto;
     }
@@ -341,24 +391,32 @@
       margin:2px auto 0 auto;
     }
     #hootBtn{ width:64px; height:64px; flex:0 0 64px; }
-    #starPill{ min-height:64px; min-width:66px; padding:0 10px; font-size:19px; gap:4px; }
-    #doneBtn{ min-width:64px; min-height:64px; padding:0 12px; font-size:19px; }
-    #doneBtn .done-lbl{ display:none; }
-    .zone-btn{ min-height:60px; padding:0 15px; font-size:16px; }
+    #starPill, #doneBtn, #zonePill{ display:none; }
+    #playHomeBtn{ font-size:0; min-width:64px; width:64px; padding:0; }
+    #playHomeBtn::after{ content:"🏠"; font-size:28px; line-height:1; }
+    #doneBtn .done-lbl{ display:inline; }
+    .zone-btn{ min-height:64px; padding:0 12px; font-size:15px; }
 
     #bottomHud{ padding:0 10px; gap:6px; bottom:max(10px, env(safe-area-inset-bottom)); }
     #swimPad{ gap:6px; }
-    .swim-btn{ width:64px; height:64px; font-size:25px; }
+    .swim-btn{ width:64px; height:64px; font-size:20px; }
+    #playHomeBtn{ min-width:64px; width:64px; padding:0; font-size:0; }
     #pearlBar{ gap:5px; padding:7px 9px; }
     .pearl-slot{ width:24px; height:24px; border-width:2.5px; }
     #chestBadge{ width:30px; height:30px; }
     #chestBadge svg{ width:19px; height:19px; }
-    #sonarBtn{ width:72px; height:72px; min-width:72px; min-height:72px; font-size:31px; }
+    #sonarBtn{ width:72px; height:72px; min-width:72px; min-height:72px; font-size:24px; }
   }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="tapPlayGate">
+    <button id="tapPlayBtn" type="button" aria-label="Tap to Play">
+      <span class="tap-hoot" aria-hidden="true">🦉</span>
+      <span>Tap to Play</span>
+    </button>
+  </div>
   <canvas id="gameCanvas" aria-label="Captain Hoot's Submarine Letter Voyage"></canvas>
 
   <!-- Top HUD -->
@@ -388,6 +446,7 @@
           <path d="M90 88 Q100 84 110 88 Q106 102 100 104 Q94 102 90 88 Z" fill="#ff9f1c" stroke="#e07f00" stroke-width="1.5"/>
         </svg>
       </button>
+      <button id="playHomeBtn" type="button" aria-label="Home">🏠 Home</button>
     </div>
 
     <div class="hud-center">
@@ -411,8 +470,8 @@
   <!-- Bottom HUD -->
   <div id="bottomHud">
     <div id="swimPad" role="group" aria-label="Swim Up or Down">
-      <button id="swimUpBtn" class="swim-btn" type="button" aria-label="Swim Up">▲</button>
-      <button id="swimDownBtn" class="swim-btn" type="button" aria-label="Swim Down">▼</button>
+      <button id="swimUpBtn" class="swim-btn" type="button" aria-label="Swim Up"><span aria-hidden="true">▲</span><small>Up</small></button>
+      <button id="swimDownBtn" class="swim-btn" type="button" aria-label="Swim Down"><span aria-hidden="true">▼</span><small>Down</small></button>
     </div>
 
     <div id="pearlBar" aria-label="Letters toward sunken treasure chest">
@@ -429,7 +488,7 @@
       </span>
     </div>
 
-    <button id="sonarBtn" type="button" aria-label="Sonar Ping">📡</button>
+    <button id="sonarBtn" type="button" aria-label="Sonar Ping"><span aria-hidden="true">📡</span><small>Ping</small></button>
   </div>
 
   <!-- Celebratory Win Overlay -->
@@ -443,9 +502,16 @@
         <span class="win-stat">💎 <span id="winChests">0</span></span>
       </div>
       <div class="win-btns">
-        <button id="againBtn" class="big-play" type="button">↻ Keep Exploring</button>
+        <button id="againBtn" class="big-play" type="button">🔁 Play Again</button>
+        <button id="homeBtn" class="home-play" type="button">🏠 Home</button>
       </div>
     </div>
+  </div>
+  <div id="stagePick" role="group" aria-label="Grown-up stage">
+    <button type="button" data-stage="1" aria-label="Stage 1">1</button>
+    <button type="button" data-stage="2" aria-label="Stage 2">2</button>
+    <button type="button" data-stage="3" aria-label="Stage 3">3</button>
+    <button type="button" data-stage="4" aria-label="Stage 4">4</button>
   </div>
 </div>
 
@@ -511,8 +577,12 @@
     return c;
   }
 
+  var lastTargetCallAt = 0;
   function speakTargetCallout(letter, isBoot){
     if(!letter) return;
+    var now = Date.now();
+    if(!isBoot && now - lastTargetCallAt < 7000) return;
+    lastTargetCallAt = now;
     var clipId = "call-letter-" + letter.toLowerCase();
     var src = VBASE + clipId + ".mp3";
     targetPill.classList.remove("pop");
@@ -710,8 +780,27 @@
      5. KID PROFILE & LETTER DECK (Riley kidb: A-J first; Zane kida: A-Z)
      ========================================================================= */
   var isKidB = /(^|[?&])kid=kidb(&|$)/.test(location.search);
+  function readStage(){
+    var q = "";
+    try{ q = new URLSearchParams(location.search).get("stage") || ""; }catch(e){}
+    var n = parseInt(q, 10);
+    if(n >= 1 && n <= 4) return n;
+    if(isKidB) return 1;
+    if(/(^|[?&])kid=kida(&|$)/.test(location.search)) return 2;
+    return 1;
+  }
+  var stage = readStage();
+  var gameStarted = false;
+  try{ if(/(^|[?&])grownup=1(&|$)/.test(location.search)) document.body.classList.add("grownup"); }catch(e){}
+  var roundGoal = stage === 1 ? 4 : (stage === 2 ? 6 : (stage === 3 ? 8 : 10));
   var EARLY_LETTERS = "ABCDEFGHIJ".split("");
   var ALL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  function letterPool(){
+    if(stage <= 1) return "ABC".split("");
+    if(stage === 2) return EARLY_LETTERS;
+    if(stage === 3) return "ABCDEFGHIJKLMNOP".split("");
+    return ALL_LETTERS;
+  }
 
   function shuffleArr(arr){
     var out = arr.slice();
@@ -726,17 +815,8 @@
   var deckPhase = 0;
 
   function refillDeck(){
-    if(isKidB && deckPhase === 0){
-      letterDeck = shuffleArr(EARLY_LETTERS);
-      deckPhase = 1;
-    } else if(isKidB){
-      /* Riley loops friendly A-J with gentle occasional K-Z variety on later decks */
-      letterDeck = shuffleArr(deckPhase % 2 === 1 ? EARLY_LETTERS : ALL_LETTERS);
-      deckPhase++;
-    } else {
-      letterDeck = shuffleArr(ALL_LETTERS);
-      deckPhase++;
-    }
+    letterDeck = shuffleArr(letterPool());
+    deckPhase++;
   }
 
   function popNextTargetLetter(avoid){
@@ -750,7 +830,7 @@
   }
 
   function randomDistractorLetter(target){
-    var pool = (isKidB && deckPhase <= 1) ? EARLY_LETTERS : ALL_LETTERS;
+    var pool = letterPool();
     var tries = 0, ch = "B";
     while(tries < 12){
       ch = pool[Math.floor(Math.random() * pool.length)];
@@ -911,14 +991,17 @@
 
   function getBubbleRadius(){
     /* Guaranteed >= 76px diameter (r >= 38px) on every screen size! */
-    return Math.max(40, Math.min(48, Math.round(Math.min(W, H) * 0.068)));
+    var base = Math.max(40, Math.min(52, Math.round(Math.min(W, H) * 0.072)));
+    if(stage === 1) return Math.max(46, base + 6);
+    return base;
   }
 
   function pickBubbleLaneY(avoidY){
     var b = getPlayBounds();
     var r = getBubbleRadius();
-    var top = b.minY + r + 14;
-    var bot = Math.max(top + 60, b.maxY - r - 24);
+    var ampPad = stage === 1 ? 10 : 22;
+    var top = b.minY + r + ampPad;
+    var bot = Math.max(top + 60, b.maxY - r - ampPad);
     var lanes = 4;
     var bestY = top + (bot - top) * 0.5;
     var bestDist = -1;
@@ -966,7 +1049,7 @@
     else bubblesSinceTarget++;
 
     var r = getBubbleRadius();
-    var x = (xOverride != null) ? xOverride : (W + r + 32 + Math.random() * 44);
+    var x = (xOverride != null) ? Math.min(xOverride, W - r - 10) : (W - r - 12);
     var y = pickBubbleLaneY();
     var missBoost = isTgt ? Math.min(0.20, state.missesForTarget * 0.08) : 0;
 
@@ -979,7 +1062,7 @@
       baseY: y,
       r: r,
       phase: Math.random() * 6.28,
-      amp: 12 + Math.random() * 10,
+      amp: stage === 1 ? 6 : (10 + Math.random() * 8),
       speedMul: isTgt ? Math.max(0.46, 0.56 - state.missesForTarget * 0.04) : (0.76 + Math.random() * 0.12),
       sonarGlow: 0,
       wiggleT: 0,
@@ -996,8 +1079,8 @@
     var r = getBubbleRadius();
     /* Give Hoot ~1.8s to finish calling the opening letter BEFORE the target bubble glides into view! */
     targetDelayT = 1.65;
-    spawnLetterBubble(false, W + r + 110);
-    spawnLetterBubble(false, W + r + Math.max(290, W * 0.36));
+    spawnLetterBubble(false, W - r - 18);
+    spawnLetterBubble(false, Math.max(r + 24, W - r - Math.max(220, W * 0.28)));
   }
 
   function seedCreatures(){
@@ -1015,7 +1098,7 @@
         col: def.col,
         glow: def.glow,
         size: def.size,
-        x: W * (0.42 + i * 0.28) + Math.random() * 80,
+        x: Math.min(W - 70, Math.max(70, W * (0.28 + (i % 3) * 0.22))),
         y: y,
         baseY: y,
         speedMul: 0.42 + (i % 3) * 0.14,
@@ -1132,14 +1215,16 @@
   }
 
   function collectLetterBubble(lb, index){
+    if(state.won) return;
     var bx = lb.x, by = lb.y;
     var ch = lb.letter;
 
     if(lb.isTarget){
       /* CORRECT TARGET LETTER! */
+      if(state.lettersCollected >= roundGoal) return;
       if(index >= 0) letterBubbles.splice(index, 1);
       state.lettersCollected++;
-      state.stars++;
+      state.stars = state.lettersCollected;
       state.missesForTarget = 0;
       sub.bounce = 1;
       sub.cheerT = 1.4;
@@ -1178,9 +1263,15 @@
 
       /* Immediate praise on EVERY right letter -> right into calling the next letter (priority so nothing cancels it!) */
       var nextClip = "call-letter-" + state.targetLetter.toLowerCase();
-      playVoiceSeq([nextPraise(), nextClip], null, true);
+      var praiseSeq = [nextPraise()];
+      if(stage >= 3) praiseSeq.push("name-letter-" + ch.toLowerCase());
+      praiseSeq.push(nextClip);
+      playVoiceSeq(praiseSeq, null, true);
 
       syncHud();
+      if(state.lettersCollected >= roundGoal){
+        setTimeout(function(){ if(!state.won) showSubWin(); }, 700);
+      }
     } else {
       /* OTHER LETTER: Friendly gentle bubble pop + soft wiggle + speaks letter name (zero fail state!) */
       if(lb.cooldown > 0) return;
@@ -1190,10 +1281,59 @@
       sfxSoftChime();
       spawnBubbleBurst(bx, by, 10, false);
       spawnSparkles(bx, by, 7, "#bae6fd");
-      playVoiceSeq(["name-letter-" + ch.toLowerCase()]);
-      /* Softly pop & float away non-target bubble */
-      if(index >= 0) letterBubbles.splice(index, 1);
+      playVoiceSeq(["hoot-try-again", "call-letter-" + state.targetLetter.toLowerCase()]);
+      letterBubbles.forEach(function(ob){
+        if(ob.isTarget) ob.sonarGlow = 1.6;
+      });
+      setTimeout(function(){
+        letterBubbles.forEach(function(ob){ if(ob.isTarget) ob.sonarGlow = 2.2; });
+      }, 700);
     }
+  }
+
+  function showSubWin(){
+    state.won = true;
+    var stats = document.querySelector("#winOverlay .win-stats");
+    var bits = [];
+    if(state.lettersCollected > 0) bits.push('<span class="win-stat">🔤 <span id="winLetters">' + state.lettersCollected + "</span></span>");
+    if(state.stars > 0) bits.push('<span class="win-stat">⭐ <span id="winStars">' + state.stars + "</span></span>");
+    if(state.chestsOpened > 0) bits.push('<span class="win-stat">💎 <span id="winChests">' + state.chestsOpened + "</span></span>");
+    if(stats) stats.innerHTML = bits.join("");
+    document.getElementById("winHeading").textContent = state.lettersCollected > 0
+      ? "You found " + state.lettersCollected + " letters!"
+      : "Hoot loved this ocean trip!";
+    winOverlay.hidden = false;
+    sfxTreasureFanfare();
+    playVoiceSeq(["hoot-win-star"]);
+  }
+
+  function resetSubRound(){
+    state.lettersCollected = 0;
+    state.pearlCycle = 0;
+    state.chestsOpened = 0;
+    state.stars = 0;
+    state.sonarPings = 0;
+    state.missesForTarget = 0;
+    state.won = false;
+    chest.active = false; chest.opened = false; chest.departing = false;
+    letterDeck = []; deckPhase = 0;
+    refillDeck();
+    state.targetLetter = popNextTargetLetter(null);
+    seedCreatures();
+    seedInitialBubbles();
+    syncHud();
+  }
+
+  document.getElementById("playHomeBtn").addEventListener("click", goHome);
+
+  function goHome(){
+    try{
+      if(window.parent && window.parent !== window){
+        parent.postMessage({ hootGameNav: "homeschooling-app-mockup" }, "*");
+        return;
+      }
+    }catch(e){}
+    location.href = "index.html";
   }
 
   function interactCreature(cr){
@@ -1287,10 +1427,15 @@
         lettersCollected: state.lettersCollected,
         chestsOpened: state.chestsOpened,
         stars: state.stars,
-        sonarPings: state.sonarPings
+        sonarPings: state.sonarPings,
+        stage: stage,
+        roundGoal: roundGoal,
+        bubbles: letterBubbles.map(function(lb){ return { letter: lb.letter, x: Math.round(lb.x), y: Math.round(lb.y), r: lb.r, isTarget: lb.isTarget }; }),
+        creatures: creatures.map(function(cr){ return { kind: cr.kind, x: Math.round(cr.x), y: Math.round(cr.y), size: cr.size }; })
       };
     },
     collectTargetForTest: function(){
+      if(state.won) return window.__subGame.snapshot();
       var idx = -1;
       for(var i = 0; i < letterBubbles.length; i++){
         if(letterBubbles[i].isTarget){ idx = i; break; }
@@ -1327,7 +1472,7 @@
     if(pendingBootLetter){
       var l = pendingBootLetter;
       pendingBootLetter = null;
-      speakTargetCallout(l, false);
+      speakTargetCallout(l, true);
     }
   }
 
@@ -1456,20 +1601,29 @@
 
   doneBtn.addEventListener("click", function(){
     unlockPendingAudio();
-    state.won = true;
-    document.getElementById("winStars").textContent = String(state.stars);
-    document.getElementById("winLetters").textContent = String(state.lettersCollected);
-    document.getElementById("winChests").textContent = String(state.chestsOpened);
-    winOverlay.hidden = false;
-    sfxTreasureFanfare();
-    playVoiceSeq(["hoot-win-star"]);
+    showSubWin();
   });
 
   againBtn.addEventListener("click", function(){
     unlockPendingAudio();
-    state.won = false;
     winOverlay.hidden = true;
+    resetSubRound();
     speakTargetCallout(state.targetLetter, false);
+  });
+  document.getElementById("homeBtn").addEventListener("click", goHome);
+  document.querySelectorAll("#stagePick button").forEach(function(b){
+    b.addEventListener("click", function(){
+      stage = Number(b.getAttribute("data-stage")) || 1;
+      roundGoal = stage === 1 ? 4 : (stage === 2 ? 6 : (stage === 3 ? 8 : 10));
+      document.querySelectorAll("#stagePick button").forEach(function(x){
+        x.classList.toggle("on", Number(x.getAttribute("data-stage")) === stage);
+      });
+      resetSubRound();
+      if(gameStarted) speakTargetCallout(state.targetLetter, false);
+    });
+  });
+  document.querySelectorAll("#stagePick button").forEach(function(x){
+    x.classList.toggle("on", Number(x.getAttribute("data-stage")) === stage);
   });
 
   window.addEventListener("keydown", function(e){
@@ -2124,8 +2278,9 @@
   function drawCreatures(){
     var baseScale = Math.max(0.68, Math.min(1.02, Math.min(W, H) / 740));
     creatures.forEach(function(cr){
-      if(cr.x < -120 || cr.x > W + 120) return;
       var s = baseScale * cr.size;
+      var pad = 58 * s;
+      if(cr.x < pad || cr.x > W - pad) return;
       var flipRot = cr.flipT > 0 ? (1 - cr.flipT) * Math.PI * 2 : 0;
       var flipJump = cr.flipT > 0 ? Math.sin(cr.flipT * Math.PI) * 24 : 0;
       var waveScale = cr.waveT > 0 ? 1 + Math.sin(cr.waveT * 14) * 0.08 : 1;
@@ -2603,7 +2758,7 @@
     if(targetDelayT > 0){
       targetDelayT -= dt;
       if(targetDelayT <= 0 && !hasActiveTargetBubble()){
-        spawnLetterBubble(true, W + getBubbleRadius() + 48);
+        spawnLetterBubble(true, W - getBubbleRadius() - 12);
       }
     }
 
@@ -2615,8 +2770,10 @@
       /* Gently slow target bubbles in the center play zone so toddlers never feel rushed */
       var zoneSlow = (lb.isTarget && lb.x > W * 0.22 && lb.x < W * 0.78) ? 0.78 : 1;
       lb.x -= voyageSpeed * lb.speedMul * zoneSlow * dt;
-      lb.baseY = Math.max(b.minY + lb.r + 10, Math.min(b.maxY - lb.r - 18, lb.baseY));
+      var yPad = lb.r + lb.amp + 8;
+      lb.baseY = Math.max(b.minY + yPad, Math.min(b.maxY - yPad, lb.baseY));
       lb.y = lb.baseY + Math.sin(tAcc * 2.2 + lb.phase) * lb.amp;
+      lb.y = Math.max(lb.r + 4, Math.min(H - lb.r - 4, lb.y));
       if(lb.sonarGlow > 0) lb.sonarGlow = Math.max(0, lb.sonarGlow - dt);
       if(lb.wiggleT > 0) lb.wiggleT = Math.max(0, lb.wiggleT - dt * 2.2);
       if(lb.cooldown > 0) lb.cooldown = Math.max(0, lb.cooldown - dt);
@@ -2633,7 +2790,7 @@
       }
 
       /* Off-left cleanup */
-      if(lb.x < -lb.r - 40){
+      if(lb.x < lb.r + 8){
         if(lb.isTarget){
           state.missesForTarget = Math.min(3, state.missesForTarget + 1);
           targetDelayT = 0.9;
@@ -2692,10 +2849,12 @@
     /* Update Swimming Sea Friends gliding right-to-left */
     creatures.forEach(function(cr){
       cr.x -= voyageSpeed * cr.speedMul * dt;
-      if(cr.x < -120){
-        cr.x = W + 110 + Math.random() * Math.max(220, W * 0.45);
+      var creaturePad = 62 * Math.max(0.68, Math.min(1.02, Math.min(W, H) / 740)) * cr.size;
+      if(cr.x < creaturePad){
+        cr.x = W - creaturePad;
         cr.baseY = b.minY + 34 + Math.random() * Math.max(100, b.maxY - b.minY - 76);
       }
+      cr.x = Math.max(creaturePad, Math.min(W - creaturePad, cr.x));
       cr.baseY = Math.max(b.minY + 28, Math.min(b.maxY - 38, cr.baseY));
       cr.y = cr.baseY + Math.sin(tAcc * 1.8 + cr.phase) * cr.amp;
       if(cr.flipT > 0) cr.flipT = Math.max(0, cr.flipT - dt * 1.25);
@@ -2944,8 +3103,20 @@
   seedCreatures();
   seedInitialBubbles();
   syncHud();
-  speakTargetCallout(state.targetLetter, true);
   requestAnimationFrame(render);
+
+  function beginSubPlay(){
+    if(gameStarted) return;
+    gameStarted = true;
+    unlockPendingAudio();
+    var gate = document.getElementById("tapPlayGate");
+    if(gate) gate.hidden = true;
+    speakTargetCallout(state.targetLetter, true);
+  }
+  document.getElementById("tapPlayBtn").addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    beginSubPlay();
+  });
 })();
 </script>
 <link rel="stylesheet" href="js/hoot-game-tail.css?v=llprev3e159">
