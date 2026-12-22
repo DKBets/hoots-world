@@ -123,6 +123,7 @@
     flex:0 0 auto;
   }
   .hud-pill.round{ width:64px; padding:0; border-radius:50%; }
+  .hud-pill.mode-pic{ width:64px; padding:0; font-size:32px; }
   .hud-pill:active{ transform:translateY(3px) scale(.94); }
   .hud-pill.active{
     background:linear-gradient(180deg,#ffe473,#ffc93c);
@@ -512,11 +513,10 @@
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group">
-      <button class="hud-pill active" id="modeTreasureBtn" type="button" aria-label="Hidden Treasures" aria-pressed="true">🦋<span class="hud-lab">Find</span></button>
-      <button class="hud-pill" id="modeEasyBtn" type="button" aria-label="Big Easy Hunt" aria-pressed="false">⭐<span class="hud-lab">Easy</span></button>
-      <button class="hud-pill" id="modePeekBtn" type="button" aria-label="Peekaboo Forest" aria-pressed="false">👀<span class="hud-lab">Peek</span></button>
-      <button class="hud-pill" id="modeNightBtn" type="button" aria-label="Night Flashlight" aria-pressed="false">🔦<span class="hud-lab">Night</span></button>
-      <button class="hud-pill" id="modeToyBtn" type="button" aria-label="Surprise Toybox" aria-pressed="false">🎁<span class="hud-lab">Toybox</span></button>
+      <button class="hud-pill mode-pic active" id="modeTreasureBtn" type="button" aria-label="Hidden Treasures" aria-pressed="true">🦋</button>
+      <button class="hud-pill mode-pic" id="modePeekBtn" type="button" aria-label="Peekaboo Forest" aria-pressed="false">🐰</button>
+      <button class="hud-pill mode-pic" id="modeNightBtn" type="button" aria-label="Night Flashlight" aria-pressed="false">🔦</button>
+      <button class="hud-pill mode-pic" id="modeToyBtn" type="button" aria-label="Surprise Toybox" aria-pressed="false">🎁</button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
       <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="hud-lab">Home</span></button>
     </div>
@@ -678,7 +678,7 @@
   var starBank = document.getElementById("starBank");
   var hootDetective = document.getElementById("hootDetective");
   var modeTreasureBtn = document.getElementById("modeTreasureBtn");
-  var modeEasyBtn = document.getElementById("modeEasyBtn");
+  var modeEasyBtn = null;
   var soundBtn = document.getElementById("soundBtn");
   var winOverlay = document.getElementById("winOverlay");
   var winIcons = document.getElementById("winIcons");
@@ -1143,13 +1143,6 @@
     setPlayMode("find");
     if(started) startRound(false);
   });
-  modeEasyBtn.addEventListener("click", function(){
-    unlockAudioOnce();
-    playMode = "find";
-    difficulty = "easy";
-    setPlayMode("find");
-    if(started) startRound(false);
-  });
   soundBtn.addEventListener("click", function(){
     muted = !muted;
     soundBtn.textContent = muted ? "🔇" : "🔊";
@@ -1290,12 +1283,10 @@
     return a;
   }
   function syncModeButtons(){
-    var map = { find: modeTreasureBtn, easy: modeEasyBtn, peek: document.getElementById("modePeekBtn"), night: document.getElementById("modeNightBtn"), surprise: document.getElementById("modeToyBtn") };
+    var map = { find: modeTreasureBtn, peek: document.getElementById("modePeekBtn"), night: document.getElementById("modeNightBtn"), surprise: document.getElementById("modeToyBtn") };
     Object.keys(map).forEach(function(k){
       if(!map[k]) return;
-      var on = (k === "find" && playMode === "find" && difficulty !== "easy") || (k === "easy" && playMode === "find" && difficulty === "easy") || k === playMode;
-      if(k === "find") on = playMode === "find" && difficulty !== "easy";
-      if(k === "easy") on = playMode === "find" && difficulty === "easy";
+      var on = (k === "find") ? playMode === "find" : k === playMode;
       map[k].classList.toggle("active", on);
       map[k].setAttribute("aria-pressed", String(on));
     });
@@ -1396,7 +1387,11 @@
       }, STAGE === 1 ? 900 : 1200);
     }
   }
+  var peekWon = false;
   function showPeekWin(){
+    if(peekWon) return;
+    peekWon = true;
+    peekLock = true;
     showerConfetti();
     winIcons.innerHTML = peekFound.map(function(f){ return f.svg; }).join("");
     var peekMsg = document.getElementById("winMessage");
@@ -1408,7 +1403,7 @@
     sayClips([resolveClip("hoot-peek-win", "hoot-win-yay")], true);
   }
   function onPeekTap(btn, pr){
-    if(peekLock || winOverlay.hidden === false) return;
+    if(peekLock || peekWon || winOverlay.hidden === false) return;
     unlockAudioOnce();
     playTone(420, 0.1);
     var hider = peekMap[pr.id];
@@ -1423,6 +1418,7 @@
       sayClips([hasHootClip("hoot-peek-" + hider.id) ? ("hoot-peek-" + hider.id + ".mp3") : ("word-" + hider.id + ".mp3")], true);
       setTimeout(function(){ btn.classList.remove("revealed"); }, 1400);
       if(peekFound.length >= Math.min(peekGoal, peekProps.length)){
+        peekLock = true;
         var winTok = peekTok;
         setTimeout(function(){ if(winTok === peekTok) showPeekWin(); }, 800);
       }
@@ -1463,6 +1459,8 @@
   function startPeekSession(isFirst){
     applyPeekStage();
     peekFound = [];
+    peekWon = false;
+    peekLock = false;
     peekQueue = shufflePeek(FRIENDS).slice(0, peekGoal);
     stars = 0;
     starCountEl.textContent = "0";

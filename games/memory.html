@@ -408,7 +408,7 @@ window.__HOOT_SELF_COACH__=true;
   #winOverlay{
     position:absolute;
     inset:0;
-    z-index:25;
+    z-index:40;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -428,8 +428,9 @@ window.__HOOT_SELF_COACH__=true;
     animation:winPop .45s cubic-bezier(.34,1.6,.5,1);
   }
   @keyframes winPop{ from{transform:scale(.6) translateY(28px); opacity:0} to{transform:scale(1) translateY(0); opacity:1} }
-  #winStars{ font-size:40px; letter-spacing:6px; color:#d2ebd0; }
-  #winStars .lit{ color:var(--sun); text-shadow:0 3px 0 #d99400; }
+  #winStars{ font-size:40px; letter-spacing:6px; color:#ffc93c; }
+  #winStars .lit{ color:#ffc93c; text-shadow:0 3px 0 #d99400; }
+  #winMessage{ position:relative; z-index:2; }
   #winRow{
     display:flex;
     justify-content:center;
@@ -502,7 +503,7 @@ window.__HOOT_SELF_COACH__=true;
   .stage-btn.on{ background:linear-gradient(180deg,#ffe473,#ffc93c); }
   .card.hint-glow{ filter:drop-shadow(0 0 12px #ffd43b); }
 
-  .confetti{ position:absolute; z-index:28; width:12px; height:16px; border-radius:3px; pointer-events:none; }
+  .confetti{ position:absolute; z-index:8; width:12px; height:16px; border-radius:3px; pointer-events:none; }
 
   /* ================= RESPONSIVE PORTRAIT & LANDSCAPE ================= */
   @media (orientation:landscape) and (min-width:740px){
@@ -570,9 +571,6 @@ window.__HOOT_SELF_COACH__=true;
   <!-- Top HUD -->
   <div id="hud">
     <div class="hud-group">
-      <button class="hud-pill size-btn" type="button" data-pairs="2" aria-label="Easy 4 Cards">🍀<span class="hud-lab">4 Cards</span></button>
-      <button class="hud-pill size-btn active" type="button" data-pairs="3" aria-label="Medium 6 Cards">🌼<span class="hud-lab">6 Cards</span></button>
-      <button class="hud-pill size-btn" type="button" data-pairs="6" aria-label="Big 12 Cards">🌻<span class="hud-lab">12 Cards</span></button>
       <button class="hud-pill round" id="hintBtn" type="button" aria-label="Firefly Peek Hint">✨</button>
       <button class="hud-pill round" id="soundBtn" type="button" aria-label="Toggle Sound">🔊</button>
       <button class="hud-pill" id="playHomeBtn" type="button" aria-label="Home">🏠<span class="hud-lab">Home</span></button>
@@ -911,7 +909,7 @@ window.__HOOT_SELF_COACH__=true;
       var c=document.createElement("div");
       c.className="confetti";
       c.style.background=cols[i%cols.length];
-      c.style.left=(sr.width*0.5)+"px"; c.style.top=(sr.height*0.32)+"px";
+      c.style.left=(Math.random() < 0.5 ? sr.width*0.08 : sr.width*0.92)+"px"; c.style.top=(sr.height*0.18)+"px";
       stage.appendChild(c);
       var dx=(Math.random()-0.5)*sr.width*0.86, dy=130+Math.random()*sr.height*0.46, rot=(Math.random()*2-1)*380;
       if(c.animate){
@@ -1120,13 +1118,17 @@ window.__HOOT_SELF_COACH__=true;
     roundAnimals.forEach(function(an){
       var s=document.createElement("span");
       s.className="win-chip";
-      s.textContent=an.emo || an.letter || an.n;
+      if(matchMode==="count") s.textContent = String(an.n);
+      else s.textContent=an.letter || an.emo || an.n;
       winRow.appendChild(s);
     });
-    var st=winStars.children;
-    for(var i=0;i<st.length;i++){
-      st[i].classList.remove("lit");
-      (function(el,ms){ setTimeout(function(){ el.classList.add("lit"); }, ms); })(st[i], 180+i*180);
+    winStars.innerHTML = "";
+    var earned = Math.max(1, stars || matchedCount || pairGoal);
+    for(var i=0;i<earned;i++){
+      var starEl = document.createElement("span");
+      starEl.className = "lit";
+      starEl.textContent = "★";
+      winStars.appendChild(starEl);
     }
     levelUpBtn.hidden = true;
     levelUpBtn.style.display = "none";

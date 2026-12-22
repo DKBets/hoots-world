@@ -696,9 +696,17 @@ window.__HOOT_SELF_COACH__=true;
     pumpVoice();
   });
 
+  var lastVoiceClip = "";
+  var lastVoiceAt = 0;
   function enqueueVoice(clip, interrupt){
     if(dead || !soundOn || !clip) return;
     if(clip.indexOf(".mp3") < 0) clip = clip + ".mp3";
+    var now = Date.now();
+    if(clip === lastVoiceClip && now - lastVoiceAt < 1800) return;
+    lastVoiceClip = clip;
+    lastVoiceAt = now;
+    if(interrupt && !voicePlaying) clearVoice(true);
+    else if(interrupt && voicePlaying) interrupt = false;
     if(interrupt) clearVoice(true);
     voiceQueue.push(clip);
     pumpVoice();
@@ -781,7 +789,7 @@ window.__HOOT_SELF_COACH__=true;
         filt.frequency.value = idx === 0 ? 2200 : 1550;
         filt.Q.value = 1.6;
         var g = c.createGain();
-        g.gain.setValueAtTime(idx === 0 ? 0.34 : 0.24, t + off);
+        g.gain.setValueAtTime(idx === 0 ? 0.055 : 0.04, t + off);
         g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.045);
         src.connect(filt); filt.connect(g); g.connect(c.destination);
         src.start(t + off);
@@ -792,7 +800,7 @@ window.__HOOT_SELF_COACH__=true;
         var g = c.createGain();
         o.type = "triangle";
         o.frequency.setValueAtTime(freq, t + 0.09 + i * 0.045);
-        g.gain.setValueAtTime(0.11, t + 0.09 + i * 0.045);
+        g.gain.setValueAtTime(0.035, t + 0.09 + i * 0.045);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.36 + i * 0.045);
         o.connect(g); g.connect(c.destination);
         o.start(t + 0.09 + i * 0.045); o.stop(t + 0.40 + i * 0.045);
@@ -2427,7 +2435,7 @@ window.__HOOT_SELF_COACH__=true;
                 }
               }, 900);
             } else {
-              sfxAnimal(activeAnimal.id);
+              speakSafariGuide(activeAnimal.meta.clip, activeAnimal.meta.fallback, false);
             }
           }
         } else {
@@ -2444,7 +2452,7 @@ window.__HOOT_SELF_COACH__=true;
 
         /* Gentle Idle Reminder so a toddler is never stuck */
         state.idleTimer += dt;
-        var threshold = state.idleSpokenCount === 0 ? 8.5 : 14.0;
+        var threshold = state.idleSpokenCount === 0 ? 3.2 : 7.0;
         if(state.idleSpokenCount < 2 && state.idleTimer >= threshold){
           state.idleTimer = 0;
           state.idleSpokenCount++;
@@ -2471,7 +2479,7 @@ window.__HOOT_SELF_COACH__=true;
         activeAnimal.x -= Math.max(state.speed, 160) * 1.15 * dt;
         if(activeAnimal.x < -170){
           activeAnimal = null;
-          state.driveCooldown = 0.65;
+          state.driveCooldown = 0.15;
         }
       }
     }
