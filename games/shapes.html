@@ -19,7 +19,7 @@
   #stage{
     position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;
     display:flex;flex-direction:column;
-    background:#f3e0c4 url("assets/worlds3d/bg_shapes.jpg") center/cover no-repeat;
+    background:#f3e0c4 url("assets/worlds3d/bg_shapes.jpg") center 62%/cover no-repeat;
   }
   #skyDecor,#gardenProps{display:none}
   #fwCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
@@ -37,14 +37,14 @@
   #hootBtn.talking{animation:hootTalk .22s ease-in-out infinite alternate}
   @keyframes hootTalk{from{transform:scale(1)}to{transform:scale(1.07)}}
   #promptCard{
-    display:flex;align-items:center;gap:8px;min-height:68px;padding:6px 12px;
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:68px;padding:4px 10px;
     background:linear-gradient(180deg,#fff 0%,#fff7d6 100%);border:3.5px solid var(--ink);
-    border-radius:22px;box-shadow:0 5px 0 var(--ink);max-width:min(62vw,420px);
+    border-radius:22px;box-shadow:0 5px 0 var(--ink);width:auto;max-width:min(62vw,220px);
   }
-  #promptShape{width:64px;height:64px;flex:none}
+  #promptShape{width:72px;height:72px;flex:none}
   #promptShape svg,.shape-svg{width:100%;height:100%;display:block}
   #promptText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  #promptShape{width:72px;height:72px}
+  #promptHand{font-size:28px;line-height:1;animation:bob 1s ease-in-out infinite}
   #starBar{
     display:flex;align-items:center;gap:3px;min-height:64px;padding:4px 10px;
     background:#fff;border:3.5px solid #f59e0b;border-radius:999px;font-weight:900;
@@ -52,9 +52,9 @@
   .fstar{font-size:1.25rem;color:#cbd5e1}
   .fstar.on{color:#f59e0b}
   #homeHud{
-    min-width:64px;min-height:64px;border-radius:18px;border:3.5px solid var(--ink);
-    background:linear-gradient(180deg,#fff,#e0f2fe);font-weight:900;font-size:.92rem;cursor:pointer;
-    box-shadow:0 4px 0 var(--ink);padding:4px 8px;
+    min-width:64px;min-height:64px;width:64px;height:64px;border-radius:18px;border:3.5px solid var(--ink);
+    background:linear-gradient(180deg,#fff,#e0f2fe);font-size:1.7rem;cursor:pointer;
+    box-shadow:0 4px 0 var(--ink);padding:0;display:grid;place-items:center;
   }
   #modeRow{
     position:relative;z-index:6;display:flex;justify-content:center;gap:8px;padding:2px 10px 6px;
@@ -67,18 +67,20 @@
   .mode-btn.active{background:linear-gradient(180deg,#fde047,#f59e0b)}
   #playArea{
     position:relative;z-index:5;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:flex-start;padding:8px 10px max(12px,env(safe-area-inset-bottom));
-    gap:18px;
+    align-items:center;justify-content:center;padding:6px 10px max(10px,env(safe-area-inset-bottom));
+    gap:10px;
   }
   #boardCard{
-    width:min(94vw,780px);
+    width:min(96vw,860px);
+    flex:0 1 auto;
+    max-height:100%;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255,255,255,.7), transparent 28%),
-      linear-gradient(180deg,#fff7d6 0%,#fde68a 42%,#f6c453 100%);
-    border:6px solid #7c4a12;border-radius:40px;
-    box-shadow:0 12px 0 #5b3410, inset 0 6px 0 rgba(255,255,255,.75), inset 0 -10px 0 rgba(180,83,9,.18);
-    padding:22px 14px 24px;
-    display:flex;flex-direction:column;align-items:center;gap:16px;
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.78), transparent 30%),
+      linear-gradient(180deg,#fff4c8 0%,#f6d27a 46%,#e0a84a 100%);
+    border:7px solid #7c4a12;border-radius:40px;
+    box-shadow:0 16px 0 #5b3410, 0 28px 28px rgba(80,40,8,.28), inset 0 8px 0 rgba(255,255,255,.8), inset 0 -14px 0 rgba(146,64,14,.22);
+    padding:26px 16px 24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
     position:relative;
   }
   #boardCard::before{
@@ -96,20 +98,25 @@
   }
   .hole,.piece,.choice{
     position:relative;border:none;background:none;padding:0;cursor:pointer;
-    width:clamp(92px,18vw,140px);height:clamp(92px,18vw,140px);min-width:72px;min-height:72px;
+    width:clamp(108px,20vw,156px);height:clamp(108px,20vw,156px);min-width:108px;min-height:108px;
   }
   body.stage-1 .hole,body.stage-1 .piece,body.stage-1 .choice{
-    width:clamp(108px,24vw,156px);height:clamp(108px,24vw,156px);
+    width:clamp(118px,26vw,168px);height:clamp(118px,26vw,168px);
   }
   .hole-face,.piece-face,.choice-face{
     width:100%;height:100%;border-radius:28px;display:grid;place-items:center;
-    border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);
+    border:4px solid transparent;
   }
-  .hole-face{background:rgba(255,255,255,.55);border-style:dashed}
-  .piece-face,.choice-face{background:linear-gradient(180deg,#fff 0%,var(--fill) 100%)}
-  .hole.filled .hole-face{border-style:solid;background:linear-gradient(180deg,#fff,var(--fill))}
+  .hole-face{
+    background:linear-gradient(180deg,#f3d7a2,#e2b56a);
+    border:4px dashed #7c4a12;
+    box-shadow:inset 0 10px 14px rgba(80,40,8,.28), 0 6px 0 rgba(91,52,16,.25);
+  }
+  .piece-face,.choice-face{background:transparent;filter:drop-shadow(0 8px 0 rgba(91,52,16,.22))}
+  .hole.filled .hole-face{border-style:solid;background:linear-gradient(180deg,#fff6dc,#f3d7a2)}
   .piece.selected .piece-face,.choice.glow .choice-face,.hole.glow .hole-face,.piece.glow .piece-face{
-    box-shadow:0 0 0 6px #fde047,0 0 28px 8px rgba(253,224,71,.85),0 7px 0 var(--ink);
+    box-shadow:0 0 0 6px #fde047,0 0 28px 8px rgba(253,224,71,.85);
+    border-radius:28px;
   }
   .piece.wrong,.choice.wrong,.hole.wrong{animation:wiggle .42s ease}
   .piece.placed{opacity:.28;pointer-events:none}
@@ -129,12 +136,13 @@
     background:rgba(14,116,144,.28);padding:18px;
   }
   #tapPlayBtn{
-    min-width:min(86vw,360px);min-height:120px;border-radius:36px;border:5px solid var(--ink);
+    min-width:min(86vw,360px);min-height:140px;border-radius:36px;border:5px solid var(--ink);
     background:linear-gradient(180deg,#ffe066 0%,#fab005 100%);box-shadow:0 10px 0 var(--ink);
-    font-family:inherit;font-weight:900;font-size:clamp(1.6rem,5vw,2.3rem);color:var(--ink);cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    font-family:inherit;font-weight:900;color:var(--ink);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   }
-  #tapPlayBtn span{font-size:1rem}
+  #tapPlayBtn .play-ico{font-size:64px;line-height:1}
+  #tapPlayBtn .hand-ico{font-size:36px;animation:bob 1s ease-in-out infinite}
   #winOverlay{
     position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.55);
     display:flex;align-items:center;justify-content:center;padding:16px;
@@ -159,17 +167,17 @@
   @media (max-height:430px){
     #promptCard{min-height:64px}
     #hootBtn,#homeHud,.mode-btn{min-height:64px;height:64px;min-width:64px}
-    .hole,.piece,.choice{width:72px;height:72px}
-    body.stage-1 .hole,body.stage-1 .piece,body.stage-1 .choice{width:84px;height:84px}
+    .hole,.piece,.choice{width:108px;height:108px;min-width:108px;min-height:108px}
+    body.stage-1 .hole,body.stage-1 .piece,body.stage-1 .choice{width:108px;height:108px}
     #playArea{gap:4px}
     #boardCard{padding:8px 8px 10px;gap:8px;border-radius:22px}
   }
   @media (max-width:420px){
     #promptText{font-size:.92rem}
-    #promptCard{max-width:none;width:100%;padding:4px 8px;min-height:64px}
-    #promptShape{width:48px;height:48px}
+    #promptCard{max-width:none;width:auto;justify-self:center;padding:4px 10px;min-height:64px}
+    #promptShape{width:56px;height:56px}
     #starBar{padding:4px 8px;min-height:64px;max-width:none}
-    #homeHud{min-width:64px;width:auto;padding:4px 8px;font-size:.78rem;min-height:64px}
+    #homeHud{min-width:64px;width:64px;padding:0;font-size:1.6rem;min-height:64px}
     #hud{
       display:grid;grid-template-columns:64px 1fr auto;grid-template-areas:"hoot stars home" "prompt prompt prompt";
       gap:6px;padding-left:8px;padding-right:8px;
@@ -230,12 +238,13 @@
       </button>
       <div id="promptCard">
         <div id="promptShape"></div>
+        <div id="promptHand" aria-hidden="true">👆</div>
         <div id="promptText">Find the matching shape</div>
       </div>
     </div>
     <div class="hud-right">
       <div id="starBar" aria-label="Stars"></div>
-      <button id="homeHud" type="button" aria-label="Home">🏠 Home</button>
+      <button id="homeHud" type="button" aria-label="Home">🏠</button>
     </div>
   </div>
 
@@ -263,7 +272,7 @@
 </div>
 
 <div id="tapGate">
-  <button id="tapPlayBtn" type="button">Tap to Play<span>Shape Garden</span></button>
+  <button id="tapPlayBtn" type="button" aria-label="Tap to Play"><span class="play-ico" aria-hidden="true">▶</span><span class="hand-ico" aria-hidden="true">👆</span></button>
 </div>
 
 <div id="winOverlay" hidden>
@@ -291,17 +300,37 @@
     diamond:{name:"diamond", fill:"#34d399", call:"call-shape-diamond", nameClip:"name-shape-diamond"},
     oval:{name:"oval", fill:"#60a5fa", call:"call-shape-oval", nameClip:"name-shape-oval"}
   };
+  function shade(hex, amt){
+    var n=parseInt(hex.slice(1),16), r=Math.max(0,Math.min(255,(n>>16)+amt)), g=Math.max(0,Math.min(255,((n>>8)&255)+amt)), b=Math.max(0,Math.min(255,(n&255)+amt));
+    return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+  }
   function shapeSvg(id, hole){
-    var fill = hole ? "#fffdf6" : ((SHAPES[id] && SHAPES[id].fill) || "#38bdf8");
-    var shine = hole ? "" : '<ellipse cx="46" cy="42" rx="14" ry="8" fill="#fff" opacity=".55"/>';
-    if(id==="circle") return '<svg class="shape-svg" viewBox="0 0 120 120"><circle cx="60" cy="62" r="42" fill="#0f172a" opacity=".18"/><circle cx="60" cy="58" r="42" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
-    if(id==="square") return '<svg class="shape-svg" viewBox="0 0 120 120"><rect x="24" y="26" width="76" height="76" rx="12" fill="#0f172a" opacity=".18"/><rect x="22" y="22" width="76" height="76" rx="12" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
-    if(id==="triangle") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,20 108,104 12,104" fill="#0f172a" opacity=".18"/><polygon points="60,14 106,98 14,98" fill="'+fill+'" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>'+shine+'</svg>';
-    if(id==="star") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,14 74,46 112,48 84,72 94,108 60,88 26,108 36,72 8,48 46,46" fill="#0f172a" opacity=".18"/><polygon points="60,8 73,42 110,44 82,68 92,104 60,84 28,104 38,68 10,44 47,42" fill="'+fill+'" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>'+shine+'</svg>';
-    if(id==="heart") return '<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 106 C18 76 12 50 30 34 C44 22 58 30 60 42 C62 30 76 22 90 34 C108 50 102 76 60 106 Z" fill="#0f172a" opacity=".18"/><path d="M60 100 C20 72 12 46 30 30 C44 18 58 26 60 38 C62 26 76 18 90 30 C108 46 100 72 60 100 Z" fill="'+fill+'" stroke="#1e293b" stroke-width="6"/>'+shine+'</svg>';
-    if(id==="rectangle") return '<svg class="shape-svg" viewBox="0 0 120 120"><rect x="16" y="38" width="92" height="52" rx="12" fill="#0f172a" opacity=".18"/><rect x="14" y="34" width="92" height="52" rx="12" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
-    if(id==="diamond") return '<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,16 110,62 60,110 10,62" fill="#0f172a" opacity=".18"/><polygon points="60,10 108,58 60,106 12,58" fill="'+fill+'" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>'+shine+'</svg>';
-    return '<svg class="shape-svg" viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="46" ry="30" fill="#0f172a" opacity=".18"/><ellipse cx="60" cy="58" rx="46" ry="30" fill="'+fill+'" stroke="#1e293b" stroke-width="7"/>'+shine+'</svg>';
+    var fill = hole ? "#fff8ea" : ((SHAPES[id] && SHAPES[id].fill) || "#38bdf8");
+    var deep = hole ? "#e7d3b0" : shade(fill, -48);
+    var lite = hole ? "#ffffff" : shade(fill, 42);
+    var uid = "sg"+(shapeSvg.n=(shapeSvg.n||0)+1);
+    var faceMap = {
+      circle:'<circle cx="60" cy="58" r="40" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5"/>',
+      square:'<rect x="22" y="20" width="76" height="76" rx="14" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5"/>',
+      triangle:'<polygon points="60,12 106,96 14,96" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>',
+      star:'<polygon points="60,6 73,38 110,40 82,64 92,100 60,80 28,100 38,64 10,40 47,38" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>',
+      heart:'<path d="M60 96 C20 68 12 42 30 26 C44 14 58 22 60 34 C62 22 76 14 90 26 C108 42 100 68 60 96 Z" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5"/>',
+      rectangle:'<rect x="14" y="30" width="92" height="52" rx="14" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5"/>',
+      diamond:'<polygon points="60,8 108,56 60,104 12,56" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>',
+      oval:'<ellipse cx="60" cy="56" rx="46" ry="30" fill="url(#'+uid+')" stroke="#1e293b" stroke-width="5"/>'
+    };
+    var thickMap = {
+      circle:'<circle cx="60" cy="68" r="40" fill="'+deep+'"/>',
+      square:'<rect x="22" y="30" width="76" height="76" rx="14" fill="'+deep+'"/>',
+      triangle:'<polygon points="60,22 106,106 14,106" fill="'+deep+'"/>',
+      star:'<polygon points="60,16 73,48 110,50 82,74 92,110 60,90 28,110 38,74 10,50 47,48" fill="'+deep+'"/>',
+      heart:'<path d="M60 106 C20 78 12 52 30 36 C44 24 58 32 60 44 C62 32 76 24 90 36 C108 52 100 78 60 106 Z" fill="'+deep+'"/>',
+      rectangle:'<rect x="14" y="40" width="92" height="52" rx="14" fill="'+deep+'"/>',
+      diamond:'<polygon points="60,18 108,66 60,114 12,66" fill="'+deep+'"/>',
+      oval:'<ellipse cx="60" cy="66" rx="46" ry="30" fill="'+deep+'"/>'
+    };
+    var shine = hole ? "" : '<ellipse cx="46" cy="40" rx="16" ry="8" fill="#fff" opacity=".62"/>';
+    return '<svg class="shape-svg" viewBox="0 0 120 120"><defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lite+'"/><stop offset=".55" stop-color="'+fill+'"/><stop offset="1" stop-color="'+deep+'"/></linearGradient></defs><ellipse cx="60" cy="112" rx="34" ry="6" fill="rgba(60,30,8,.28)"/>'+(thickMap[id]||thickMap.circle)+(faceMap[id]||faceMap.circle)+shine+'</svg>';
   }
 
   var stageNum = 2;
@@ -369,8 +398,12 @@
   function boom(){
     beep(180,0.22,"triangle",0.05); beep(520,0.16,"sine",0.035); beep(880,0.14,"sine",0.025);
   }
+  var lastVoiceKey = "", lastVoiceAt = 0;
   function playVoice(clips){
     if(!clips || !clips.length) return;
+    var key = clips.join("|");
+    if(key===lastVoiceKey && Date.now()-lastVoiceAt<900) return;
+    lastVoiceKey = key; lastVoiceAt = Date.now();
     var i=0;
     function step(){
       if(i>=clips.length){ document.getElementById("hootBtn").classList.remove("talking"); duckBed(false); return; }
@@ -387,14 +420,15 @@
   var bedNodes=null;
   function startBed(){
     var ac=ensureAudio(); if(!ac || bedNodes) return;
-    var g=ac.createGain(); g.gain.value=0.018; g.connect(ac.destination);
-    var o1=ac.createOscillator(), o2=ac.createOscillator();
-    o1.type="sine"; o2.type="triangle";
-    o1.frequency.value=196; o2.frequency.value=247;
-    o1.connect(g); o2.connect(g); o1.start(); o2.start();
-    bedNodes={g:g,o1:o1,o2:o2};
+    var g=ac.createGain(); g.gain.value=0.05; g.connect(ac.destination);
+    [[196,"sine",0.7],[247,"triangle",0.32],[294,"sine",0.22],[392,"sine",0.12]].forEach(function(spec){
+      var o=ac.createOscillator(), og=ac.createGain();
+      o.type=spec[1]; o.frequency.value=spec[0]; og.gain.value=spec[2];
+      o.connect(og); og.connect(g); o.start();
+    });
+    bedNodes={g:g};
   }
-  function duckBed(on){ if(bedNodes) bedNodes.g.gain.setTargetAtTime(on?0.006:0.018, bedNodes.g.context.currentTime, 0.05); }
+  function duckBed(on){ if(bedNodes) bedNodes.g.gain.setTargetAtTime(on?0.018:0.05, bedNodes.g.context.currentTime, 0.06); }
   function unlock(){
     if(audioUnlocked) return;
     audioUnlocked=true; ensureAudio(); startBed();
@@ -583,7 +617,7 @@
     seq.forEach(function(id){
       var d=document.createElement("div"); d.className="pat"; d.innerHTML=shapeSvg(id); patternRow.appendChild(d);
     });
-    var blank=document.createElement("div"); blank.className="pat blank"; blank.textContent="?"; patternRow.appendChild(blank);
+    var blank=document.createElement("div"); blank.className="pat blank"; blank.setAttribute("aria-label","next shape"); patternRow.appendChild(blank);
     setPrompt(answer, "What comes next?");
     var opts=shuffle([answer].concat(shuffle(POOL.filter(function(x){return x!==answer;})).slice(0, CHOICES-1)));
     opts.forEach(function(id){
@@ -634,8 +668,11 @@
     playVoice(["hoot-shp-win"]);
   }
   function goHome(){
-    try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
-    if(window.parent===window) location.href="../index.html";
+    unlock(); playVoice(["name-home"]);
+    setTimeout(function(){
+      try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
+      if(window.parent===window) location.href="../index.html";
+    }, 700);
   }
   function setMode(next){
     mode=next;
@@ -668,8 +705,6 @@
   document.querySelectorAll(".mode-btn").forEach(function(b){
     b.addEventListener("click", function(){
       unlock(); beep(700,0.08); setMode(b.dataset.mode);
-      var clip = b.dataset.mode==="find" ? (target ? SHAPES[target].call : "call-shape-circle") : b.dataset.mode==="pattern" ? "ask-what-comes-next" : (target ? SHAPES[target].call : "call-shape-circle");
-      playVoice([clip]);
     });
   });
   document.getElementById("stage").addEventListener("pointerdown", function(){

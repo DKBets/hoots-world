@@ -185,7 +185,8 @@ window.__HOOT_SELF_COACH__=true;
     font-family:inherit; font-weight:900; font-size:clamp(1.6rem,5vw,2.3rem); color:#3b2310; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
   }
-  #tapPlayBtn span{ font-size:1rem; }
+  #tapPlayBtn .play-ico{ font-size:64px; line-height:1; }
+  #tapPlayBtn .hand-ico{ font-size:36px; }
   .phase-pill .done-badge{
     position:absolute;
     top:-6px;
@@ -255,7 +256,8 @@ window.__HOOT_SELF_COACH__=true;
   #homeHud{
     min-width:72px;min-height:64px;height:64px;padding:4px 10px;border-radius:18px;
     border:4px solid #fffdf5;background:linear-gradient(180deg,#fff,#dbeafe);
-    box-shadow:0 5px 0 #1e3a5f;font-family:inherit;font-weight:900;font-size:.82rem;color:#1e293b;cursor:pointer;
+    box-shadow:0 5px 0 #1e3a5f;font-family:inherit;font-weight:900;font-size:1.7rem;color:#1e293b;cursor:pointer;
+    width:64px;padding:0;display:grid;place-items:center;
   }
   .hoot-belly-hit{min-width:64px !important;min-height:64px !important;width:64px !important;height:64px !important}
   #soundBtn{
@@ -1387,7 +1389,7 @@ window.__HOOT_SELF_COACH__=true;
     }
     #bottomDock{ height:calc(76px + env(safe-area-inset-bottom)); padding-top:4px; }
     .phase-pill, #soundBtn, #homeHud{ width:64px; height:64px; min-width:64px; min-height:64px; }
-    #homeHud{ font-size:.68rem; padding:2px 4px; }
+    #homeHud{ font-size:1.5rem; padding:0; }
     .scoop-badge{ width:64px; height:64px; min-width:64px; min-height:64px; }
     .scene-card{ height:calc(100dvh - 168px); max-height:calc(100dvh - 168px); }
   }
@@ -1507,7 +1509,7 @@ window.__HOOT_SELF_COACH__=true;
         <span id="starNum">0</span>
       </div>
       <button id="soundBtn" type="button" aria-label="Turn Sound Off">🔊</button>
-      <button id="homeHud" type="button" aria-label="Home">🏠 Home</button>
+      <button id="homeHud" type="button" aria-label="Home">🏠</button>
     </div>
   </header>
 
@@ -2012,7 +2014,7 @@ window.__HOOT_SELF_COACH__=true;
 <div id="dragGhost" hidden aria-hidden="true"></div>
 <div id="fxLayer" aria-hidden="true"></div>
 <div id="tapGate">
-  <button id="tapPlayBtn" type="button">Tap to Play<span>Construction Yard</span></button>
+  <button id="tapPlayBtn" type="button" aria-label="Tap to Play"><span class="play-ico" aria-hidden="true">▶</span><span class="hand-ico" aria-hidden="true">👆</span></button>
 </div>
 
 <script>
@@ -2196,6 +2198,7 @@ window.__HOOT_SELF_COACH__=true;
     if(dead || !soundOn || voicePlaying || !voiceQueue.length) return;
     var clip = voiceQueue.shift();
     voicePlaying = true;
+    duckBed(true);
     voiceEl.muted = false;
     voiceEl.src = "assets/voice/" + clip;
     var p = voiceEl.play();
@@ -2210,10 +2213,12 @@ window.__HOOT_SELF_COACH__=true;
   voiceEl.addEventListener("ended", function(){
     voicePlaying = false;
     pumpVoice();
+    if(!voicePlaying) duckBed(false);
   });
   voiceEl.addEventListener("error", function(){
     voicePlaying = false;
     pumpVoice();
+    if(!voicePlaying) duckBed(false);
   });
 
   function enqueueVoice(clip, interrupt){
@@ -3615,24 +3620,36 @@ window.__HOOT_SELF_COACH__=true;
 
   /* ================= BOOT & PUBLIC AUTOMATED QA HOOK ================= */
   function goHome(){
-    try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
-    if(window.parent === window) location.href = "../index.html";
+    enqueueVoice("name-home", true);
+    setTimeout(function(){
+      try{ parent.postMessage({hootGameNav:"homeschooling-app-mockup"}, "*"); }catch(e){}
+      if(window.parent === window) location.href = "../index.html";
+    }, 700);
   }
   var tapGate = document.getElementById("tapGate");
   var tapPlayBtn = document.getElementById("tapPlayBtn");
   var homeBtn = document.getElementById("homeBtn");
   var bedGain = null;
+  function duckBed(on){
+    if(!bedGain || !audioCtx) return;
+    bedGain.gain.setTargetAtTime(on ? 0.016 : 0.046, audioCtx.currentTime, 0.06);
+  }
   function startBed(){
     var ctx = getAudioCtx();
     if(!ctx || bedGain) return;
     bedGain = ctx.createGain();
-    bedGain.gain.value = 0.014;
+    bedGain.gain.value = 0.046;
     bedGain.connect(ctx.destination);
-    var osc = ctx.createOscillator();
-    osc.type = "triangle";
-    osc.frequency.value = 110;
-    osc.connect(bedGain);
-    osc.start();
+    [[110,"triangle",0.62],[165,"sine",0.28],[220,"sine",0.16]].forEach(function(spec){
+      var osc = ctx.createOscillator();
+      var og = ctx.createGain();
+      osc.type = spec[1];
+      osc.frequency.value = spec[0];
+      og.gain.value = spec[2];
+      osc.connect(og);
+      og.connect(bedGain);
+      osc.start();
+    });
   }
   function beginPlay(){
     if(startedPlay) return;
