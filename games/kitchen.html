@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Hoot's Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Nunito:wght@800&display=swap" rel="stylesheet" />
+<style>
+  :root{ --ink:#3B1D0E; --outline:#4A2511; --cream:#FFFBF2; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; width:100%; height:100%; overflow:hidden; font-family:"Fredoka","Nunito",sans-serif; background:#3B1D0E; }
+  #stage{ position:fixed; inset:0; background:
+    linear-gradient(180deg, rgba(246,194,122,.55), rgba(197,106,40,.72)),
+    url("../assets/pizza_cartoon/stage_main.jpg") center/cover no-repeat,
+    linear-gradient(180deg, #F6C27A 0%, #E89A4A 42%, #C56A28 100%); }
+  #tapPlayVeil, #hub{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:18px; gap:16px;
+  }
+  #tapPlayBtn, .station{
+    border:6px solid var(--outline); border-radius:32px; background:linear-gradient(180deg,#FFFDF7,#FDE68A);
+    box-shadow:0 10px 0 var(--outline); color:var(--ink); cursor:pointer; font-family:inherit; font-weight:800;
+  }
+  #tapPlayBtn{ width:min(86vw,340px); min-height:168px; font-size:32px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+  h1{ margin:0; font-size:clamp(28px,5vw,42px); color:#FFFBF2; text-shadow:0 3px 0 #4A2511; }
+  .stations{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px; width:min(92vw,760px); }
+  .station{ width:min(42vw,280px); min-height:180px; font-size:26px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+  .hoot-badge{ width:92px; height:92px; border-radius:50%; display:grid; place-items:center; font-size:56px; background:#FFD43B; border:5px solid #4A2511; box-shadow:0 6px 0 #4A2511; }
+  .station img{ width:120px; height:78px; object-fit:cover; border-radius:16px; border:3px solid #4A2511; }
+  #stationFrame{ position:absolute; inset:0; width:100%; height:100%; border:0; background:#3B1D0E; }
+  #kitchenBar{
+    position:absolute; left:50%; bottom:max(10px, env(safe-area-inset-bottom)); transform:translateX(-50%);
+    z-index:5; display:flex; gap:10px;
+  }
+  #kitchenBar button{
+    min-height:64px; min-width:120px; border:4px solid var(--outline); border-radius:999px;
+    background:#FFFBF2; color:var(--ink); font:800 18px "Fredoka",sans-serif; box-shadow:0 5px 0 var(--outline); cursor:pointer;
+  }
+  [hidden]{ display:none !important; }
+  @media (max-height:430px){
+    .station{ min-height:140px; width:min(40vw,240px); }
+    .station span.pic{ font-size:48px; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="tapPlayVeil">
+    <button id="tapPlayBtn" type="button" aria-label="Tap to Play">
+      <span aria-hidden="true" style="font-size:64px;line-height:1">🦉</span>
+      <span>Tap to Play</span>
+    </button>
+  </div>
+  <div id="hub" hidden>
+    <div class="hoot-badge" aria-hidden="true">🦉</div>
+    <h1>Hoot's Kitchen</h1>
+    <div class="stations">
+      <button class="station" type="button" data-station="pizza" aria-label="Pizza station">
+        <img src="../assets/pizza_cartoon/thumb_pizza.jpg" alt="" />
+        <span>Pizza</span>
+      </button>
+      <button class="station" type="button" data-station="icecream" aria-label="Ice cream station">
+        <img src="../assets/icecream_cartoon/thumb_icecream.jpg" alt="" />
+        <span>Ice Cream</span>
+      </button>
+    </div>
+  </div>
+  <iframe id="stationFrame" title="Kitchen station" hidden></iframe>
+</div>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var started = false;
+  var veil = document.getElementById("tapPlayVeil");
+  var hub = document.getElementById("hub");
+  var frame = document.getElementById("stationFrame");
+
+  function stationUrl(station){
+    var q = new URLSearchParams(location.search);
+    q.set("kitchen", "1");
+    q.delete("station");
+    var file = station === "icecream" ? "kitchen-icecream.html" : "kitchen-pizza.html";
+    return file + "?" + q.toString();
+  }
+  function showHub(){
+    frame.hidden = true;
+    frame.removeAttribute("src");
+    hub.hidden = false;
+  }
+  function openStation(station){
+    hub.hidden = true;
+    veil.hidden = true;
+    frame.hidden = false;
+    frame.src = stationUrl(station);
+  }
+  document.getElementById("tapPlayBtn").addEventListener("click", function(){
+    started = true;
+    veil.hidden = true;
+    var wanted = params.get("station");
+    if(wanted === "pizza" || wanted === "icecream") openStation(wanted);
+    else hub.hidden = false;
+  });
+  document.querySelectorAll(".station").forEach(function(btn){
+    btn.addEventListener("click", function(){ openStation(btn.getAttribute("data-station")); });
+  });
+  window.addEventListener("message", function(e){
+    if(e.data && e.data.hootKitchenHub) showHub();
+  });
+  window.__kitchenGame = {
+    snapshot: function(){
+      return { started: started, hub: !hub.hidden, station: frame.hidden ? null : (frame.src.indexOf("icecream") >= 0 ? "icecream" : "pizza") };
+    }
+  };
+})();
+</script>
+</body>
+</html>
