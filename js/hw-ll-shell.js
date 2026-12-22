@@ -86,7 +86,7 @@ var HW_THUMBS = {
 
   var LESSONS = {
     little: [
-      { id: "little-colour-names", title: "Colour names", emo: "🎨", tags: ["Colours", "Listen"], color: "#E0457B" , blurb: "Hoot names the colours — red, yellow, blue — then you tap the one Hoot calls." },
+      { id: "little-colour-names", title: "Color names", emo: "🎨", tags: ["Colors", "Listen"], color: "#E0457B" , blurb: "Hoot names the colors — red, yellow, blue — then you tap the one Hoot calls." },
       { id: "little-shape-names", title: "Shape names", emo: "🔷", tags: ["Shapes"], color: "#3A56D4" , blurb: "Meet circle, square and triangle — hear each name, then tap the shape Hoot calls." },
       { id: "little-counting-to-5", title: "Counting to 5", emo: "✋", tags: ["Numbers"], color: "#0B8A5F" , blurb: "Count along with Hoot to 5, one tap for each thing." },
       { id: "little-first-letter-sounds", title: "First letter sounds", emo: "🔤", tags: ["Letters", "Phonics"], color: "#F5A623", reading: true , blurb: "The first sounds letters make — hear them, then find the letter Hoot calls." },
@@ -95,7 +95,7 @@ var HW_THUMBS = {
       { id: "little-more-letter-sounds", title: "More letter sounds", emo: "🔡", tags: ["Letters"], color: "#0B8A5F", reading: true , blurb: "More letter sounds to hear and find — the next letters of the alphabet." },
       { id: "little-sorting-things-that-go-together", title: "Sorting: things that go together", emo: "🧩", tags: ["Sorting"], color: "#F5A623" , blurb: "Sort things into the groups they belong to." },
       { id: "little-counting-to-10", title: "Counting to 10", emo: "🔟", tags: ["Numbers"], color: "#E0457B" , blurb: "Count all the way to 10 with Hoot, one tap at a time." },
-      { id: "little-more-colours-green-orange-purple", title: "More colours: green, orange, purple", emo: "🌈", tags: ["Colours"], color: "#3A56D4" , blurb: "Three new colours to name and spot: green, orange and purple." },
+      { id: "little-more-colours-green-orange-purple", title: "More colors: green, orange, purple", emo: "🌈", tags: ["Colors"], color: "#3A56D4" , blurb: "Three new colors to name and spot: green, orange and purple." },
       { id: "little-animal-sounds", title: "Animal sounds", emo: "🐮", tags: ["Animals", "Listen"], color: "#0B8A5F", reading: true , blurb: "Hear the animal, say its sound, and find who makes it." },
       { id: "little-feelings-faces", title: "Feelings faces", emo: "😊", tags: ["Feelings"], color: "#F5A623" , blurb: "Happy, sad, surprised — name the feeling on each face." },
       { id: "little-up-and-down", title: "Up and down", emo: "↕️", tags: ["Words"], color: "#E0457B" , blurb: "Words for where things are: up, down, and more." },
@@ -183,9 +183,9 @@ var HW_THUMBS = {
 
   var TODAY_PLAN = {
     little: [
-      { kind: "lesson", title: "Colour names", emo: "🎨", tags: ["Colours", "Listen"], color: "#E0457B", blurb: "Hoot's pick for today — name red, yellow and blue with the owl tutor." },
+      { kind: "lesson", title: "Color names", emo: "🎨", tags: ["Colors", "Listen"], color: "#E0457B", blurb: "Hoot's pick for today — name red, yellow and blue with the owl tutor." },
       { kind: "game", title: "Thunder Weather Machine", key: "splash", emo: "⛈️", tags: ["Game", "Weather"], color: "#0096C7", blurb: "Pull levers to make thunder storms, snow, kites and rainbow sunshine!" },
-      { kind: "shelf", title: "Colour Bead Sorting", emo: "📿", tags: ["Work shelf", "Colours"], color: "#0B8A5F", blurb: "A quiet shelf work: sort beads by colour." },
+      { kind: "shelf", title: "Color Bead Sorting", emo: "📿", tags: ["Work shelf", "Colors"], color: "#0B8A5F", blurb: "A quiet shelf work: sort beads by color." },
       { kind: "outdoor", title: "Leaf Hunt Walk", emo: "🍃", tags: ["Outdoor", "Nature"], color: "#F5A623", blurb: "An Indoor / Outdoor adventure: collect three different leaves." }
     ],
     teen: [
@@ -292,6 +292,7 @@ var HW_THUMBS = {
         ? [{ id: "ny", title: "Grade 7 · NY standards", count: 16, emo: "🗽" }, m7, e7, s7, ss7, { id: "creator", title: "Creator skills · ages 11–13", count: 8, emo: "✨" }]
         : [m7, e7, s7, ss7, { id: "creator", title: "Creator skills · ages 11–13", count: 8, emo: "✨" }];
     }
+    if (id === "kidb" && b === "little") return LEARN_PATHS.toddler;
     return LEARN_PATHS[b] || LEARN_PATHS.little;
   }
   function applyChildState(id) {
@@ -438,7 +439,8 @@ var HW_THUMBS = {
   var TEEN_TAB_LABEL = { activities: "Activities", today: "Today", games: "Practice", learn: "Learn", reading: "Reading", memories: "Portfolio", days: "Days", grownups: "Grown-ups" };
   var TEEN_TAB_ICON = { activities: "🧺", today: "📋", games: "🎯", learn: "📘", reading: "📖", memories: "🗂️", days: "🗓️", grownups: "🔒" };
   var LEARN_PATHS = {
-    little: [{ id: "letters", title: "Letters A–Z", count: 26, emo: "🔤" }, { id: "little", title: "Little Explorers", count: 16, emo: "🐣" }, { id: "basics", title: "Colours, shapes & numbers", count: 11, emo: "🎨" }, { id: "world", title: "My world", count: 2, emo: "🌍" }],
+    little: [{ id: "letters", title: "Letters A–Z", count: 26, emo: "🔤" }, { id: "little", title: "Little Explorers", count: 16, emo: "🐣" }, { id: "basics", title: "Colors, shapes & numbers", count: 11, emo: "🎨" }, { id: "world", title: "My world", count: 2, emo: "🌍" }],
+    toddler: [{ id: "toddler", title: "Look, listen, tap", count: 4, emo: "👀" }, { id: "basics", title: "Colors, shapes & numbers", count: 11, emo: "🎨" }, { id: "little", title: "Little Explorers", count: 16, emo: "🐣" }, { id: "letters", title: "Letters A–Z", count: 26, emo: "🔤" }, { id: "world", title: "My world", count: 2, emo: "🌍" }],
     early: [{ id: "early", title: "Early Readers · ages 5–7", count: 8, emo: "📚" }, { id: "letters", title: "Letters A–Z", count: 26, emo: "🔤" }, { id: "world", title: "My world", count: 2, emo: "🌍" }],
     quest: [{ id: "quest", title: "Quest Kids · ages 8–10", count: 8, emo: "🗺️" }],
     high: [{ id: "teen", title: "High school · ages 14–18", count: 8, emo: "🎓" }],
@@ -593,6 +595,10 @@ var HW_THUMBS = {
     if (window.__llGrownupOpen && Date.now() < window.__llGrownupOpen) return true;
     return m === "always" ? true : m === "off" ? false : pathDone();
   }
+  function learnUnlocked() {
+    /* Learning stays open. A child who cannot read can always open Learn. */
+    return true;
+  }
   window.__llPlan = { key: PLAN_KEY, dayKey: dayKeyOf };
 
   function currentPlan() { return applyParentPlan(basePlan()); }
@@ -617,6 +623,16 @@ var HW_THUMBS = {
       if (extra.length) base = base.filter(function (x) { var t = x.tags || []; return !(nm && t.indexOf("Maths") >= 0) && !(nc && (t.indexOf("Science") >= 0 || t.indexOf("Social studies") >= 0)); }).slice(0, Math.max(0, 4 - extra.length)).concat(extra);
     }
     /* 3e22: letter of the week — the next letter not learned yet leads Today for ages 2–7 */
+    if (state.profile && state.profile.id === "kidb" && band === "little" && HL()) {
+      var toddlerLeft = hlLessons("toddler").filter(function (l) { return !lessonDone(l.title); });
+      if (toddlerLeft.length) {
+        base = toddlerLeft.slice(0, 3).map(function (l) {
+          return { kind: "lesson", title: l.title, emo: l.emo, tags: ["Look, listen, tap"], color: l.color, blurb: "Hoot shows a big picture, then you tap." };
+        });
+        base.push({ kind: "shelf", title: "Spoon Transfer — Pom-Poms", emo: "🥄", tags: ["Work shelf", "Hands"], color: "#0B8A5F", blurb: "Carry one pom-pom on a spoon and tip it into the bowl." });
+        return base.slice(0, 4);
+      }
+    }
     if ((band === "little" || band === "early") && HL()) {
       var lw = letterOfWeek();
       if (lw) base.unshift({ kind: "lesson", lotw: true, title: lw.title, emo: lw.emo, tags: ["Letter of the week"], color: lw.color, blurb: "Hoot teaches the letter's name and sound, then you find it." });
@@ -955,9 +971,10 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       '<span class="ms-gotx"><b>Morning Show</b><small>' + featLabel + " \u00B7 Letter " + esc(feat.letter) + " \u2014 " + esc(feat.note) + "</small></span>" +
       '<i class="ms-ic" aria-hidden="true">\u25B6</i></button>';
     if (MORNING_SHOWS.length > 1) {
-      h += '<div class="ms-past"><span class="ms-pastlabel">Past shows</span>' + MORNING_SHOWS.slice(1).map(function (s) {
-        return '<button type="button" class="ms-row" data-ms-play="' + s.d + '"><span class="ms-ic" aria-hidden="true">\u25B6</span><span class="ms-rowtx"><b>Letter ' + esc(s.letter) + "</b><small>" + msDayLabel(s.d) + " \u00B7 " + esc(s.note) + "</small></span></button>";
-      }).join("") + "</div>";
+      h += '<div class="ms-past"><span class="ms-pastlabel">Past shows</span><div class="ms-grid">' + MORNING_SHOWS.slice(1).map(function (s) {
+        var pic = ({ A: "🍎", B: "🍌", C: "🐱", D: "🐶", E: "🐘", F: "🐸", G: "🐐", H: "🎩", I: "🧊", J: "🧃", K: "🪁", L: "🦁", M: "🌙", N: "👃", O: "🦉", P: "🐧", Q: "🦆", R: "🌈", S: "☀️", T: "🍞", U: "☂️", V: "🎻", W: "❄️", X: "🎵", Y: "💛", Z: "🦓" })[s.letter] || "⭐";
+        return '<button type="button" class="ms-cardlet" data-ms-play="' + s.d + '"><span class="ms-let" aria-hidden="true">' + esc(s.letter) + '</span><span class="ms-pic" aria-hidden="true">' + pic + '</span><span class="ms-ic" aria-hidden="true">▶</span></button>';
+      }).join("") + "</div></div>";
     }
     return h + "</section>";
   }
@@ -1017,7 +1034,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
       goHtml + "</div>" +
       (magic ? '<div class="kh-along">' + nestHtml(p, ps) + gardenHtml(p) + "</div>" : "") +
       '<div class="kh-big3' + (open ? "" : " is-locked") + '">' +
-        (open ? '<button type="button" class="kh-big" data-kh-go="learn" style="--b:#1B7A34"><span aria-hidden="true">🌱</span><b>Learn</b></button>' : lockBtn("🌱", "Learn", "#1B7A34")) +
+        '<button type="button" class="kh-big" data-kh-go="learn" style="--b:#1B7A34"><span aria-hidden="true">🌱</span><b>Learn</b></button>' +
         (open ? '<button type="button" class="kh-big" data-kh-go="games" style="--b:#1D4ED8"><span aria-hidden="true">🎮</span><b>Play</b></button>' : lockBtn("🎮", "Play", "#1D4ED8")) +
         '<button type="button" class="kh-big" data-kh-go="stickers" style="--b:#BE185D"><span aria-hidden="true">📒</span><b>Stickers</b></button>' +
       "</div>" +
@@ -2157,7 +2174,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
           : '<p class="hoot-line" style="margin:0">Nothing yet. Finish a lesson or a game and the day shows up here.</p>') + "</section>" + wc2DaysHtml();
     }
     return '<div class="ll-kidbar" style="padding-left:14px;padding-right:14px">' + kidbarHtml() + "</div>" +
-      '<section class="ll-card" style="margin:14px"><h2 style="margin:0 0 6px">Days</h2><p class="hoot-line" style="margin:0">The Adventure Map: follow the stops to the Star Castle. The glowing stop is next.</p></section>' +
+      '<section class="ll-card" style="margin:14px"><h2 style="margin:0 0 6px">Days</h2><p class="hoot-line" style="margin:0">The Adventure Map has 31 stops. Follow them to the Star Castle. The glowing stop is next. Lesson totals live on the World map.</p></section>' +
       '<div id="ll-days-host"></div>' + wc2DaysHtml();
   }
 
@@ -2839,7 +2856,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
 
   function setTab(id) {
     closeOverlay();
-    if ((id === "games" || id === "learn") && !playUnlocked()) id = "today"; /* 3e38: path first */
+    if (id === "games" && !playUnlocked()) id = "today"; /* Play waits for today's path; Learn stays open */
     state.tab = id;
     render();
     window.scrollTo(0, 0);
@@ -3094,8 +3111,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     var btn = card.querySelector(".lsn-replay, .tutor-replay");
     var gen = ++teachGen;
     try { window.__startTeach = { hasCard: !!card, hasBtn: !!btn, disabled: !!(btn && btn.disabled), text: btn && btn.textContent, gen: gen }; } catch (e) {}
-    /* Little Explorers lessons: ask Round 1 immediately on open (no multi-second intro/teach wait);
-       "Show me again, Hoot!" remains available for the full walkthrough. */
+    /* Little Explorers lessons: Hoot teaches first, then asks. */
     if (card._cfg && typeof window.__hwStartLittleAsk === "function") {
       setTimeout(function () {
         if (gen !== teachGen) return;
@@ -3817,7 +3833,15 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
     }
     if (t.getAttribute("data-kh") === "pet") { petTap(t); return; }
     if (t.getAttribute("data-kh") === "story") { openStory(); return; }
-    if (t.getAttribute("data-kh") === "locked") { var gb = document.querySelector(".kh-gobtn"); if (gb) { gb.classList.remove("nudge"); void gb.offsetWidth; gb.classList.add("nudge"); gb.scrollIntoView({ block: "center", behavior: "smooth" }); } return; }
+    if (t.getAttribute("data-kh-lockgo")) { closeOverlay(); var gb0 = document.querySelector(".kh-gobtn"); if (gb0) gb0.click(); return; }
+    if (t.getAttribute("data-kh") === "locked") {
+      var left = currentPlan().filter(function (it) { return isRequiredStop(it) && !stoneDone(it); });
+      var pics = left.map(function (it) { return '<span class="kh-lockpic" aria-hidden="true">' + esc(it.emo || "⭐") + "</span>"; }).join("");
+      nextView = { kind: "playlock", title: "Play opens soon" };
+      openShellOverlay("Play opens soon", '<div class="kh-lockcard"><div class="kh-lockpics">' + pics + '</div><p class="kh-locksay">Finish these pictures first. Then Play opens.</p><button type="button" class="kh-gobtn" data-kh-lockgo="1"><span class="kh-goemo" aria-hidden="true">▶</span><b>Go!</b></button></div>');
+      try { sayClip("play-opens-later"); } catch (e) {}
+      return;
+    }
     if (t.getAttribute("data-pl")) { plannerClick(t); return; }
     /* 3e38: a grown-up's stop and the story stop are not lessons */
     var stopEl = t.closest("[data-stop]"), stopKind = stopEl && stopEl.getAttribute("data-stop");
@@ -3914,6 +3938,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
      Play moves the real node into the overlay (not a clone) so handlers stay on it. */
   var SHELF_BY_TITLE = {
     "Colour Bead Sorting": "monti-sort",
+    "Color Bead Sorting": "monti-sort",
     "Pink Tower stacking": "monti-tower",
     "The Pink Tower": "monti-tower",
     "Pouring Practice": "monti-pour",
@@ -5132,6 +5157,7 @@ var LESSON_ART = {"creator-budget-the-project":1,"creator-debug-change-one-thing
   function wc2PrintBtnInsert(id, title) {
     var body = $("#ll-obody");
     if (!body || body.querySelector(".wc2-printrow")) return;
+    if (isKidBand()) return; /* Print card is a grown-up tool, not a child lesson control */
     var row = document.createElement("div");
     row.className = "wc2-printrow";
     row.innerHTML = '<button type="button" class="ll-btn sm" data-wc2-printlesson="' + esc(id || "") + "|" + esc(title || "") + '">🖨 Print card</button>';

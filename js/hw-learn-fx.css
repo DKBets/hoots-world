@@ -97,7 +97,7 @@
 .lfx-cloud::before,.lfx-cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
 .lfx-cloud::before{width:74px;height:74px;left:24px;top:-36px}
 .lfx-cloud::after{width:58px;height:58px;left:82px;top:-26px}
-.lfx-cloud.c1{top:14%;left:-190px;animation-duration:48s;animation-delay:-8s}
+.lfx-cloud.c1{top:4%;left:-190px;animation-duration:48s;animation-delay:-8s}
 .lfx-cloud.c2{top:31%;left:-190px;transform:scale(.76);animation-duration:60s;animation-delay:-34s;opacity:.86}
 .lfx-cloud.c3{top:7%;left:-190px;transform:scale(.6);animation-duration:68s;animation-delay:-18s;opacity:.8}
 

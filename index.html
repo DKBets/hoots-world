@@ -2194,11 +2194,11 @@
       /* Little Kids 2–4: extra-large stops, picture-first, no reading needed */
       body.kid-mode .rm-stop{ width:84px; height:84px; margin:-42px 0 0 -42px; }
       body.kid-mode .rm-stop .rm-ic{ font-size:2.6rem; }
-      body.kid-mode .rm-stop .rm-tag{ display:none; }
+      body.kid-mode .rm-stop .rm-tag{ display:block; }
       body.kid-mode .rm-stop.castle{ width:104px; height:104px; margin:-52px 0 0 -52px; }
       body.kid-mode .rm-guide .rm-g-owl{ width:88px; height:88px; }
       body.kid-mode .rm-play{ font-size:1.3rem; padding:16px 26px; }
-      body.kid-mode .rm-legend{ display:none; }
+      body.kid-mode .rm-legend{ display:flex; }
       #rm-confetti{ position:fixed; inset:0; pointer-events:none; z-index:900; overflow:hidden; }
       #rm-confetti i{ position:absolute; top:-14px; width:11px; height:16px; border-radius:3px; opacity:.95; animation:rm-fall linear forwards; }
       @keyframes rm-fall{ to{ transform:translateY(106vh) rotate(560deg); } }
@@ -3069,8 +3069,8 @@
         <p class="shelf-note">Just like a real Montessori shelf: the child picks one work, carries it carefully, works as long as they like, and puts it back ready for the next child. All nine works below really work — and four of them are made just for ages 2–4, with the biggest targets and the fewest steps. Slowly is exactly right.</p>
         <div class="work-grid">
           <div class="work-card" id="monti-sort">
-            <h3>Colour Bead Sorting <span class="work-tag">Sensorial · Ages 2–7</span></h3>
-            <p class="work-how">Pick up one bead at a time, look at its colour, then tap the jar it belongs to. If a bead lands wrong, its colour tells you itself — that's control of error. One at a time, no rushing.</p>
+            <h3>Color Bead Sorting <span class="work-tag">Sensorial · Ages 2–7</span></h3>
+            <p class="work-how">Pick up one bead. Tap the jar that matches.</p>
             <div class="bead-tray" id="monti-beads" aria-label="Tray of beads to sort"></div>
             <div class="jar-row">
               <button class="monti-jar" type="button" data-jar="red"><span class="jar-dot" style="background:#ef6461"></span>Red jar <span class="jar-count" data-count="red">0</span></button>
@@ -3439,7 +3439,7 @@
             <p class="lsn-intro">📖 How this path works: <b>Hoot teaches, then you try.</b> Everything in Hoot's lesson is tappable — colours splash, shapes trace themselves, letters wiggle and sound out, counting lights up one by one. Tap <b>▶ Show me again</b> and Hoot re-teaches it live. Then tap the answer and earn the star.</p>
             <p class="lsn-progress" data-lsn-progress>⭐ 0 of 16 lessons done</p>
             <div class="lsn" data-lsn data-lsn-id="little-colour-names">
-              <div class="lsn-top"><span class="lsn-num">1</span><h4>Colour names</h4><span class="lsn-star" aria-hidden="true">⭐</span></div>
+              <div class="lsn-top"><span class="lsn-num">1</span><h4>Color names</h4><span class="lsn-star" aria-hidden="true">⭐</span></div>
               <img class="lsn-art" src="assets/lesson-art/little-colour-names.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <div class="lsn-teach"><p>Colours have names. Look at each one and say its name out loud together:</p>
                 <div class="lsn-visual"><span class="cdot" style="background:#e23b3b">RED</span><span class="cdot" style="background:#f2b705;color:#4a3500;text-shadow:none">YELLOW</span><span class="cdot" style="background:#2456a6">BLUE</span></div>
@@ -3599,7 +3599,7 @@
               <p class="lsn-fb" aria-live="polite"></p>
             </div>
             <div class="lsn" data-lsn data-lsn-id="little-more-colours-green-orange-purple">
-              <div class="lsn-top"><span class="lsn-num">10</span><h4>More colours: green, orange, purple</h4><span class="lsn-star" aria-hidden="true">⭐</span></div>
+              <div class="lsn-top"><span class="lsn-num">10</span><h4>More colors: green, orange, purple</h4><span class="lsn-star" aria-hidden="true">⭐</span></div>
               <img class="lsn-art" src="assets/lesson-art/little-more-colours-green-orange-purple.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <div class="lsn-teach"><p>Three more colours to name. Say each one out loud together:</p>
                 <div class="lsn-visual"><span class="cdot" style="background:#43a047">GREEN</span><span class="cdot" style="background:#f07d1a">ORANGE</span><span class="cdot" style="background:#7d4fa6">PURPLE</span></div>
@@ -5609,7 +5609,7 @@
         </div>
       </section>
 
-      <footer>Homeschool app concept mockup — every screen above is tappable. Artwork: original illustrations made for this mockup.</footer>
+      <footer>Hoot's World — tap a picture to play. Made for little learners.</footer>
     </div>
 
 
@@ -8192,11 +8192,11 @@
           { scene:"letters2", fx:"letter", answer:0, decor:[["✏️","6%","10%"],["🍇","88%","10%"],["🐶","84%","72%"]],
             intro:"🦉 Three more letters, three more sounds! Say them with me!", introClips:["owl-hello"],
             teach:[ { t:"🐶 D says “duh” — Dog! D, duh, Dog!", clips:["fish-teach-d"] },
-                    { t:"🐸 F says “fff” — Frog! F, fff, Frog!", clips:["name-letter-f"] },
-                    { t:"🍇 G says “guh” — Grapes! G, guh, Grapes!", clips:["name-letter-g"] } ],
+                    { t:"🐸 F says “fff” — Frog! F, fff, Frog!", clips:["fish-teach-f"] },
+                    { t:"🍇 G says “guh” — Grapes! G, guh, Grapes!", clips:["fish-teach-g"] } ],
             askClips:["coach/phonics-d"], /* 3e51: "Which letter says duh?" */
             rounds:[{ opt:0, item:1, q:"Your turn! Which letter says “fff”?", askClips:["coach/phonics-f"], praise:"⭐ YES! F says “fff”! Next sound…", praiseClips:["call-letter-f","hoot-great-job"], hints:{ 1:"That's D — D says “duh”. Which one says “fff”?",2:"That's G — G says “guh”. Which one says “fff”?" } },{ opt:2, item:2, q:"Which letter says “guh”?", askClips:["coach/phonics-g"], praise:"⭐ YES! G says “guh”! One more…", praiseClips:["call-letter-g","hoot-amazing"], hints:{ 0:"That's F — F says “fff”. Which one says “guh”?",1:"That's D — D says “duh”. Which one says “guh”?" } },{ final:true, item:0 }], praiseClips:["fish-teach-d","hoot-star"],
-            recap:"D says “duh” — Dog, F says “fff” — Frog, and G says “guh” — Grapes!", recapClips:["fish-teach-d","name-letter-f","name-letter-g"] },
+            recap:"D says “duh” — Dog, F says “fff” — Frog, and G says “guh” — Grapes!", recapClips:["fish-teach-d","fish-teach-f","fish-teach-g"] },
           { scene:"tidy", fx:"wiggle", answer:0, decor:[["🧺","6%","8%"],["🧸","88%","12%"],["📦","84%","74%"]],
             intro:"🦉 Sorting means putting things that are the SAME together. Watch the piles!", introClips:["owl-hello"],
             teach:[ { t:"🔴 The RED pile! Apple 🍎, car 🚗, balloon 🎈 — everything in this pile is RED!", clips:["name-color-red"] },
@@ -8423,9 +8423,7 @@
           if(!cfg || !cfg.rounds || !card._origOpts) return;
           if((card._round || 0) >= cfg.rounds.length) setRound(card, 0);
         };
-        /* Instant start on Learn lesson open: ask Round 1's question immediately instead of
-           waiting through owl-hello + multi-second teach beats. "Show me again, Hoot!" still
-           runs the full teach walkthrough on tap. */
+        /* Teach first: Hoot shows and says each picture, then asks. */
         window.__hwStartLittleAsk = function(card){
           var cfg = card && card._cfg;
           if(!cfg) return false;
@@ -8439,7 +8437,7 @@
             card.classList.remove("lsn-finished");
             if(cfg.rounds) setRound(card, 0);
           }
-          runBeats(card, [{ t: askText(card), clips: card._roundAsk || cfg.askClips || [], sound: cfg.askSound || null, pause: 650 }], { armIdle:true, immediate:true });
+          runBeats(card, teachBeats(card), { replayBtn:true, armIdle:true });
           return true;
         };
         function endBar(card){
@@ -8520,7 +8518,7 @@
           if(nb){
             if(fromToday){
               nb.disabled = false; nb.textContent = "Next up ▶"; nb.classList.add("hw-next-pulse");
-              if(an){ an.hidden = false; an.textContent = "✨ Moving to the next stop…"; }
+              if(an){ an.hidden = false; an.textContent = "Tap Next up when you are ready!"; }
             } else if(hasNextCard){
               nb.disabled = false; nb.textContent = "Next lesson ▶"; nb.classList.add("hw-next-pulse");
               if(an) an.hidden = true;
@@ -8562,12 +8560,12 @@
               window.__llAdvanceTodayPath();
             }
           }
-          if(fromToday){ ltCeilTimer = setTimeout(doAutoAdvance, 12000); }
+          if(fromToday && an){ an.hidden = false; an.textContent = "Tap Next up when you are ready!"; }
           /* the recap bubble grows the card, so reveal the end bar on each beat and at the end */
           var rv = setInterval(function(){ if(card._revealEnd) card._revealEnd(); }, 400);
           runBeats(card, beats, { onDone: function(){
             clearInterval(rv); if(card._revealEnd) card._revealEnd();
-            if(fromToday){ ltAutoTimer = setTimeout(doAutoAdvance, 1500); }
+            if(fromToday && an){ an.hidden = false; an.textContent = "Tap Next up when you are ready!"; }
             else if(hasNextCard && hasHootClip("hoot-tap-big-btn")){ playSolo(["hoot-tap-big-btn"]); }
           } });
           setTimeout(function(){ clearInterval(rv); }, 20000);

@@ -5233,3 +5233,66 @@ body.hw-quiet-mode{
   .lib-nav-mid { gap: 6px; }
   .lib-reader.lib-little .lib-nav .ll-btn { min-height: 50px; padding: 8px 12px; font-size: .94rem; }
 }
+
+/* Profiles A and B learning pass: teach first, readable maps, picture shows, waiting endings */
+#ll-overlay.lfx-on .lfx-cloud { display: none !important; }
+#ll-overlay.lfx-on #ll-obody .hl-choices,
+#ll-overlay.lfx-on #ll-obody .hl-show {
+  flex: 0 0 auto !important;
+  align-items: stretch !important;
+}
+#ll-overlay.lfx-on #ll-obody .hl-opt,
+#ll-overlay.lfx-on #ll-obody .hl-item {
+  min-height: clamp(148px, 28vh, 240px) !important;
+  max-height: 280px !important;
+  justify-content: center !important;
+}
+#ll-obody .hl-dots:empty,
+#ll-overlay.lfx-on #ll-obody .hl-dots:empty,
+#ll-obody .hl-dots[hidden] { display: none !important; }
+body.ll-kidband #ll-app { padding-bottom: 96px; }
+#ll-obody .hl-end {
+  margin-top: 8px;
+  padding: 18px 12px 8px;
+  background: linear-gradient(180deg, #fff7d6, #ffe8a3);
+  border: 4px solid #17263b;
+  border-radius: 28px;
+}
+#ll-obody .hl-endhero { font-size: 4.4rem; line-height: 1; margin: 0; }
+#ll-obody .hl-endrecap { font-weight: 800; font-size: 1.15rem; margin: 8px 12px; color: #17263b; }
+#ll-obody .hl-sticker { font-size: 3.4rem; }
+.ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-top: 8px; }
+.ms-cardlet { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 108px; border: 3px solid #17263b; border-radius: 22px; background: #fff; font: inherit; cursor: pointer; }
+.ms-cardlet .ms-let { font-size: 2rem; font-weight: 900; color: #17263b; line-height: 1; }
+.ms-cardlet .ms-pic { font-size: 1.8rem; line-height: 1; }
+.ms-cardlet .ms-ic { font-style: normal; }
+.ms-cardlet.playing { background: #ffd93b; }
+.kh-lockcard { text-align: center; padding: 18px 12px 28px; }
+.kh-lockpics { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 14px; }
+.kh-lockpic { width: 84px; height: 84px; border-radius: 24px; border: 4px solid #17263b; background: #fff; display: grid; place-items: center; font-size: 2.4rem; }
+.kh-locksay { font-weight: 800; font-size: 1.25rem; color: #17263b; }
+body.ll-tab-days #roadmap { max-width: none !important; width: 100% !important; }
+body.ll-tab-days #rm-scene { width: 100% !important; }
+body.kid-mode.ll-tab-days .rm-stop .rm-tag { display: block !important; }
+body.kid-mode.ll-tab-days .rm-legend { display: flex !important; flex-wrap: wrap; }
+body.kid-mode.ll-tab-days #roadmap .hub-count { display: inline-block !important; }
+body.ll-kidband.ll-muse-card-open .work-how,
+body.ll-kidband.ll-muse-card-open .work-home,
+body.ll-kidband.ll-muse-card-open .shelf-note { display: none !important; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #ll-overlay.lfx-on #ll-obody .hl-opt,
+  #ll-overlay.lfx-on #ll-obody .hl-item { min-height: 96px !important; max-height: 140px !important; }
+  #ll-overlay.lfx-on #ll-obody .hl-show .hl-item { min-height: 120px !important; max-height: 160px !important; }
+  .ll-kidbar { gap: 6px; }
+  .ll-kidbar button { min-height: 40px; padding: 4px 10px; }
+  .kh-hero { grid-template-columns: 52px 1fr; margin: 0 0 4px; padding: 4px; }
+  .kh-hoot { width: 52px; height: 54px; }
+  .kh-bubble { font-size: .9rem; padding: 6px 10px; }
+  .kh-path { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 6px; }
+  .kh-stone { min-height: 72px; padding: 4px; }
+  .kh-stone .kh-t { font-size: .78rem; }
+  .kh-gowrap { margin: 4px 0 8px; }
+  .kh-gobtn { min-height: 52px; }
+  body.ll-kidband #ll-app { padding-bottom: 76px; }
+  #ll-obody { padding-bottom: 16px; }
+}
